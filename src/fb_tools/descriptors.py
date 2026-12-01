@@ -39,7 +39,7 @@ from .common import is_sequence
 from .common import to_bool
 from .xlate import XLATOR
 
-__version__ = "0.11.7"
+__version__ = "0.12.0"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -341,6 +341,36 @@ class BooleanDescriptor(BaseDescriptor):
 class PathDescriptor(BaseDescriptor):
     """Descriptor for a field containing a common file path."""
 
+    valid_types = {
+        "f": "file",
+        "file": "file",
+        "d": "directory",
+        "dir": "directory",
+        "directory": "directory",
+        "l": "symlink",
+        "symlink": "symlink",
+        "s": "socket",
+        "socket": "socket",
+        "fifo": "fifo",
+        "b": "block_device",
+        "block": "block_device",
+        "block_device": "block_device",
+        "c": "char_device",
+        "char": "char_device",
+        "char_device": "char_device",
+        "character_device": "char_device",
+    }
+
+    type_name = {
+        "file": _("regular file"),
+        "directory": _("directory"),
+        "symlink": _("symbolic link"),
+        "socket": _("Unix socket"),
+        "fifo": _("FIFO"),
+        "block_device": _("block device"),
+        "char_device": _("character_device"),
+    }
+
     # -------------------------------------------------------------------------
     def __init__(
         self,
@@ -348,6 +378,8 @@ class PathDescriptor(BaseDescriptor):
         must_absolute=False,
         posix=False,
         pure_path=False,
+        must_exists=False,
+        filetype=None,
         **kwargs,
     ):
         """Initialize the PathDescriptor descriptor."""
@@ -356,6 +388,16 @@ class PathDescriptor(BaseDescriptor):
         self.must_absolute = to_bool(must_absolute)
         self.posix = to_bool(posix)
         self.pure_path = to_bool(pure_path)
+        self.must_exists = to_bool(must_exists)
+        self.filetype = None
+
+        if filetype is not None:
+            ftype = str(filetype).strip().lower()
+            if ftype != "":
+                if ftype not in self.valid_types:
+                    msg = _("Invalid file type {!r} given.").format(filetype)
+                    raise TypeError(msg)
+                self.filetype = self.valid_types[ftype]
 
         super(PathDescriptor, self).__init__(**kwargs)
 
@@ -385,6 +427,41 @@ class PathDescriptor(BaseDescriptor):
                 path = PurePath(value)
             else:
                 path = Path(value)
+
+        if self.must_exists:
+            if not path.exists():
+                msg = _("Path {!r} does not exists.").format(str(path))
+                raise ValueError(msg)
+
+        if self.filetype is not None and path.exists():
+            if self.filetype == "file" and not path.is_file():
+                msg = _("Path {p!r} is not a {t}.").format(
+                    p=str(path), t=self.type_name["file"])
+                raise ValueError(msg)
+            if self.filetype == "directory" and not path.is_dir():
+                msg = _("Path {p!r} is not a {t}.").format(
+                    p=str(path), t=self.type_name["directory"])
+                raise ValueError(msg)
+            if self.filetype == "symlink" and not path.is_symlink():
+                msg = _("Path {p!r} is not a {t}.").format(
+                    p=str(path), t=self.type_name["symlink"])
+                raise ValueError(msg)
+            if self.filetype == "socket" and not path.is_socket():
+                msg = _("Path {p!r} is not a {t}.").format(
+                    p=str(path), t=self.type_name["socket"])
+                raise ValueError(msg)
+            if self.filetype == "fifo" and not path.is_fifo():
+                msg = _("Path {p!r} is not a {t}.").format(
+                    p=str(path), t=self.type_name["fifo"])
+                raise ValueError(msg)
+            if self.filetype == "block_device" and not path.is_block_device():
+                msg = _("Path {p!r} is not a {t}.").format(
+                    p=str(path), t=self.type_name["block_device"])
+                raise ValueError(msg)
+            if self.filetype == "char_device" and not path.is_char_device():
+                msg = _("Path {p!r} is not a {t}.").format(
+                    p=str(path), t=self.type_name["char_device"])
+                raise ValueError(msg)
 
         if self.must_absolute:
             if not path.is_absolute():

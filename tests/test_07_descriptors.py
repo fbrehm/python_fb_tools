@@ -53,7 +53,7 @@ class TestDescriptors(FbToolsTestcase):
 
     # -------------------------------------------------------------------------
     def test_import(self):
-        """Test import of fb_tools.mailaddress."""
+        """Test import of fb_tools.descriptors."""
         LOG.info(self.get_method_doc())
 
         import fb_tools.descriptors
@@ -562,6 +562,99 @@ class TestDescriptors(FbToolsTestcase):
         LOG.debug(f"Test assign a Windows path {windows_path!r} ...")
         with self.assertRaises((TypeError, ValueError)) as cm:
             test_obj3.test_path = windows_path
+        e = cm.exception
+        LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
+
+        if self.verbose > 1:
+            print()
+        test_nonexisting = self.testsdir_rel / "non-existing-file.txt"
+        test_file = self.testsdir_rel / "general.py"
+        test_dir = self.testsdir_rel / "test-multiconfig"
+        test_symlink = self.testsdir_rel / "do_sleep"
+
+        class TestClassFile:
+
+            test_path = PathDescriptor(
+                name="test_path",
+                maybe_none=True,
+                must_exists=True,
+                filetype="file",
+                default_value=None,
+            )
+
+            def __init__(myself):
+                """Init TestClass."""
+                myself.test_path = None
+
+        test_obj_file = TestClassFile()
+
+        LOG.debug(f"test_obj_file.test_path: {test_obj_file.test_path!r}")
+
+        LOG.debug(f"Testing for a existing path {str(test_file)!r} ...")
+        test_obj_file.test_path = test_file
+        LOG.debug(f"test_obj_file.test_path: {test_obj_file.test_path!r}")
+
+        LOG.debug(f"Testing for a non existing path {str(test_nonexisting)!r} ...")
+        with self.assertRaises((TypeError, ValueError)) as cm:
+            test_obj_file.test_path = test_nonexisting
+        e = cm.exception
+        LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
+
+        LOG.debug(f"Testing for a non regular file {str(test_dir)!r} ...")
+        with self.assertRaises((TypeError, ValueError)) as cm:
+            test_obj_file.test_path = test_dir
+        e = cm.exception
+        LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
+
+        class TestClassSymlink:
+
+            test_path = PathDescriptor(
+                name="test_path",
+                maybe_none=True,
+                must_exists=True,
+                filetype="symlink",
+                default_value=None,
+            )
+
+            def __init__(myself):
+                """Init TestClass."""
+                myself.test_path = None
+
+        test_obj_file = TestClassSymlink()
+
+        LOG.debug(f"Testing for a existing symlink {str(test_symlink)!r} ...")
+        test_obj_file.test_path = test_symlink
+        LOG.debug(f"test_obj_file.test_path: {test_obj_file.test_path!r}")
+
+        LOG.debug(f"Testing for a non existing symlink {str(test_file)!r} ...")
+        with self.assertRaises((TypeError, ValueError)) as cm:
+            test_obj_file.test_path = test_file
+        e = cm.exception
+        LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
+
+        class TestClassDir:
+
+            test_path = PathDescriptor(
+                name="test_path",
+                maybe_none=True,
+                must_exists=True,
+                filetype="dir",
+                default_value=None,
+            )
+
+            def __init__(myself):
+                """Init TestClass."""
+                myself.test_path = None
+
+        test_obj_file = TestClassDir()
+
+        LOG.debug(f"Testing for a existing directory {str(test_dir)!r} ...")
+        test_obj_file.test_path = test_dir
+        LOG.debug(f"test_obj_file.test_path: {test_obj_file.test_path!r}")
+
+        LOG.debug(f"Testing for a non existing directory {str(test_file)!r} ...")
+        with self.assertRaises((TypeError, ValueError)) as cm:
+            test_obj_file.test_path = test_file
         e = cm.exception
         LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
 
