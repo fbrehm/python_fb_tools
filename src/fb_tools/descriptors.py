@@ -435,32 +435,33 @@ class PathDescriptor(BaseDescriptor):
 
         if self.filetype is not None and path.exists():
             if self.filetype == "file" and not path.is_file():
-                msg = _("Path {p!r} is not a {t}.").format(
-                    p=str(path), t=self.type_name["file"])
+                msg = _("Path {p!r} is not a {t}.").format(p=str(path), t=self.type_name["file"])
                 raise ValueError(msg)
             if self.filetype == "directory" and not path.is_dir():
                 msg = _("Path {p!r} is not a {t}.").format(
-                    p=str(path), t=self.type_name["directory"])
+                    p=str(path), t=self.type_name["directory"]
+                )
                 raise ValueError(msg)
             if self.filetype == "symlink" and not path.is_symlink():
                 msg = _("Path {p!r} is not a {t}.").format(
-                    p=str(path), t=self.type_name["symlink"])
+                    p=str(path), t=self.type_name["symlink"]
+                )
                 raise ValueError(msg)
             if self.filetype == "socket" and not path.is_socket():
-                msg = _("Path {p!r} is not a {t}.").format(
-                    p=str(path), t=self.type_name["socket"])
+                msg = _("Path {p!r} is not a {t}.").format(p=str(path), t=self.type_name["socket"])
                 raise ValueError(msg)
             if self.filetype == "fifo" and not path.is_fifo():
-                msg = _("Path {p!r} is not a {t}.").format(
-                    p=str(path), t=self.type_name["fifo"])
+                msg = _("Path {p!r} is not a {t}.").format(p=str(path), t=self.type_name["fifo"])
                 raise ValueError(msg)
             if self.filetype == "block_device" and not path.is_block_device():
                 msg = _("Path {p!r} is not a {t}.").format(
-                    p=str(path), t=self.type_name["block_device"])
+                    p=str(path), t=self.type_name["block_device"]
+                )
                 raise ValueError(msg)
             if self.filetype == "char_device" and not path.is_char_device():
                 msg = _("Path {p!r} is not a {t}.").format(
-                    p=str(path), t=self.type_name["char_device"])
+                    p=str(path), t=self.type_name["char_device"]
+                )
                 raise ValueError(msg)
 
         if self.must_absolute:
