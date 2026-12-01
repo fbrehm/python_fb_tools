@@ -100,12 +100,13 @@ class TestFbBaseObject(FbToolsTestcase):
         from fb_tools.obj import FbBaseObject
 
         for value in wrong_values:
-            # base_path = Path(value)
             LOG.debug("Testing wrong base_dir {!r} ...".format(value))
-            obj = FbBaseObject(appname="test_base_object", base_dir=value)
-            if self.verbose > 1:
-                LOG.debug("Created base object:\n{}".format(obj))
-            # self.assertNotEqual(base_path, obj.base_dir)
+            with self.assertRaises(ValueError) as cm:
+                obj = FbBaseObject(appname="test_base_object", base_dir=value)
+                if self.verbose > 1:
+                    LOG.debug("Created base object:\n{}".format(obj))
+            e = cm.exception
+            LOG.debug("{cls} raised: {err}".format(cls=e.__class__.__name__, err=e))
 
     # -------------------------------------------------------------------------
     def test_as_dict1(self):

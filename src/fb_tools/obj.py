@@ -26,7 +26,7 @@ from .descriptors import VersionDescriptor
 from .errors import FbError
 from .xlate import XLATOR
 
-__version__ = "2.3.0"
+__version__ = "2.4.0"
 
 LOG = logging.getLogger(__name__)
 
@@ -79,7 +79,9 @@ class FbBaseObject(FbGenericBaseObject):
         not_empty=True,
         default_value=FbGenericBaseObject.get_generic_appname(),
     )
-    base_dir = PathDescriptor(name="base_dir", default_value=os.getcwd())
+    base_dir = PathDescriptor(
+        name="base_dir", must_exists=True, filetype="dir", default_value=os.getcwd()
+    )
     initialized = BooleanDescriptor(name="initialized", default_value=False)
     verbose = IntegerDescriptor(name="verbose", lower_limit=0, default_value=0)
     version = VersionDescriptor(name="version", default_value=__version__)
