@@ -11,6 +11,7 @@
 
 import logging
 import os
+import re
 import sys
 from pathlib import PurePath
 from pathlib import PureWindowsPath
@@ -746,7 +747,7 @@ class TestDescriptors(FbToolsTestcase):
 
         if self.verbose > 1:
             print()
-        LOG.debug("Testing lchoices with StringDescriptors ...")
+        LOG.debug("Testing choices with StringDescriptors ...")
 
         choices = ("one", "two", "three")
 
@@ -773,6 +774,42 @@ class TestDescriptors(FbToolsTestcase):
             test_obj03.test_string = "four"
         e = cm.exception
         LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
+
+        if self.verbose > 1:
+            print()
+        LOG.debug("Testing re patterns with StringDescriptors ...")
+
+        pat = re.compile(r"abc", re.IGNORECASE)
+        good_values = ("abc", "ABC", "123abc", "aAbCde")
+        bad_values = ("a b c", "bla")
+
+        class TestClassRe:
+
+            test_string = StringDescriptor(
+                name="test_string",
+                re_pattern=pat,
+                maybe_none=True,
+                default_value=None,
+            )
+
+            def __init__(myself):
+                """Init TestClass03."""
+                myself.test_string = None
+
+        test_obj = TestClassRe()
+        LOG.debug(f"test_obj.test_string: {test_obj.test_string!r}")
+
+        for val in good_values:
+            LOG.debug(f"Testing good value {val!r}.")
+            test_obj.test_string = val
+            LOG.debug(f"test_obj.test_string: {test_obj.test_string!r}")
+
+        for val in bad_values:
+            LOG.debug(f"Testing bad value {val!r}.")
+            with self.assertRaises((TypeError, ValueError)) as cm:
+                test_obj.test_string = val
+            e = cm.exception
+            LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
 
     # -------------------------------------------------------------------------
     def test_string_array_descriptor(self):

@@ -19,6 +19,7 @@ from abc import ABCMeta, abstractmethod
 from pathlib import Path
 from pathlib import PurePath
 from pathlib import PurePosixPath
+from re import Pattern
 
 # Third party modules
 from six import add_metaclass
@@ -39,7 +40,7 @@ from .common import is_sequence
 from .common import to_bool
 from .xlate import XLATOR
 
-__version__ = "0.12.0"
+__version__ = "0.12.1"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -498,6 +499,7 @@ class StringDescriptor(BaseDescriptor):
         choices=None,
         encoding=None,
         error_handler=None,
+        re_pattern=None,
         **kwargs,
     ):
         """Initialize the StringDescriptor descriptor."""
@@ -528,6 +530,16 @@ class StringDescriptor(BaseDescriptor):
 
         self._check_choices(choices)
         self.choices = choices
+
+        self.re_pattern = None
+        if re_pattern is not None:
+            if re_pattern.__class__ is not Pattern:
+                msg = (
+                    "Invalid regex pattern {r!r} given on init of a {cls} object, "
+                    "must be a compiled re pattern."
+                ).format(r=re_pattern, cls=self.__class__.__name__)
+                raise TypeError(msg)
+            self.re_pattern = re_pattern
 
         super(StringDescriptor, self).__init__(**kwargs)
 
@@ -619,6 +631,13 @@ class StringDescriptor(BaseDescriptor):
             else:
                 msg = _("The given value {!r} must be included in choices.").format(val)
             raise ValueError(msg)
+
+        if self.re_pattern is not None:
+            if not self.re_pattern.search(val):
+                msg = _("Value {val!r} for attribute {a!r} does not match pattern {p!r}.").format(
+                    val=val, a=self.public_name, p=self.re_pattern.pattern
+                )
+                raise ValueError(msg)
 
         return val
 
