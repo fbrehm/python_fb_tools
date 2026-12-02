@@ -34,6 +34,7 @@ from .cfg_options.json import ConfigOptionsJson
 from .cfg_options.toml import ConfigOptionsToml
 from .cfg_options.yaml import ConfigOptionsYaml
 from .common import pp, to_bool
+from .descriptors import BooleanDescriptor
 from .errors import ConfigDetectionError
 from .errors import ConfigError
 from .errors import ConfigWrongTypeError
@@ -41,7 +42,7 @@ from .errors import ReadTimeoutError
 from .handling_obj import HandlingObject
 from .xlate import XLATOR
 
-__version__ = "0.6.9"
+__version__ = "0.7.0"
 
 LOG = logging.getLogger(__name__)
 
@@ -162,14 +163,18 @@ class AnyConfigHandler(HandlingObject):
     del module_name
     del mod_spec
 
+    use_chardet = BooleanDescriptor(name="use_chardet", default_value=True)
+    raise_on_error = BooleanDescriptor(name="raise_on_error", default_value=True)
+
     # -------------------------------------------------------------------------
     def __init__(
         self, encoding=DEFAULT_ENCODING, use_chardet=True, raise_on_error=True, *args, **kwargs
     ):
         """Initialise a AnyConfigHandler object."""
         self._encoding = DEFAULT_ENCODING
-        self._use_chardet = to_bool(use_chardet)
-        self._raise_on_error = to_bool(raise_on_error)
+
+        self.use_chardet = use_chardet
+        self.raise_on_error = raise_on_error
 
         self.cfg_modules = {}
 
@@ -202,25 +207,6 @@ class AnyConfigHandler(HandlingObject):
 
         encoder = codecs.lookup(value)
         self._encoding = encoder.name
-
-    # -------------------------------------------------------------------------
-    @property
-    def raise_on_error(self):
-        """Accept keys without values in ini-files."""
-        return self._raise_on_error
-
-    @raise_on_error.setter
-    def raise_on_error(self, value):
-        self._raise_on_error = to_bool(value)
-
-    # -------------------------------------------------------------------------
-    @property
-    def use_chardet(self):
-        """Return whether the chardet module should be used.
-
-        Use the chardet module to detect the character set of a config file.
-        """
-        return self._use_chardet
 
     # -------------------------------------------------------------------------
     def as_dict(self, short=True):
