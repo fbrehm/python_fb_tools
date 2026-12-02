@@ -26,10 +26,12 @@ from pathlib import Path
 from .. import __version__ as __global_version__
 from ..app import BaseApplication
 from ..common import get_monday, pp
+from ..descriptors import IntegerDescriptor
+from ..descriptors import StringDescriptor
 from ..errors import FbAppError
 from ..xlate import XLATOR
 
-__version__ = "2.2.2"
+__version__ = "3.0.0"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -131,6 +133,28 @@ class GetFileRmApplication(BaseApplication):
     show_quiet_option = False
     show_simulate_option = False
 
+    keep_days = IntegerDescriptor(
+        name="keep_days", lower_limit=min_keep_days, default_value=default_keep_days
+    )
+    keep_weeks = IntegerDescriptor(
+        name="keep_weeks", lower_limit=min_keep_weeks, default_value=default_keep_weeks
+    )
+    keep_months = IntegerDescriptor(
+        name="keep_months", lower_limit=min_keep_months, default_value=default_keep_months
+    )
+    keep_years = IntegerDescriptor(
+        name="keep_years", lower_limit=min_keep_years, default_value=default_keep_years
+    )
+    keep_last = IntegerDescriptor(
+        name="keep_last", lower_limit=min_keep_last, default_value=default_keep_last
+    )
+    date_pattern = StringDescriptor(
+        name="date_pattern", stripped=True, not_empty=True, default_value=default_date_pattern
+    )
+    pattern = StringDescriptor(
+        name="pattern", stripped=True, not_empty=True, maybe_none=True, default_value=None
+    )
+
     # -------------------------------------------------------------------------
     def __init__(self, verbose=0, version=__global_version__, *args, **kwargs):
         """Initialise of the get-file-to-remove application object."""
@@ -140,14 +164,6 @@ class GetFileRmApplication(BaseApplication):
             "should not be removed."
         )
 
-        self._keep_days = self.default_keep_days
-        self._keep_weeks = self.default_keep_weeks
-        self._keep_months = self.default_keep_months
-        self._keep_years = self.default_keep_years
-        self._keep_last = self.default_keep_last
-
-        self._date_pattern = self.default_date_pattern
-        self._pattern = None
         self.re_date = None
 
         self.files_given = []
@@ -159,119 +175,28 @@ class GetFileRmApplication(BaseApplication):
 
         self.initialized = True
 
-    # -----------------------------------------------------------
-    @property
-    def keep_days(self):
-        """Return the number of last days to keep a file."""
-        return self._keep_days
-
-    @keep_days.setter
-    def keep_days(self, value):
-        v = int(value)
-        if v >= self.min_keep_days:
-            self._keep_days = v
-        else:
-            msg = _("Wrong value {v} for {n}, must be >= {m}").format(
-                v=self.colored(repr(value), "red"),
-                n="keep_days",
-                m=self.colored(str(self.min_keep_days), "yellow"),
-            )
-            raise ValueError(msg)
-
-    # -----------------------------------------------------------
-    @property
-    def keep_weeks(self):
-        """Return the number of last weeks to keep a file."""
-        return self._keep_weeks
-
-    @keep_weeks.setter
-    def keep_weeks(self, value):
-        v = int(value)
-        if v >= self.min_keep_weeks:
-            self._keep_weeks = v
-        else:
-            msg = _("Wrong value {v} for {n}, must be >= {m}").format(
-                v=self.colored(repr(value), "red"),
-                n="keep_weeks",
-                m=self.colored(str(self.min_keep_weeks), "yellow"),
-            )
-            raise ValueError(msg)
-
-    # -----------------------------------------------------------
-    @property
-    def keep_months(self):
-        """Return the number of last months to keep a file."""
-        return self._keep_months
-
-    @keep_months.setter
-    def keep_months(self, value):
-        v = int(value)
-        if v >= self.min_keep_months:
-            self._keep_months = v
-        else:
-            msg = _("Wrong value {v} for {n}, must be >= {m}").format(
-                v=self.colored(repr(value), "red"),
-                n="keep_months",
-                m=self.colored(str(self.min_keep_months), "yellow"),
-            )
-            raise ValueError(msg)
-
-    # -----------------------------------------------------------
-    @property
-    def keep_years(self):
-        """Return the number of last years to keep a file."""
-        return self._keep_years
-
-    @keep_years.setter
-    def keep_years(self, value):
-        v = int(value)
-        if v >= self.min_keep_years:
-            self._keep_years = v
-        else:
-            msg = _("Wrong value {v} for {n}, must be >= {m}").format(
-                v=self.colored(repr(value), "red"),
-                n="keep_years",
-                m=self.colored(str(self.min_keep_years), "yellow"),
-            )
-            raise ValueError(msg)
-
-    # -----------------------------------------------------------
-    @property
-    def keep_last(self):
-        """Return the number of last files to keep."""
-        return self._keep_last
-
-    @keep_last.setter
-    def keep_last(self, value):
-        v = int(value)
-        if v >= self.min_keep_last:
-            self._keep_last = v
-        else:
-            msg = _("Wrong value {v} for {n}, must be >= {m}").format(
-                v=self.colored(repr(value), "red"),
-                n="keep_last",
-                m=self.colored(str(self.min_keep_last), "yellow"),
-            )
-            raise ValueError(msg)
-
-    # -----------------------------------------------------------
-    @property
-    def date_pattern(self):
-        """Return the pattern to extract the date from filename."""
-        return self._date_pattern
-
-    # -----------------------------------------------------------
-    @property
-    def pattern(self):
-        """Return the translated pattern to extract the date from filename."""
-        return self._pattern
-
     # -------------------------------------------------------------------------
     def init_arg_parser(self):
         """Initialise the argument parser."""
         super(GetFileRmApplication, self).init_arg_parser()
 
         file_group = self.arg_parser.add_argument_group(_("File options"))
+
+        date_pattern = self.date_pattern.replace('%', '%%')
+        file_group.add_argument(
+            "-P", "--date-pattern",
+            dest="date_pattern",
+            metavar=_("PATTERN"),
+            type=str,
+            help=_(
+                "The pattern used to detect the rotation date of the file from filename. "
+                "Mandatory placeholders in the pattern are: %%Y for the rotation year "
+                "(four digits), %%m for the rotation month (two digits) and %%d for the "
+                "rotation day (also two digits). All these placeholders must be included "
+                "exactly one time in the pattern. The default pattern is: '{}'.").format(
+                    date_pattern
+            ),
+        )
 
         file_group.add_argument(
             "files",
@@ -371,17 +296,20 @@ class GetFileRmApplication(BaseApplication):
         if self.args.last is not None:
             self.keep_last = self.args.last
 
+        if self.args.date_pattern is not None:
+            self.date_pattern = self.args.date_pattern
+
     # -------------------------------------------------------------------------
     def _xlate_date_pattern(self):
 
-        pat = self.date_pattern.strip()
-        if not check_date_pattern(pat):
+        if not check_date_pattern(self.date_pattern):
             raise WrongDatePattern(self.date_pattern)
         if self.verbose > 1:
-            LOG.debug(_("Resolving date pattern {}.").format(self.colored(pat, "cyan")))
+            LOG.debug(_("Resolving date pattern {}.").format(
+                self.colored(self.date_pattern, "cyan")))
 
-        self._pattern = (
-            pat.replace("%Y", r"(?P<year>\d{4})")
+        self.pattern = (
+            self.date_pattern.replace("%Y", r"(?P<year>\d{4})")
             .replace("%m", r"(?P<month>\d\d?)")
             .replace("%d", r"(?P<day>\d\d?)")
         )
@@ -397,7 +325,11 @@ class GetFileRmApplication(BaseApplication):
         super(GetFileRmApplication, self).post_init()
         self.initialized = False
 
-        self._xlate_date_pattern()
+        try:
+            self._xlate_date_pattern()
+        except WrongDatePattern as e:
+            LOG.error(str(e))
+            self.exit(1)
 
         if self.verbose > 1:
             LOG.debug(_("Checking given files..."))
@@ -420,49 +352,54 @@ class GetFileRmApplication(BaseApplication):
                         LOG.info(_("File pattern {!r} does not match any files.").format(fname))
                     continue
             for f_name in given_paths:
-                fpath = Path(f_name)
-                if self.verbose > 2:
-                    LOG.debug(_("Checking {!r} ...").format(fpath))
-                if not fpath.exists():
-                    LOG.warning(_("File {!r} does not exists.").format(str(fpath)))
-                    continue
-                if fpath.is_file():
-                    if self.verbose > 2:
-                        LOG.debug(_("File {!r} is a regular file.").format(str(fpath)))
-                elif fpath.is_dir():
-                    if self.verbose > 2:
-                        LOG.debug(_("Path {!r} is a directory.").format(str(fpath)))
-                else:
-                    LOG.warning(_("File {!r} is not a regular file.").format(str(fpath)))
-                    continue
-
-                match = self.re_date.search(str(fpath))
-                if not match:
-                    LOG.warning(
-                        _("File {fi} does not match pattern {pa}.").format(
-                            fi=self.colored(str(fpath), "yellow"),
-                            pa=self.colord(repr(self.date_pattern), "yellow"),
-                        )
-                    )
-                    continue
-
-                year = int(match.group("year"))
-                month = int(match.group("month"))
-                day = int(match.group("day"))
-                try:
-                    fdate = datetime.date(year, month, day)  # noqa
-                except ValueError as e:
-                    msg = _("Date in file {fi!r} is not a valid date: {e}.").format(
-                        fi=str(fpath), e=e
-                    )
-                    LOG.warning(msg)
-                    continue
-
-                fpath_abs = fpath.resolve()
-                if fpath_abs not in self.files_given:
-                    self.files_given.append(fpath_abs)
+                self._check_file(f_name)
 
         self.initialized = True
+
+    # -------------------------------------------------------------------------
+    def _check_file(self, file_name):
+
+        fpath = Path(file_name)
+        if self.verbose > 2:
+            LOG.debug(_("Checking {!r} ...").format(fpath))
+        if not fpath.exists():
+            LOG.warning(_("File {!r} does not exists.").format(str(fpath)))
+            return
+        if fpath.is_file():
+            if self.verbose > 2:
+                LOG.debug(_("File {!r} is a regular file.").format(str(fpath)))
+        elif fpath.is_dir():
+            if self.verbose > 2:
+                LOG.debug(_("Path {!r} is a directory.").format(str(fpath)))
+        else:
+            LOG.warning(_("File {!r} is not a regular file.").format(str(fpath)))
+            return
+
+        match = self.re_date.search(str(fpath))
+        if not match:
+            LOG.warning(
+                _("File {fi} does not match pattern {pa}.").format(
+                    fi=self.colored(str(fpath), "yellow"),
+                    pa=self.colored(repr(self.date_pattern), "yellow"),
+                )
+            )
+            return
+
+        year = int(match.group("year"))
+        month = int(match.group("month"))
+        day = int(match.group("day"))
+        try:
+            fdate = datetime.date(year, month, day)  # noqa
+        except ValueError as e:
+            msg = _("Date in file {fi!r} is not a valid date: {e}.").format(
+                fi=str(fpath), e=e
+            )
+            LOG.warning(msg)
+            return
+
+        fpath_abs = fpath.resolve()
+        if fpath_abs not in self.files_given:
+            self.files_given.append(fpath_abs)
 
     # -------------------------------------------------------------------------
     def as_dict(self, short=True):

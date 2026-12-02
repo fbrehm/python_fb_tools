@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fb_tools 3.3.1\n"
 "Report-Msgid-Bugs-To: frank@brehm-online.com\n"
-"POT-Creation-Date: 2026-12-02 14:58+0100\n"
+"POT-Creation-Date: 2026-12-02 18:54+0100\n"
 "PO-Revision-Date: 2026-12-25 15:10+0100\n"
 "Last-Translator: Frank Brehm <frank@brehm-online.com>\n"
 "Language: de\n"
@@ -18,12 +18,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: src/fb_tools/any_config.py:199 src/fb_tools/config.py:103 src/fb_tools/multi_config/__init__.py:220
+#: src/fb_tools/any_config.py:204 src/fb_tools/config.py:103 src/fb_tools/multi_config/__init__.py:220
 #, python-brace-format
 msgid "Encoding {v!r} must be a {s!r} object, but is a {c!r} object instead."
 msgstr "Die Kodierung {v!r} muss ein {s!r}-Objekt sein, ist aber statt dessen ein {c!r}-Objekt."
 
-#: src/fb_tools/any_config.py:266
+#: src/fb_tools/any_config.py:252
 #, python-brace-format
 msgid ""
 "Character set detection by module {mod!r} for file {fn!r} should not be used, using character "
@@ -32,12 +32,12 @@ msgstr ""
 "Die Zeichesatzerkennung durch das Modul {mod!r} für die Datei {fn!r} soll nicht verwendet "
 "werden, verwende Zeichensatz {enc!r}."
 
-#: src/fb_tools/any_config.py:274
+#: src/fb_tools/any_config.py:260
 #, python-brace-format
 msgid "Trying to detect character set of file {fn!r} ..."
 msgstr "Versuche den Zeichensatz der Datei {fn!r} zu ermitteln …"
 
-#: src/fb_tools/any_config.py:286
+#: src/fb_tools/any_config.py:272
 #, python-brace-format, python-format
 msgid ""
 "The confidence of {con:0.1f}% is lower than the limit of {lim:0.1f}%, using character set "
@@ -46,331 +46,317 @@ msgstr ""
 "Die Zuverlässigkeit von {con:0.1f}% ist kleiner als das Limit von {lim:0.1f}%, verwende den "
 "Zeichensatz {cs_def!r} anstelle von {cs_found!r}."
 
-#: src/fb_tools/any_config.py:298
+#: src/fb_tools/any_config.py:284
 #, python-brace-format
 msgid "Got {what} on detecting cheracter set of {fn!r}: {e}"
 msgstr "Erhielt {what} bei der Zeichensatzerkennung von {fn!r}: {e}."
 
-#: src/fb_tools/any_config.py:305
+#: src/fb_tools/any_config.py:291
 #, python-brace-format
 msgid "Found character set {cs} for file {fn} with a confidence of {con:0.1f}%."
 msgstr "Fand Zeichensatz {cs} für die Datei {fn} mit einer Zuverlässigkeit von {con:0.1f}%."
 
-#: src/fb_tools/any_config.py:340 src/fb_tools/cfg_app.py:331 src/fb_tools/pidfile.py:518
+#: src/fb_tools/any_config.py:326 src/fb_tools/cfg_app.py:330 src/fb_tools/pidfile.py:501
 #, python-brace-format
 msgid "Got a {c}: {e}."
 msgstr "Hab eine(e) {c} erhalten: {e}."
 
-#: src/fb_tools/any_config.py:344
+#: src/fb_tools/any_config.py:330
 msgid "Read configuration:"
 msgstr "Gelesene Konfiguration:"
 
-#: src/fb_tools/any_config.py:356
+#: src/fb_tools/any_config.py:342
 #, python-brace-format
 msgid "Detected configuration type {t} by file name {f}."
 msgstr "Festgestellter Konfigurationstyp {t} durch den Dateinamen {f}."
 
-#: src/fb_tools/any_config.py:364
+#: src/fb_tools/any_config.py:350
 #, python-brace-format
 msgid "Detected configuration type {t} from file '{f}'."
 msgstr "Festgestellter Konfigurationstyp {t} für die Datei »{f}«."
 
-#: src/fb_tools/any_config.py:387 src/fb_tools/any_config.py:439
+#: src/fb_tools/any_config.py:373 src/fb_tools/any_config.py:425
 #, python-brace-format
 msgid "Loader method {m} not defined in class {c}."
 msgstr "Die Lade-Methode {m} ist in der Klasse {c} nicht definiert."
 
-#: src/fb_tools/any_config.py:399
+#: src/fb_tools/any_config.py:385
 #, python-brace-format
 msgid "Unable to parse '{f}' as {t}: {e}"
 msgstr "Kann »{f}« nicht als {t} parsen: {e}"
 
-#: src/fb_tools/any_config.py:404
+#: src/fb_tools/any_config.py:390
 #, python-brace-format
 msgid "Could not detect file type by file content from '{}'."
 msgstr "Konnte den Dateityp nicht aus dem Inhalt der Datei »{}« ermitteln."
 
-#: src/fb_tools/any_config.py:414
+#: src/fb_tools/any_config.py:400
 #, python-brace-format
 msgid "Loaded configuration of type {}:"
 msgstr "Geladene Konfiguration vom Typ {}:"
 
-#: src/fb_tools/any_config.py:432
+#: src/fb_tools/any_config.py:418
 #, python-brace-format
 msgid "Invalid configuration type '{}' given on calling load_config()."
 msgstr "Ungültiger Konfigurationstyp »{}« beim Aufruf von load_config() übergeben.."
 
-#: src/fb_tools/any_config.py:449
+#: src/fb_tools/any_config.py:435
 msgid "Loaded configuration:"
 msgstr "Geladene Konfiguration:"
 
-#: src/fb_tools/any_config.py:474
+#: src/fb_tools/any_config.py:460
 #, python-brace-format
 msgid "Arguments on initializing {}:"
 msgstr "Argumente zur Initialisierung von {}:"
 
-#: src/fb_tools/any_config.py:484
+#: src/fb_tools/any_config.py:470
 #, python-brace-format
 msgid "{what} on parsing: {e}"
 msgstr "{what} beim Parsen : {e}."
 
-#: src/fb_tools/any_config.py:518 src/fb_tools/any_config.py:549
+#: src/fb_tools/any_config.py:504 src/fb_tools/any_config.py:535
 #, python-brace-format
 msgid "{what} parse error in '{fn}', line {line}, column {col}: {msg}"
 msgstr "{what} Parse-Fehler in »{fn}«, Zeile {line}, Spalte {col}: {msg}"
 
-#: src/fb_tools/any_config.py:580
+#: src/fb_tools/any_config.py:566
 #, python-brace-format
 msgid "{what} parse error in '{fn}': {e}"
 msgstr "{what} Parse-Fehler in »{fn}«: {e}"
 
-#: src/fb_tools/any_config.py:594
+#: src/fb_tools/any_config.py:580
 #, python-brace-format
 msgid "Loading content from {!r} format."
 msgstr "Lade Inhalt aus {!r}-Format."
 
-#: src/fb_tools/any_config.py:609
+#: src/fb_tools/any_config.py:595
 #, python-brace-format
 msgid "{what} in '{fn}': {msg}"
 msgstr "{what} in »{fn}«: {msg}"
 
-#: src/fb_tools/any_config.py:646
+#: src/fb_tools/any_config.py:632
 msgid "Cannot use STDOUT to dump the configuration, if no configuration type was given."
 msgstr ""
 "Kann STDOUT nicht zum Dumpen der Konfiguration verwenden, da kein Konfigurationstyp gegeben "
 "wurde."
 
-#: src/fb_tools/any_config.py:654 src/fb_tools/any_config.py:711
+#: src/fb_tools/any_config.py:640 src/fb_tools/any_config.py:697
 #, python-brace-format
 msgid "Invalid configuration type {} for dumping given."
 msgstr "Ungültiger Konfigurationstyp {} zum Dumpen übergeben.."
 
-#: src/fb_tools/any_config.py:660
+#: src/fb_tools/any_config.py:646
 #, python-brace-format
 msgid "writing {file_name} as {config_type} ..."
 msgstr "Schreibe {file_name} als {config_type} …"
 
-#: src/fb_tools/any_config.py:674
+#: src/fb_tools/any_config.py:660
 #, python-brace-format
 msgid "File '{}' is already existing and will be overridden."
 msgstr "Die Datei »{}« existiert bereits und wird überschrieben."
 
-#: src/fb_tools/any_config.py:681
+#: src/fb_tools/any_config.py:667
 #, python-brace-format
 msgid "File '{fo}' is already existing. Do you want to override it [{y}|{n}]"
 msgstr "Die Datei »{fo}« existiert bereits. Möchtest Du sie überschreiben [{y}|{n}]"
 
-#: src/fb_tools/any_config.py:685 src/fb_tools/handling_obj.py:413
+#: src/fb_tools/any_config.py:671 src/fb_tools/handling_obj.py:413
 msgid "yes"
 msgstr "ja"
 
-#: src/fb_tools/any_config.py:686 src/fb_tools/app.py:728 src/fb_tools/handling_obj.py:1277
+#: src/fb_tools/any_config.py:672 src/fb_tools/app.py:681 src/fb_tools/handling_obj.py:1277
 msgid "No"
 msgstr "Nein"
 
-#: src/fb_tools/any_config.py:692
+#: src/fb_tools/any_config.py:678
 #, python-brace-format
 msgid "File '{}' will not be overridden."
 msgstr "Die Datei »{}« wird nicht überschrieben."
 
-#: src/fb_tools/any_config.py:720
+#: src/fb_tools/any_config.py:706
 #, python-brace-format
 msgid "Dumper method {m} not defined in class {c}."
 msgstr "Die Dumper-Methode {m} ist in der Klasse {c} nicht definiert."
 
-#: src/fb_tools/any_config.py:730
+#: src/fb_tools/any_config.py:716
 msgid "Dumped configuration:"
 msgstr "Gedumpte Konfiguration:"
 
-#: src/fb_tools/any_config.py:874 src/fb_tools/any_config.py:886
+#: src/fb_tools/any_config.py:860 src/fb_tools/any_config.py:872
 #, python-brace-format
 msgid "Trying to load module {} ..."
 msgstr "Versuche das Modul {} zu laden …"
 
-#: src/fb_tools/any_config.py:901
+#: src/fb_tools/any_config.py:887
 #, python-brace-format
 msgid "Could not detect file type by a file name of type {}."
 msgstr "Konnte den Dateityp bei einem Dateiname vom Typ  {} nicht ermitteln."
 
-#: src/fb_tools/any_config.py:909
+#: src/fb_tools/any_config.py:895
 #, python-brace-format
 msgid "Could not detect file type by file name '{}'."
 msgstr "Konnte den Dateityp nicht über den Dateinamen »{}« ermitteln."
 
-#: src/fb_tools/any_config.py:927
+#: src/fb_tools/any_config.py:913
 #, python-brace-format
 msgid "Could not detect file type of file '{}'."
 msgstr " Konnte den Dateityp der Datei »{}« nicht ermitteln."
 
-#: src/fb_tools/app.py:100
+#: src/fb_tools/app.py:101
 msgid "Forced execution - whatever it means."
 msgstr "Forcierte Ausführung, was auch immer das bedeuten mag."
 
-#: src/fb_tools/app.py:202
-#, python-brace-format
-msgid "Invalid env_prefix {!r} given - it may not be empty."
-msgstr "Ungültiger env_prefix {!r} übergeben - er darf nicht leer sein."
-
-#: src/fb_tools/app.py:207
-#, python-brace-format
-msgid ""
-"Invalid characters found in env_prefix {!r}, only alphanumeric characters and digits and "
-"underscore (this not as the first character) are allowed."
-msgstr ""
-"Ungültige Zeichen in env_prefix {!r} gefunden, nur alphanumerische Zeichen und Unterstriche "
-"(diese aber nicht als erstes Zeichen) sind erlaubt."
-
-#: src/fb_tools/app.py:218
+#: src/fb_tools/app.py:228
 msgid "Unknown and undescriped application."
 msgstr "Unbekannte und nicht beschriebene Anwendung."
 
-#: src/fb_tools/app.py:494
+#: src/fb_tools/app.py:447
 #, python-brace-format
 msgid "Trying to get {} via console ..."
 msgstr "Versuche {} über die Konsole zu bekommen …"
 
-#: src/fb_tools/app.py:510 src/fb_tools/application/show_spinner.py:235
+#: src/fb_tools/app.py:463 src/fb_tools/application/show_spinner.py:235
 #, python-brace-format
 msgid "Got a signal {}."
 msgstr "Erhielt ein Signal {}."
 
-#: src/fb_tools/app.py:513 src/fb_tools/application/show_spinner.py:238
+#: src/fb_tools/app.py:466 src/fb_tools/application/show_spinner.py:238
 #, python-brace-format
 msgid "Got a signal {n!r} ({s})."
 msgstr "Erhielt ein Signal {n!r} ({s})."
 
-#: src/fb_tools/app.py:524 src/fb_tools/application/show_spinner.py:251
+#: src/fb_tools/app.py:477 src/fb_tools/application/show_spinner.py:251
 #, python-brace-format
 msgid "Exit on signal {n!r} ({s})."
 msgstr "Beendigung auf Signal {n!r} ({s})."
 
-#: src/fb_tools/app.py:531 src/fb_tools/application/show_spinner.py:258
+#: src/fb_tools/app.py:484 src/fb_tools/application/show_spinner.py:258
 msgid "Tweaking signal handlers."
 msgstr "Schraube an den Signalhandlern."
 
-#: src/fb_tools/app.py:541 src/fb_tools/application/show_spinner.py:268
+#: src/fb_tools/app.py:494 src/fb_tools/application/show_spinner.py:268
 #, python-brace-format
 msgid "Setting signal handler for {n!r} ({s})."
 msgstr "Setze Signalhandler für {n!r} ({s})."
 
-#: src/fb_tools/app.py:551
+#: src/fb_tools/app.py:504
 msgid "Enter "
 msgstr "Eingabe von "
 
-#: src/fb_tools/app.py:558
+#: src/fb_tools/app.py:511
 msgid "Repeat enter "
 msgstr "Wiederholen der Eingabe von "
 
-#: src/fb_tools/app.py:568
+#: src/fb_tools/app.py:521
 #, python-brace-format
 msgid "{n} and repeated {n} did not match."
 msgstr "{n} und das wiederholte {n} stimmen nicht überein."
 
-#: src/fb_tools/app.py:572 src/fb_tools/application/show_spinner.py:286
+#: src/fb_tools/app.py:525 src/fb_tools/application/show_spinner.py:286
 msgid "Restoring original signal handlers."
 msgstr "Stelle original Signalhandler wieder her."
 
-#: src/fb_tools/app.py:577
+#: src/fb_tools/app.py:530
 #, python-brace-format
 msgid "Got {n!r}: {s!r}"
 msgstr "Erhielt {n!r}: {s!r}"
 
-#: src/fb_tools/app.py:626
+#: src/fb_tools/app.py:579
 msgid "The application is not completely initialized."
 msgstr "Die Anwendung ist nicht vollständig initialisiert."
 
-#: src/fb_tools/app.py:637
+#: src/fb_tools/app.py:590
 #, python-brace-format
 msgid "Object {!r} seems not to be completely initialized."
 msgstr "Das {!r}-Objekt scheit noch nicht vollständig initialisiert zu sein."
 
-#: src/fb_tools/app.py:649
+#: src/fb_tools/app.py:602
 msgid "Ending."
 msgstr "Beenden."
 
-#: src/fb_tools/app.py:667
+#: src/fb_tools/app.py:620
 #, python-brace-format
 msgid "Executing {} ..."
 msgstr "Führe {} aus …"
 
-#: src/fb_tools/app.py:689
+#: src/fb_tools/app.py:642
 msgid "General options"
 msgstr "Allgemeine Optionen"
 
-#: src/fb_tools/app.py:697
+#: src/fb_tools/app.py:650
 msgid "Simulation mode, nothing is really done."
 msgstr "Simulations-Modus, es wird nichts wirklich verändert."
 
-#: src/fb_tools/app.py:717 src/fb_tools/app.py:727
+#: src/fb_tools/app.py:670 src/fb_tools/app.py:680
 #, python-brace-format
 msgid "Automatically answer '{}' for all questions."
 msgstr "Automatisch alle Fragen mit »{}« beantworten."
 
-#: src/fb_tools/app.py:718 src/fb_tools/handling_obj.py:1279
+#: src/fb_tools/app.py:671 src/fb_tools/handling_obj.py:1279
 msgid "Yes"
 msgstr "Ja"
 
-#: src/fb_tools/app.py:735 src/fb_tools/application/show_spinner.py:143
+#: src/fb_tools/app.py:688 src/fb_tools/application/show_spinner.py:143
 msgid "SECONDS"
 msgstr "SEKUNDEN"
 
-#: src/fb_tools/app.py:740
+#: src/fb_tools/app.py:693
 #, python-brace-format
 msgid "The timeout in seconds for console input. Default: {}"
 msgstr "Die Zeit für die Zeitüberschreitung in Sekunden für Konsolen-Eingaben Vorgabe: {}."
 
-#: src/fb_tools/app.py:753
+#: src/fb_tools/app.py:706
 msgid "Use colored output for messages."
 msgstr "Verwenden kolorierter Ausgabe für Mitteilungen."
 
-#: src/fb_tools/app.py:756
+#: src/fb_tools/app.py:709
 msgid "Increase the verbosity level"
 msgstr "Erhöhen des Ausführichkeits-Niveaus"
 
-#: src/fb_tools/app.py:771
+#: src/fb_tools/app.py:724
 msgid "Silent execution, only warnings and errors are emitted."
 msgstr "Stillschweigende Ausführung, nur Warnungen und Fehler werden ausgegeben."
 
-#: src/fb_tools/app.py:783
+#: src/fb_tools/app.py:736
 msgid "Show this help message and exit."
 msgstr "Zeigt diesen Hilfe-Bildschirm und beendet sich."
 
-#: src/fb_tools/app.py:789
+#: src/fb_tools/app.py:742
 msgid "Display brief usage message and exit."
 msgstr "Zeigt eine kurze Darstellug zur Verwendung und beendet sich."
 
-#: src/fb_tools/app.py:791
+#: src/fb_tools/app.py:744
 #, python-brace-format, python-format
 msgid "Version of %(prog)s: {}"
 msgstr "Version von %(prog)s: {}"
 
-#: src/fb_tools/app.py:797
+#: src/fb_tools/app.py:750
 msgid "Show program's version number and exit."
 msgstr "Stellt die Programm-Version dar und beendet sich."
 
-#: src/fb_tools/app.py:927
+#: src/fb_tools/app.py:880
 msgid "Starting in:"
 msgstr "Start in:"
 
-#: src/fb_tools/app.py:949
+#: src/fb_tools/app.py:902
 msgid "Aborted by user interrupt."
 msgstr "Abbruch durch Benutzer-Unterbrechung."
 
-#: src/fb_tools/application/cfg_converter.py:83
+#: src/fb_tools/application/cfg_converter.py:85
 msgid "The configuration file type may not be None."
 msgstr "Der Typ der Konfigurationssdatei darf nicht None sein."
 
-#: src/fb_tools/application/cfg_converter.py:88
+#: src/fb_tools/application/cfg_converter.py:90
 #, python-brace-format
 msgid "The configuration file type must be one of {lst}, given {g!r}."
 msgstr "Der Typ der Konfigurationssdatei muss einer aus {lst} sein, gegeben wurde {g!r}."
 
-#: src/fb_tools/application/cfg_converter.py:118
+#: src/fb_tools/application/cfg_converter.py:120
 #, python-brace-format
 msgid "The YAML style type must be one of {opt}, given {g!r}."
 msgstr "Der YAML-Stiltyp muss einer aus {opt} sein, {g!r} wurden gegeben."
 
-#: src/fb_tools/application/cfg_converter.py:144
+#: src/fb_tools/application/cfg_converter.py:180
 #, python-brace-format
 msgid ""
 "Converts the given configuration file from the given input format into the given output format "
@@ -379,39 +365,29 @@ msgstr ""
 "Konvertiert die übergebene Konfigurationsdatei vom gegebenen Eingabeformat in das übergebene "
 "Ausgabeformat und gibt sie auf {o} oder in die gegebene Ausgabedatei aus."
 
-#: src/fb_tools/application/cfg_converter.py:156
+#: src/fb_tools/application/cfg_converter.py:192
 msgid "Override an existing target config file without a question, if it is already existing."
 msgstr "Eine existierende Ziel-Konfigurationsdatei ohne zu fragen überschreiben."
 
-#: src/fb_tools/application/cfg_converter.py:193
-#, python-brace-format
-msgid "Invalid input configuration type {!r}"
-msgstr "Ungültiger Typ der Eingabedatei."
-
-#: src/fb_tools/application/cfg_converter.py:210
-#, python-brace-format
-msgid "Invalid target configuration type {!r}"
-msgstr "Ungültiger Typ der Ausgabedatei {!r}"
-
-#: src/fb_tools/application/cfg_converter.py:294
+#: src/fb_tools/application/cfg_converter.py:250
 msgid "Converting options"
 msgstr "Konvertierungsoptionen"
 
-#: src/fb_tools/application/cfg_converter.py:305 src/fb_tools/application/cfg_converter.py:323
+#: src/fb_tools/application/cfg_converter.py:261 src/fb_tools/application/cfg_converter.py:279
 msgid "CFG_TYPE"
 msgstr "KONFIG_TYP"
 
-#: src/fb_tools/application/cfg_converter.py:309
+#: src/fb_tools/application/cfg_converter.py:265
 #, python-brace-format
 msgid "The configuration type of the source, must be one of {}."
 msgstr "Der Konfigurationstyp der Eingabe, muss einer aus {} sein."
 
-#: src/fb_tools/application/cfg_converter.py:327
+#: src/fb_tools/application/cfg_converter.py:283
 #, python-brace-format
 msgid "The configuration type of the target, must be one of {}."
 msgstr "Der Konfigurationstyp der Ausgabe, muss einer aus {} sein."
 
-#: src/fb_tools/application/cfg_converter.py:333
+#: src/fb_tools/application/cfg_converter.py:289
 #, python-brace-format
 msgid ""
 "The maximum number of characters per line in the output. The default is the width of the current"
@@ -421,7 +397,7 @@ msgstr ""
 "aktuellen Terminals. Wenn diese nicht festgestellt werden kan, dann beträgt die Vorgabe-Breite "
 "{} Zeichen."
 
-#: src/fb_tools/application/cfg_converter.py:349
+#: src/fb_tools/application/cfg_converter.py:305
 msgid ""
 "The amount of indentation added for each nesting level. The default depends of the output "
 "configuration type. For YAML output it is 2, JSON and HJSON it is None (compact output), and for"
@@ -431,154 +407,154 @@ msgstr ""
 "hängt vom KKonfigurationstyp der Ausgabe ab. Für eine Ausgabe als YAML beträgt sie 2, für JSON "
 "und HJSON beträgt sie None (kompakte Ausgabe), und für Dump und Toml beträgt sie 4."
 
-#: src/fb_tools/application/cfg_converter.py:378
+#: src/fb_tools/application/cfg_converter.py:334
 msgid "INPUT_FILE"
 msgstr "EINGABE_DATEI"
 
-#: src/fb_tools/application/cfg_converter.py:383
+#: src/fb_tools/application/cfg_converter.py:339
 #, python-brace-format
 msgid "The filename of the input file. Use {i!r} to read from {f} (which is the default)."
 msgstr "Der Dateiname der Eingabedatei. Verwende {i!r}, um von {f} zu lesen (was die Vorgabe ist)."
 
-#: src/fb_tools/application/cfg_converter.py:390
+#: src/fb_tools/application/cfg_converter.py:346
 msgid "OUTPUT_FILE"
 msgstr "AUSGABE_DATEI"
 
-#: src/fb_tools/application/cfg_converter.py:395
+#: src/fb_tools/application/cfg_converter.py:351
 #, python-brace-format
 msgid "The filename of the output file. Use {i!r} to write to {f} (which is the default)."
 msgstr "Der Dateiname der Ausgabedatei. Verwende {i!r}, um auf {f} zu schreiben (was die Vorgabe ist)."
 
-#: src/fb_tools/application/cfg_converter.py:403
+#: src/fb_tools/application/cfg_converter.py:359
 msgid "Options for reading inifiles"
 msgstr "Optionen zum Lesen von Ini-Dateien."
 
-#: src/fb_tools/application/cfg_converter.py:417 src/fb_tools/application/cfg_converter.py:454
+#: src/fb_tools/application/cfg_converter.py:373 src/fb_tools/application/cfg_converter.py:410
 msgid "PREFIXES"
 msgstr "PRÄFIXE"
 
-#: src/fb_tools/application/cfg_converter.py:427
+#: src/fb_tools/application/cfg_converter.py:383
 msgid "DELIMITERS"
 msgstr "TRENNZEICHEN"
 
-#: src/fb_tools/application/cfg_converter.py:436
+#: src/fb_tools/application/cfg_converter.py:392
 msgid "Don't allow multi-line values in inifiles."
 msgstr "Werte mit mehreren Zeilen in Ini-Dateien nicht erlauben. "
 
-#: src/fb_tools/application/cfg_converter.py:469
+#: src/fb_tools/application/cfg_converter.py:425
 msgid "Dump output options"
 msgstr "Dump-Ausgabeoptionen"
 
-#: src/fb_tools/application/cfg_converter.py:494
+#: src/fb_tools/application/cfg_converter.py:450
 msgid "Dictionaries will not be outputted sorted by key."
 msgstr "Dictionaries werden nicht nach ihren Schlüsseln sortiert ausgegeben."
 
-#: src/fb_tools/application/cfg_converter.py:510
+#: src/fb_tools/application/cfg_converter.py:466
 msgid "YAML output options"
 msgstr "YAML-Ausgabeoptionen"
 
-#: src/fb_tools/application/cfg_converter.py:523
+#: src/fb_tools/application/cfg_converter.py:479
 msgid "Unicode characters are not allowed in YAML output."
 msgstr "Unicode-Zeichen sind in der YAML-Ausgabe nicht erlaubt."
 
-#: src/fb_tools/application/cfg_converter.py:537
+#: src/fb_tools/application/cfg_converter.py:493
 msgid "STYLE"
 msgstr "STIL"
 
-#: src/fb_tools/application/cfg_converter.py:547
+#: src/fb_tools/application/cfg_converter.py:503
 msgid "Don't print an explicit start marker in YAML output."
 msgstr "Keine explizite Starmarkiering in der YAML-Ausgabe ausgeben."
 
-#: src/fb_tools/application/cfg_converter.py:554
+#: src/fb_tools/application/cfg_converter.py:510
 msgid "Print an explicit end marker in YAML output."
 msgstr "Gebe eine explizite Ende-Markierung in der YAML-Ausgabe aus."
 
-#: src/fb_tools/application/cfg_converter.py:560
+#: src/fb_tools/application/cfg_converter.py:516
 msgid "JSON output options"
 msgstr "JSON-Ausgabeoptionen"
 
-#: src/fb_tools/application/cfg_converter.py:579
+#: src/fb_tools/application/cfg_converter.py:535
 msgid "HJSON output options"
 msgstr "HJSON-Ausgabeoptionen"
 
-#: src/fb_tools/application/cfg_converter.py:612
+#: src/fb_tools/application/cfg_converter.py:575
 msgid "Evaluate all options for the particular configuration types from command line."
 msgstr "Ermittle alle Optionen der einzelnen Konfigurationstypen aus der Kommandozeile."
 
-#: src/fb_tools/application/cfg_converter.py:632
+#: src/fb_tools/application/cfg_converter.py:595
 msgid "Evaluate options for dumping the output."
 msgstr "Ermittle Optionen zum Dumpen der Ausgabe."
 
-#: src/fb_tools/application/cfg_converter.py:662
+#: src/fb_tools/application/cfg_converter.py:625
 msgid "Options for dumping the output:"
 msgstr "Optionen zum Dumpen der Ausgabe:"
 
-#: src/fb_tools/application/cfg_converter.py:671
+#: src/fb_tools/application/cfg_converter.py:634
 msgid "Evaluate options for reading inifiles."
 msgstr "Ermittle Optionen zum Lesen von Ini-Dateien."
 
-#: src/fb_tools/application/cfg_converter.py:710
+#: src/fb_tools/application/cfg_converter.py:673
 msgid "Options for reading inifiles:"
 msgstr "Optionen zum Lesen von Ini-Dateien:"
 
-#: src/fb_tools/application/cfg_converter.py:719
+#: src/fb_tools/application/cfg_converter.py:682
 msgid "Evaluate options for generating YAML output."
 msgstr "Ermittle Optionen zum Generieren von YAML-Ausgabe."
 
-#: src/fb_tools/application/cfg_converter.py:765
+#: src/fb_tools/application/cfg_converter.py:728
 msgid "Options for generating YAML output:"
 msgstr "Optionen zum Generieren von YAML-Ausgabe:"
 
-#: src/fb_tools/application/cfg_converter.py:774
+#: src/fb_tools/application/cfg_converter.py:737
 msgid "Evaluate options for generating JSON output."
 msgstr "Ermittle Optionen zum Generieren von JSON-Ausgabe."
 
-#: src/fb_tools/application/cfg_converter.py:796
+#: src/fb_tools/application/cfg_converter.py:759
 msgid "Options for generating JSON output:"
 msgstr "Optionen zum Generieren von JSON-Ausgabe:"
 
-#: src/fb_tools/application/cfg_converter.py:805
+#: src/fb_tools/application/cfg_converter.py:768
 msgid "Evaluate options for generating HJSON output."
 msgstr "Ermittle Optionen zum Generieren von HJSON-Ausgabe."
 
-#: src/fb_tools/application/cfg_converter.py:827
+#: src/fb_tools/application/cfg_converter.py:790
 msgid "Options for generating HJSON output:"
 msgstr "Optionen zum Generieren von HJSON-Ausgabe:"
 
-#: src/fb_tools/application/cfg_converter.py:836
+#: src/fb_tools/application/cfg_converter.py:799
 msgid "Evaluate options for generating Toml output."
 msgstr "Ermittle Optionen zum Generieren von TOML-Ausgabe."
 
-#: src/fb_tools/application/cfg_converter.py:848
+#: src/fb_tools/application/cfg_converter.py:811
 msgid "Options for generating TOML output:"
 msgstr "Optionen zum Generieren von TOML-Ausgabe."
 
-#: src/fb_tools/application/cfg_converter.py:856
+#: src/fb_tools/application/cfg_converter.py:819
 #, python-brace-format
 msgid "Starting {a}, version '{v}' ..."
 msgstr "Starte {a}, Version »{v}« …"
 
-#: src/fb_tools/application/cfg_converter.py:865
+#: src/fb_tools/application/cfg_converter.py:828
 #, python-brace-format
 msgid "Could not read or evaluate configuration file '{}':"
 msgstr "Konnte Konfigurationsdate »{}« oder auswerten:"
 
-#: src/fb_tools/application/cfg_converter.py:882
+#: src/fb_tools/application/cfg_converter.py:845
 #, python-brace-format
 msgid "Trying to read from '{}' ..."
 msgstr "Versuche von »{}« zu lesen …"
 
-#: src/fb_tools/application/cfg_converter.py:890
+#: src/fb_tools/application/cfg_converter.py:853
 #, python-brace-format
 msgid "Detected config type of '{infile}': {cfgtype}"
 msgstr "Ermittelter Konfigurationstyp von »{infile}«: {cfgtype}"
 
-#: src/fb_tools/application/cfg_converter.py:911
+#: src/fb_tools/application/cfg_converter.py:874
 #, python-brace-format
 msgid "Guessed config type of {fo} is '{t}'."
 msgstr "Erratener Konfigurationstyp von {fo} ist »{t}«."
 
-#: src/fb_tools/application/cfg_converter.py:935 src/fb_tools/application/get_file_rm.py:734
+#: src/fb_tools/application/cfg_converter.py:898 src/fb_tools/application/get_file_rm.py:671
 #: src/fb_tools/application/show_spinner.py:322
 #, python-brace-format
 msgid ""
@@ -588,22 +564,22 @@ msgstr ""
 "{c}-Objekt:\n"
 "{a}"
 
-#: src/fb_tools/application/get_file_rm.py:61
+#: src/fb_tools/application/get_file_rm.py:63
 #, python-brace-format
 msgid "Value must be at least {m} - {v} was given."
 msgstr "Der Wert muss mindestens {m} sein - {v} wurde gegeben."
 
-#: src/fb_tools/application/get_file_rm.py:102
+#: src/fb_tools/application/get_file_rm.py:104
 #, python-brace-format
 msgid "The given pattern {!r} is not a valid date pattern"
 msgstr "Das übergebene Muster {!r} is kein gültiges Datums-Muster"
 
-#: src/fb_tools/application/get_file_rm.py:106
+#: src/fb_tools/application/get_file_rm.py:108
 #, python-format
 msgid ". There must be exactly one occurence of '%Y', one of '%m' and one of '%d'."
 msgstr ". Es muss exakt einmal »%Y«, einmal »%m« und einmal »%d« angegeben werden."
 
-#: src/fb_tools/application/get_file_rm.py:138
+#: src/fb_tools/application/get_file_rm.py:162
 msgid ""
 "Returns a newline separated list of files generated from file globbing patterns given as "
 "arguments to this application, where all files are omitted, which should not be removed."
@@ -612,187 +588,197 @@ msgstr ""
 "welches als Kommando-Zeilen-Argument dieser Anwendung übergeben wurde, generiert wurde, wobei "
 "alle Datein fehlen, welche nicht gelöscht werden sollen."
 
-#: src/fb_tools/application/get_file_rm.py:174 src/fb_tools/application/get_file_rm.py:193
-#: src/fb_tools/application/get_file_rm.py:212 src/fb_tools/application/get_file_rm.py:231
-#: src/fb_tools/application/get_file_rm.py:250
-#, python-brace-format
-msgid "Wrong value {v} for {n}, must be >= {m}"
-msgstr "Ungültiger Wert {v} für {n}, muss größer als oder gleich {m} sein"
-
-#: src/fb_tools/application/get_file_rm.py:274
+#: src/fb_tools/application/get_file_rm.py:183
 msgid "File options"
 msgstr "Dateioptionen"
 
-#: src/fb_tools/application/get_file_rm.py:281
+#: src/fb_tools/application/get_file_rm.py:189
+msgid "PATTERN"
+msgstr "MUSTER"
+
+#: src/fb_tools/application/get_file_rm.py:192
+#, python-brace-format, python-format
+msgid ""
+"The pattern used to detect the rotation date of the file from filename. Mandatory placeholders "
+"in the pattern are: %%Y for the rotation year (four digits), %%m for the rotation month (two "
+"digits) and %%d for the rotation day (also two digits). All these placeholders must be included "
+"exactly one time in the pattern. The default pattern is: '{}'."
+msgstr ""
+"Das Muster, das zum Feststellen des Rotationsdatums der Datei aus dem Datenamen verwendet wird. "
+"Die notwendigen Platzhalter im Muster sind: %%Y für das Jahr der Rotation (vier Ziffern), %%m für "
+"den Monat der Rotation (zwei Ziffern) und %%d für den Tag der Rotation (ebenfalls zwei Ziffern). "
+"All diese Platzhalter müssen exakt einmal im Muster vorkommen. Das Vorgabe-Muster ist: '{}'."
+
+#: src/fb_tools/application/get_file_rm.py:206
 msgid "File pattern to generate list of files to remove."
 msgstr "Dateimuster, um die Liste der zu löschenden Dateien zu generieren."
 
-#: src/fb_tools/application/get_file_rm.py:284
+#: src/fb_tools/application/get_file_rm.py:209
 msgid "Keep options"
 msgstr "Optionen zum Aufbewahren"
 
-#: src/fb_tools/application/get_file_rm.py:289
+#: src/fb_tools/application/get_file_rm.py:214
 msgid "NR_FILES"
 msgstr "ANZAHL_DATEIEN"
 
-#: src/fb_tools/application/get_file_rm.py:295
+#: src/fb_tools/application/get_file_rm.py:220
 #, python-brace-format
 msgid "How many of the last files should be kept (default: {default}, minimum: {min})?"
 msgstr "Wieviele der letzten Dateien sollen aufbewahrt werden (Vorgabe: {default}, Minimum {min})?"
 
-#: src/fb_tools/application/get_file_rm.py:303
+#: src/fb_tools/application/get_file_rm.py:228
 msgid "DAYS"
 msgstr "TAGE"
 
-#: src/fb_tools/application/get_file_rm.py:309
+#: src/fb_tools/application/get_file_rm.py:234
 #, python-brace-format
 msgid "How many files one per day from today on should be kept (default: {default}, minimum: {min})?"
 msgstr ""
 "Wieviele Dateien (eine pro Tag) sollen von heute an rückwärts aufbewahrt werden (Vorgabe:  "
 "{default}, Minimum {min})?"
 
-#: src/fb_tools/application/get_file_rm.py:317
+#: src/fb_tools/application/get_file_rm.py:242
 msgid "WEEKS"
 msgstr "WOCHEN"
 
-#: src/fb_tools/application/get_file_rm.py:323
+#: src/fb_tools/application/get_file_rm.py:248
 #, python-brace-format
 msgid "How many files one per week from today on should be kept (default: {default}, minimum: {min})?"
 msgstr ""
 "Wieviele Dateien (eine pro Woche) sollen von heute an rückwärts aufbewahrt werden (Vorgabe:  "
 "{default}, Minimum {min})?"
 
-#: src/fb_tools/application/get_file_rm.py:331
+#: src/fb_tools/application/get_file_rm.py:256
 msgid "MONTHS"
 msgstr "MONATE"
 
-#: src/fb_tools/application/get_file_rm.py:337
+#: src/fb_tools/application/get_file_rm.py:262
 #, python-brace-format
 msgid "How many files one per month from today on should be kept (default: {default}, minimum: {min})?"
 msgstr ""
 "Wieviele Dateien (eine pro Monat) sollen von heute an rückwärts aufbewahrt werden (Vorgabe:  "
 "{default}, Minimum {min})?"
 
-#: src/fb_tools/application/get_file_rm.py:345
+#: src/fb_tools/application/get_file_rm.py:270
 msgid "YEARS"
 msgstr "JAHRE"
 
-#: src/fb_tools/application/get_file_rm.py:351
+#: src/fb_tools/application/get_file_rm.py:276
 #, python-brace-format
 msgid "How many files one per year from today on should be kept (default: {default}, minimum: {min})?"
 msgstr ""
 "Wieviele Dateien (eine pro Jahr) sollen von heute an rückwärts aufbewahrt werden (Vorgabe:  "
 "{default}, Minimum {min})?"
 
-#: src/fb_tools/application/get_file_rm.py:381
+#: src/fb_tools/application/get_file_rm.py:308
 #, python-brace-format
 msgid "Resolving date pattern {}."
 msgstr "Löse Datumsmuster {} auf."
 
-#: src/fb_tools/application/get_file_rm.py:403
+#: src/fb_tools/application/get_file_rm.py:335
 msgid "Checking given files..."
 msgstr "Überprüfe übergebene Dateien …"
 
-#: src/fb_tools/application/get_file_rm.py:408
+#: src/fb_tools/application/get_file_rm.py:340
 #, python-brace-format
 msgid "Checking given file {} ..."
 msgstr "Überprüfe übergebene Datei {} …"
 
-#: src/fb_tools/application/get_file_rm.py:417
+#: src/fb_tools/application/get_file_rm.py:349
 msgid "Resolved paths:"
 msgstr "Aufgelöste Pfade:"
 
-#: src/fb_tools/application/get_file_rm.py:420
+#: src/fb_tools/application/get_file_rm.py:352
 #, python-brace-format
 msgid "File pattern {!r} does not match any files."
 msgstr "Das Dateimuster {!r} passt auf keine Dateien."
 
-#: src/fb_tools/application/get_file_rm.py:425
+#: src/fb_tools/application/get_file_rm.py:364
 #, python-brace-format
 msgid "Checking {!r} ..."
 msgstr "Überprüfe {!r} …"
 
-#: src/fb_tools/application/get_file_rm.py:431
+#: src/fb_tools/application/get_file_rm.py:370
 #, python-brace-format
 msgid "File {!r} is a regular file."
 msgstr "Die Datei {!r} ist eine reguläre Datei."
 
-#: src/fb_tools/application/get_file_rm.py:434
+#: src/fb_tools/application/get_file_rm.py:373
 #, python-brace-format
 msgid "Path {!r} is a directory."
 msgstr "Der Pfad {!r} ist ein Verzeichnis."
 
-#: src/fb_tools/application/get_file_rm.py:442
+#: src/fb_tools/application/get_file_rm.py:381
 #, python-brace-format
 msgid "File {fi} does not match pattern {pa}."
 msgstr "Die Datei {fi} passt nicht in das Dateimuster {pa}."
 
-#: src/fb_tools/application/get_file_rm.py:455
+#: src/fb_tools/application/get_file_rm.py:394
 #, python-brace-format
 msgid "Date in file {fi!r} is not a valid date: {e}."
 msgstr "Das Datum in der Datei {fi!r} ist kein gültiges Datum: {e}."
 
-#: src/fb_tools/application/get_file_rm.py:507
+#: src/fb_tools/application/get_file_rm.py:444
 msgid "Did not found any files to evaluate."
 msgstr "Fand keine Dateien zur Auswertung"
 
-#: src/fb_tools/application/get_file_rm.py:539
+#: src/fb_tools/application/get_file_rm.py:476
 #, python-brace-format
 msgid "Keeping last file ..."
 msgid_plural "Keeping last {} files ..."
 msgstr[0] "Behalte die letzte Datei …"
 msgstr[1] "Behalte die letzten {} Dateien …"
 
-#: src/fb_tools/application/get_file_rm.py:545
+#: src/fb_tools/application/get_file_rm.py:482
 #, python-brace-format
 msgid "Keep last file {!r}."
 msgstr "Behalte die letzte Datei {!r}."
 
-#: src/fb_tools/application/get_file_rm.py:550
+#: src/fb_tools/application/get_file_rm.py:487
 msgid "Files to keep:"
 msgstr "Zu behaltende Dateien:"
 
-#: src/fb_tools/application/get_file_rm.py:571
+#: src/fb_tools/application/get_file_rm.py:508
 msgid "Files to keep for year:"
 msgstr "Dateien, die für Jahr zu behalten sind:"
 
-#: src/fb_tools/application/get_file_rm.py:593
+#: src/fb_tools/application/get_file_rm.py:530
 #, python-brace-format
 msgid "Got last month: {!r}"
 msgstr "Ermittelter letzter Monat: {!r}"
 
-#: src/fb_tools/application/get_file_rm.py:606
+#: src/fb_tools/application/get_file_rm.py:543
 msgid "Files to keep for month:"
 msgstr "Dateien, die für Monat zu behalten sind:"
 
-#: src/fb_tools/application/get_file_rm.py:620
+#: src/fb_tools/application/get_file_rm.py:557
 #, python-brace-format
 msgid "Got last Monday: {!r}"
 msgstr "Ermittelter letzter Montag: {!r}"
 
-#: src/fb_tools/application/get_file_rm.py:632
+#: src/fb_tools/application/get_file_rm.py:569
 msgid "Files to keep for week:"
 msgstr "Dateien, die für Woche zu behalten sind:"
 
-#: src/fb_tools/application/get_file_rm.py:645
+#: src/fb_tools/application/get_file_rm.py:582
 #, python-brace-format
 msgid "Got last day: {!r}"
 msgstr "Ermittelter letzter Tag: {!r}"
 
-#: src/fb_tools/application/get_file_rm.py:655
+#: src/fb_tools/application/get_file_rm.py:592
 msgid "Keeping all files from today."
 msgstr "Aufheben aller Dateien von heute."
 
-#: src/fb_tools/application/get_file_rm.py:662
+#: src/fb_tools/application/get_file_rm.py:599
 msgid "Files to keep for day:"
 msgstr "Dateien, die für Tag zu behalten sind:"
 
-#: src/fb_tools/application/get_file_rm.py:679
+#: src/fb_tools/application/get_file_rm.py:616
 #, python-brace-format
 msgid "Trying to get date of file {!r}."
 msgstr "Versuche das Datum aus der Datei {!r} zu entnehmen."
 
-#: src/fb_tools/application/get_file_rm.py:718
+#: src/fb_tools/application/get_file_rm.py:655
 msgid "Explored and assigned files:"
 msgstr "Ermittelte und zugewiesene Dateien:"
 
@@ -930,7 +916,7 @@ msgstr "Das Verzeichnis {!r} existiert nicht."
 msgid "Path {!r} exists, but is not a directory."
 msgstr "Der angegebene Pfad {!r} existiert, ist aber kein Verzeichnis."
 
-#: src/fb_tools/application/get_file_rm.py:436 src/fb_tools/argparse_actions.py:256
+#: src/fb_tools/application/get_file_rm.py:375 src/fb_tools/argparse_actions.py:256
 #: src/fb_tools/argparse_actions.py:290
 #, python-brace-format
 msgid "File {!r} is not a regular file."
@@ -946,7 +932,7 @@ msgstr "Die Datei {!r} ist nicht schreibbar."
 msgid "Directory {!r} is not writeable."
 msgstr "In das angegebene Verzeichnis {!r} kann nicht geschrieben werden."
 
-#: src/fb_tools/application/get_file_rm.py:427 src/fb_tools/argparse_actions.py:287
+#: src/fb_tools/application/get_file_rm.py:366 src/fb_tools/argparse_actions.py:287
 #: src/fb_tools/multi_config/files.py:218
 #, python-brace-format
 msgid "File {!r} does not exists."
@@ -970,50 +956,50 @@ msgstr "unbestimmter Fehler."
 msgid "Exception happened"
 msgstr "Aufgetretene Ausnahme"
 
-#: src/fb_tools/cfg_app.py:159
+#: src/fb_tools/cfg_app.py:158
 #, python-brace-format
 msgid "Parameter {cls!r} must be a subclass of {clinfo!r}."
 msgstr "Der Parameter {cls!r} muss eine von {clinfo!r} abgeleitete Klasse sein."
 
-#: src/fb_tools/cfg_app.py:238
+#: src/fb_tools/cfg_app.py:237
 msgid "Config options and options for logging"
 msgstr "Konfigurations- und Logging-Optionen"
 
-#: src/fb_tools/application/get_file_rm.py:278 src/fb_tools/cfg_app.py:246 src/fb_tools/cfg_app.py:259
+#: src/fb_tools/application/get_file_rm.py:203 src/fb_tools/cfg_app.py:245 src/fb_tools/cfg_app.py:258
 msgid "FILE"
 msgstr "DATEI"
 
-#: src/fb_tools/cfg_app.py:249
+#: src/fb_tools/cfg_app.py:248
 msgid "Configuration files to use additional to the standard configuration files."
 msgstr "Zusätzlich zu den Standard-Konfigurationsdateien zu benutzende Dateien."
 
-#: src/fb_tools/cfg_app.py:252
+#: src/fb_tools/cfg_app.py:251
 msgid "A logfile for storing all logging output."
 msgstr "Eine Logdatei, um alle Log-Ausgaben hineinzuschreiben."
 
-#: src/fb_tools/application/cfg_converter.py:414 src/fb_tools/application/cfg_converter.py:424
-#: src/fb_tools/application/cfg_converter.py:451 src/fb_tools/cfg_app.py:254
+#: src/fb_tools/application/cfg_converter.py:370 src/fb_tools/application/cfg_converter.py:380
+#: src/fb_tools/application/cfg_converter.py:407 src/fb_tools/cfg_app.py:253
 #, python-brace-format
 msgid "Default: {!r}."
 msgstr "Vorgabe: {!r}."
 
-#: src/fb_tools/cfg_app.py:269
+#: src/fb_tools/cfg_app.py:268
 msgid "Got command line arguments:"
 msgstr "Erhaltene Kommandozeilen-Argumente:"
 
-#: src/fb_tools/cfg_app.py:315
+#: src/fb_tools/cfg_app.py:314
 msgid "Error on reading configuration:"
 msgstr "Fehler beim Lesen der Konfiguration:"
 
-#: src/fb_tools/cfg_app.py:356
+#: src/fb_tools/cfg_app.py:355
 msgid "file is not writeable."
 msgstr "die Datei ist nicht schreibbar."
 
-#: src/fb_tools/cfg_app.py:359
+#: src/fb_tools/cfg_app.py:358
 msgid "no write access to directory."
 msgstr "kein Schreibzugriff auf das Verzeichnis."
 
-#: src/fb_tools/cfg_app.py:361
+#: src/fb_tools/cfg_app.py:360
 #, python-brace-format
 msgid "Start logging into file {!r} ..."
 msgstr "Beginne Logging in Datei {!r} …"
@@ -2474,135 +2460,135 @@ msgstr "Ungültiger Konfigurationstyp {t!r} - wurde nicht in {w!r} gefunden."
 msgid "The base directory {!r} is not existing or not a directory."
 msgstr "Das Basis-Verzeichnis {!r} existiert nicht oder ist kein Verzeichnis."
 
-#: src/fb_tools/pidfile.py:70
+#: src/fb_tools/pidfile.py:76
 #, python-brace-format
 msgid "Invalid pidfile {f!r} given: {r}"
 msgstr "Ungültige PID-Datei {f!r} übergeben: {r}"
 
-#: src/fb_tools/pidfile.py:72
+#: src/fb_tools/pidfile.py:78
 #, python-brace-format
 msgid "Invalid pidfile {!r} given."
 msgstr "Ungültige PID-Datei {!r} übergeben."
 
-#: src/fb_tools/pidfile.py:98
+#: src/fb_tools/pidfile.py:104
 #, python-brace-format
 msgid "The pidfile {f!r} is currently in use by the application with the PID {p}."
 msgstr "Die PID-Datei {f!r} wird gegenwärtig von der Anwendung mit der PID {p} verwendet."
 
-#: src/fb_tools/pidfile.py:172
+#: src/fb_tools/pidfile.py:189
 #, python-brace-format
 msgid "No filename given on initializing {} object."
 msgstr "Kein Dateiname bei der Initialisierung des {}-Ojektes angegeben."
 
-#: src/fb_tools/pidfile.py:290
+#: src/fb_tools/pidfile.py:273
 #, python-brace-format
 msgid "Pidfile {!r} doesn't exists, not removing."
 msgstr "Die PID-Datei {!r} existiert nicht, und wird deshalb auch nicht gelöscht."
 
-#: src/fb_tools/pidfile.py:297
+#: src/fb_tools/pidfile.py:280
 #, python-brace-format
 msgid "Auto removing disabled, don't deleting {!r}."
 msgstr "Automatisches Löschen deaktiviert, {!r} wird nicht gelöscht."
 
-#: src/fb_tools/pidfile.py:302
+#: src/fb_tools/pidfile.py:285
 #, python-brace-format
 msgid "Removing pidfile {!r} ..."
 msgstr "Lösche PID-Datei {!r} …"
 
-#: src/fb_tools/pidfile.py:305 src/fb_tools/pidfile.py:340
+#: src/fb_tools/pidfile.py:288 src/fb_tools/pidfile.py:323
 msgid "Just kidding ..."
 msgstr "Ich mach doch nur Spaß …"
 
-#: src/fb_tools/pidfile.py:310
+#: src/fb_tools/pidfile.py:293
 #, python-brace-format
 msgid "Could not delete pidfile {f!r}: {e}"
 msgstr "Konnte PID-Datei {f!r} nicht löschen: {e}"
 
-#: src/fb_tools/pidfile.py:329 src/fb_tools/pidfile.py:393
+#: src/fb_tools/pidfile.py:312 src/fb_tools/pidfile.py:376
 #, python-brace-format
 msgid "Invalid PID {p} for creating pidfile {f!r} given."
 msgstr "Ungültige PID {p} zur Erstellung der PID-Datei {f!r} übergeben."
 
-#: src/fb_tools/pidfile.py:338
+#: src/fb_tools/pidfile.py:321
 #, python-brace-format
 msgid "Deleting pidfile {!r} ..."
 msgstr "Lösche PID-Datei {!r} …"
 
-#: src/fb_tools/pidfile.py:348
+#: src/fb_tools/pidfile.py:331
 #, python-brace-format
 msgid "Trying opening {!r} exclusive ..."
 msgstr "Versuche {!r} exklusiv zu öffnen …"
 
-#: src/fb_tools/pidfile.py:352 src/fb_tools/pidfile.py:405
+#: src/fb_tools/pidfile.py:335 src/fb_tools/pidfile.py:388
 #, python-brace-format
 msgid "Simulation mode - don't real writing in {!r}."
 msgstr "Simulationsmodus - es wird nicht wirklich nach {!r} geschrieben."
 
-#: src/fb_tools/pidfile.py:362
+#: src/fb_tools/pidfile.py:345
 #, python-brace-format
 msgid "Error on creating pidfile {f!r}: {e}"
 msgstr "Fehler beim Erstellen der PID-Datei {f!r}: {e}"
 
-#: src/fb_tools/pidfile.py:366 src/fb_tools/pidfile.py:411
+#: src/fb_tools/pidfile.py:349 src/fb_tools/pidfile.py:394
 #, python-brace-format
 msgid "Writing {p} into {f!r} ..."
 msgstr "Schreibe {p} nach {f!r} …"
 
-#: src/fb_tools/pidfile.py:387
+#: src/fb_tools/pidfile.py:370
 #, python-brace-format
 msgid "Calling {} on a not self created pidfile."
 msgstr "Aufruf von {} bei einer nicht selbst erstellten PID-Datei."
 
-#: src/fb_tools/pidfile.py:401
+#: src/fb_tools/pidfile.py:384
 #, python-brace-format
 msgid "Trying opening {!r} for recreate ..."
 msgstr "Versuche {!r} zum Wiedererstellen zu öffnen …"
 
-#: src/fb_tools/pidfile.py:417
+#: src/fb_tools/pidfile.py:400
 #, python-brace-format
 msgid "Error on recreating pidfile {f!r}: {e}"
 msgstr "Fehler beim Wiedererstellen der PID-Datei {f!r}: {e}"
 
-#: src/fb_tools/pidfile.py:442
+#: src/fb_tools/pidfile.py:425
 #, python-brace-format
 msgid "Pidfile parent directory {!r} doesn't exists."
 msgstr "Das Eltern-Verzeichnis der PID-Datei {!r} existiert nicht."
 
-#: src/fb_tools/pidfile.py:447
+#: src/fb_tools/pidfile.py:430
 #, python-brace-format
 msgid "Pidfile parent directory {!r} is not a directory."
 msgstr "Das Eltern-Verzeichnis der PID-Datei {!r} is kein Verzeichnis"
 
-#: src/fb_tools/pidfile.py:452
+#: src/fb_tools/pidfile.py:435
 #, python-brace-format
 msgid "No write access to pidfile parent directory {!r}."
 msgstr "Kein Schreibzugriff auf das Eltern-Verzeichnis der PID-Datei {!r}."
 
-#: src/fb_tools/pidfile.py:460
+#: src/fb_tools/pidfile.py:443
 msgid "It is not a regular file."
 msgstr "Es ist keine reguläre Datei."
 
-#: src/fb_tools/pidfile.py:478
+#: src/fb_tools/pidfile.py:461
 #, python-brace-format
 msgid "Reading content of pidfile {!r} ..."
 msgstr "Lese Inhalt der PID-Datei {!r} …"
 
-#: src/fb_tools/pidfile.py:498
+#: src/fb_tools/pidfile.py:481
 #, python-brace-format
 msgid "No useful information found in pidfile {f!r}: {z!r}"
 msgstr "Keine sinnvollen Informationen in der PID-Datei {f!r} gefunden: {z!r}"
 
-#: src/fb_tools/pidfile.py:504
+#: src/fb_tools/pidfile.py:487
 #, python-brace-format
 msgid "Trying check for process with PID {} ..."
 msgstr "Versuche den Prozess mit der PID {} zu überprüfen …"
 
-#: src/fb_tools/pidfile.py:510
+#: src/fb_tools/pidfile.py:493
 #, python-brace-format
 msgid "Process with PID {} anonymous died."
 msgstr "Der Prozess mit der PID {} ist anonym verstorben."
 
-#: src/fb_tools/pidfile.py:514
+#: src/fb_tools/pidfile.py:497
 #, python-brace-format
 msgid "No permission to signal the process {} ..."
 msgstr "Keine Rechte zum Senden von Signalen an Prozess {} …"
