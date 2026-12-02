@@ -41,7 +41,7 @@ from .errors import ReadTimeoutError
 from .handling_obj import HandlingObject
 from .xlate import XLATOR
 
-__version__ = "0.6.8"
+__version__ = "0.6.9"
 
 LOG = logging.getLogger(__name__)
 
@@ -291,7 +291,7 @@ class AnyConfigHandler(HandlingObject):
                         cs_def=self.encoding,
                         cs_found=chardet_result["encoding"],
                     )
-                    LOG.warn(msg)
+                    LOG.warning(msg)
                 return self.encoding
             encoding = chardet_result["encoding"]
         except Exception as e:
@@ -674,7 +674,7 @@ class AnyConfigHandler(HandlingObject):
                     msg = _("File '{}' is already existing and will be overridden.").format(
                         self.colored(str(fo), "yellow")
                     )
-                    LOG.warn(msg)
+                    LOG.warning(msg)
                 else:
                     prompt = (
                         _(

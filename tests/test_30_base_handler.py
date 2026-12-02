@@ -19,6 +19,11 @@ try:
 except ImportError:
     import unittest
 
+try:
+    from semver import Version
+except ImportError:
+    from semver import VersionInfo as Version
+
 from babel.dates import LOCALTZ
 
 libdir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src"))
@@ -62,7 +67,9 @@ class TestFbBaseHandler(FbToolsTestcase):
 
         import fb_tools.handler
 
-        LOG.debug("Version of fb_tools.handler: {!r}".format(fb_tools.handler.__version__))
+        LOG.debug("Version of fb_tools.handler: {!r}".format(
+            str(fb_tools.handler.__version__)
+        ))
 
         LOG.info("Test import of BaseHandler from fb_tools.handler ...")
         from fb_tools.handler import BaseHandler
@@ -77,6 +84,8 @@ class TestFbBaseHandler(FbToolsTestcase):
         import fb_tools.handler
         from fb_tools.handler import BaseHandler
 
+        mod_handler_version = Version.parse(fb_tools.handler.__version__)
+
         BaseHandler.fileio_timeout = 10
         hdlr = BaseHandler(
             appname=self.appname,
@@ -89,7 +98,7 @@ class TestFbBaseHandler(FbToolsTestcase):
         self.assertEqual(hdlr.appname, self.appname)
         self.assertEqual(hdlr.verbose, self.verbose)
         self.assertIsNotNone(hdlr.base_dir)
-        self.assertEqual(hdlr.version, fb_tools.handler.__version__)
+        self.assertEqual(hdlr.version, mod_handler_version)
         self.assertFalse(hdlr.simulate)
         self.assertFalse(hdlr.force)
         self.assertFalse(hdlr.quiet)

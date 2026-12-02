@@ -29,7 +29,7 @@ from . import GenericSocket
 from ..errors import GenericSocketError
 from ..xlate import XLATOR
 
-__version__ = "0.6.0"
+__version__ = "0.6.1"
 
 LOG = logging.getLogger(__name__)
 
@@ -494,7 +494,7 @@ class UnixSocket(GenericSocket):
 
         if do_chown:
             if os.geteuid():
-                LOG.warn(_("Only root may change the ownership of a socket."))
+                LOG.warning(_("Only root may change the ownership of a socket."))
                 return
             if self.verbose > 1:
                 msg = _(
