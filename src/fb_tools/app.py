@@ -30,6 +30,7 @@ from fb_logging.colored import ColoredFormatter
 from . import __version__ as __pkg_version__
 from .argparse_actions import TimeoutOptionAction
 from .common import terminal_can_colors
+from .descriptors import IntegerDescriptor
 from .errors import FbAppError
 from .errors import FunctionNotImplementedError
 from .handling_obj import HandlingObject
@@ -39,7 +40,7 @@ from .xlate import __lib_dir__ as __xlate_lib_dir__
 from .xlate import __mo_file__ as __xlate_mo_file__
 from .xlate import __module_dir__ as __xlate_module_dir__
 
-__version__ = "2.3.3"
+__version__ = "2.4.0"
 LOG = logging.getLogger(__name__)
 
 SIGNAL_NAMES = {
@@ -106,6 +107,8 @@ class BaseApplication(HandlingObject):
 
     do_init_logging = True
 
+    exit_value = IntegerDescriptor(name="exit_value", lower_limit=0, default_value=0)
+
     # -------------------------------------------------------------------------
     def __init__(
         self,
@@ -163,7 +166,7 @@ class BaseApplication(HandlingObject):
         self._argparse_prefix_chars = argparse_prefix_chars
         self._env_prefix = None
 
-        self._exit_value = 0
+        self.exit_value = 0
         """
         @ivar: return value of the application for exiting with sys.exit().
         @type: int
@@ -230,20 +233,6 @@ class BaseApplication(HandlingObject):
 
     # -----------------------------------------------------------
     @property
-    def exit_value(self):
-        """Get the return value of the application for exiting with sys.exit()."""
-        return self._exit_value
-
-    @exit_value.setter
-    def exit_value(self, value):
-        v = int(value)
-        if v >= 0:
-            self._exit_value = v
-        else:
-            LOG.warning(_("Wrong exit_value {!r}, must be >= 0.").format(value))
-
-    # -----------------------------------------------------------
-    @property
     def force_desc_msg(self):
         """Get the help text for the --force command line option."""
         msg = getattr(self, "_force_desc_msg", None)
@@ -255,11 +244,11 @@ class BaseApplication(HandlingObject):
     @property
     def exitvalue(self):
         """Get the return value of the application for exiting with sys.exit()."""
-        return self._exit_value
+        return self.exit_value
 
     @exitvalue.setter
     def exitvalue(self, value):
-        self._exit_value = int(value)
+        self.exit_value = value
 
     # -----------------------------------------------------------
     @property

@@ -25,12 +25,15 @@ import six
 
 # Own modules
 from .common import is_sequence, pp, to_bool, to_str
+from .descriptors import BooleanDescriptor
+from .descriptors import IntegerDescriptor
+from .descriptors import StringDescriptor
 from .errors import EmptyMailAddressError
 from .errors import InvalidMailAddressError
 from .obj import FbBaseObject, FbGenericBaseObject
 from .xlate import XLATOR, format_list
 
-__version__ = "2.1.3"
+__version__ = "2.2.0"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -49,16 +52,31 @@ class MailAddress(FbGenericBaseObject):
     """Class for encapsulating a mail simple address."""
 
     pat_tld = r"(?:(?:[a-z][a-z]+)|(?:xn--[a-z0-9]+))"
-    pat_valid_domain = r"@((?:[a-z0-9](?:[a-z0-9\-]*[a-z0-9])?\.)*" + pat_tld + ")"
+    pat_valid_domain = r"((?:[a-z0-9](?:[a-z0-9\-]*[a-z0-9])?\.)*" + pat_tld + ")"
+    pat_valid_domain_complete = r"@" + pat_valid_domain
 
     pat_valid_user = r"([a-z0-9](?:[a-z0-9_\-\.\+=/]*[a-z0-9=\-_])?"
     pat_valid_user += r"(?:\+[a-z0-9][a-z0-9_\-\.=/]*[a-z0-9=\-_])*)"
 
-    pat_valid_address = pat_valid_user + pat_valid_domain
+    pat_valid_address = pat_valid_user + pat_valid_domain_complete
 
     re_valid_user = re.compile(r"^" + pat_valid_user + r"$", re.IGNORECASE)
     re_valid_domain = re.compile(r"^" + pat_valid_domain + r"$", re.IGNORECASE)
+    re_valid_domain_complete = re.compile(r"^" + pat_valid_domain_complete + r"$", re.IGNORECASE)
     re_valid_address = re.compile(r"^" + pat_valid_address + r"$", re.IGNORECASE)
+
+    verbose = IntegerDescriptor(name="verbose", lower_limit=0, default_value=0)
+    empty_ok = BooleanDescriptor(name="empty_ok", default_value=False)
+    user = StringDescriptor(
+        name="user", maybe_none=True, not_empty=True, re_pattern=re_valid_user, default_value=None
+    )
+    domain = StringDescriptor(
+        name="domain",
+        maybe_none=True,
+        not_empty=True,
+        re_pattern=re_valid_domain,
+        default_value=None,
+    )
 
     # -------------------------------------------------------------------------
     @classmethod
@@ -85,7 +103,7 @@ class MailAddress(FbGenericBaseObject):
             return True
 
         if no_user_ok:
-            if cls.re_valid_domain.search(addr):
+            if cls.re_valid_domain_complete.search(addr):
                 return True
 
         e = InvalidMailAddressError(address, _("Invalid address."))
@@ -98,11 +116,9 @@ class MailAddress(FbGenericBaseObject):
     # -------------------------------------------------------------------------
     def __init__(self, user=None, domain=None, verbose=0, empty_ok=False, no_user_ok=False):
         """Initialise a MailAddress object."""
-        self._user = ""
-        self._domain = ""
-        self._verbose = 0
+        self.user = None
+        self.domain = None
         self.verbose = verbose
-        self._empty_ok = False
         self.empty_ok = empty_ok
 
         if self.verbose > 3:
@@ -124,10 +140,10 @@ class MailAddress(FbGenericBaseObject):
                         self._user = match.group(1)
                         self._domain = match.group(2)
                         return
-                    match = self.re_valid_domain.search(addr)
+                    match = self.re_valid_domain_complete.search(addr)
                     self._domain = match.group(1)
                     return
-                match = self.re_valid_domain.search(addr)
+                match = self.re_valid_domain_complete.search(addr)
                 if match:
                     self._domain = match.group(1)
                     return
@@ -153,7 +169,7 @@ class MailAddress(FbGenericBaseObject):
             c_user = None
 
         c_domain = convert_attr(domain)
-        if not self.re_valid_domain.search("@" + c_domain):
+        if not self.re_valid_domain_complete.search("@" + c_domain):
             msg = _("Invalid domain.")
             raise InvalidMailAddressError(domain, msg)
 
@@ -163,11 +179,9 @@ class MailAddress(FbGenericBaseObject):
     # -------------------------------------------------------------------------
     def _short_init(self, user, domain, verbose=0, empty_ok=False):
 
-        self._user = ""
-        self._domain = ""
-        self._verbose = 0
+        self.user = None
+        self.domain = None
         self.verbose = verbose
-        self._empty_ok = False
         self.empty_ok = empty_ok
 
         if self.verbose > 3:
@@ -179,47 +193,6 @@ class MailAddress(FbGenericBaseObject):
 
         if domain:
             self._domain = str(domain).lower().strip()
-
-    # -----------------------------------------------------------
-    @property
-    def user(self):
-        """Return the user part of the address."""
-        if self._user is None:
-            return ""
-        return self._user
-
-    # -----------------------------------------------------------
-    @property
-    def domain(self):
-        """Return the domain part of the address."""
-        if self._domain is None:
-            return ""
-        return self._domain
-
-    # -----------------------------------------------------------
-    @property
-    def verbose(self):
-        """Return the verbosity level."""
-        return getattr(self, "_verbose", 0)
-
-    @verbose.setter
-    def verbose(self, value):
-        v = int(value)
-        if v >= 0:
-            self._verbose = v
-        else:
-            msg = _("Wrong verbose level {!r}, must be >= 0").format(value)
-            raise ValueError(msg)
-
-    # -----------------------------------------------------------
-    @property
-    def empty_ok(self):
-        """Is an empty mail address valid or should there be raised an exceptiom."""
-        return self._empty_ok
-
-    @empty_ok.setter
-    def empty_ok(self, value):
-        self._empty_ok = to_bool(value)
 
     # -------------------------------------------------------------------------
     def as_dict(self, short=True):
@@ -379,39 +352,57 @@ class MailAddress(FbGenericBaseObject):
                 return True
 
         # At this point both self and other are pure MailAddress objects
+        return self._is_less_than(other)
 
-        if not self.domain:
-            if other.domain:
+    # -------------------------------------------------------------------------
+    def _is_less_than(self, other):
+
+        self_user = ""
+        if self.user is not None:
+            self_user = self.user.lower()
+        other_user = ""
+        if other.user is not None:
+            other_user = other.user.lower()
+
+        self_domain = ""
+        if self.domain is not None:
+            self_domain = self.domain.lower()
+        other_domain = ""
+        if other.domain is not None:
+            other_domain = other.domain.lower()
+
+        if not self_domain:
+            if other_domain:
                 return True
-            if not other.user:
+            if not other_user:
                 return False
-            if self.user.lower() != other.user.lower():
-                return self.user.lower() < other.user.lower()
+            if self_user != other_user:
+                return self_user < other_user
             return False
 
-        if not self.user:
-            if not self.domain:
-                if other.domain:
+        if not self_user:
+            if not self_domain:
+                if other_domain:
                     return False
                 return True
-            if not other.domain:
+            if not other_domain:
                 return False
-            if self.domain.lower() != other.domain.lower():
-                return self.domain.lower() < other.domain.lower()
+            if self_domain != other_domain:
+                return self_domain < other_domain
             return True
 
         # From here on there are existing both user and domain
-        if not other.domain:
+        if not other_domain:
             return False
-        if self.domain.lower() != other.domain.lower():
-            return self.domain.lower() < other.domain.lower()
+        if self_domain != other_domain:
+            return self_domain < other_domain
 
         # Both domains are equal now
-        if not other.user:
+        if not other_user:
             return False
 
-        if self.user.lower() != other.user.lower():
-            return self.user.lower() < other.user.lower()
+        if self_user != other_user:
+            return self_user < other_user
 
         return False
 
@@ -468,6 +459,10 @@ class QualifiedMailAddress(MailAddress):
     re_invalid_name_chars = re.compile(r"[,;<>@|]")
     re_only_whitespace = re.compile(r"^\s+$")
 
+    name = StringDescriptor(
+        name="name", maybe_none=True, stripped=True, not_empty=True, default_value=None
+    )
+
     # -------------------------------------------------------------------------
     @classmethod
     def valid_full_address(cls, address, raise_on_failure=False, verbose=0):
@@ -512,7 +507,7 @@ class QualifiedMailAddress(MailAddress):
         self, address=None, *, user=None, domain=None, name=None, verbose=0, empty_ok=False
     ):
         """Initialise a QualifiedMailAddress object."""
-        self._name = None
+        self.name = None
 
         if verbose > 3:
             msg = "Given - address: {a!r}, user: {u!r}, domain: {d!r}, full name: {n!r}."
@@ -532,12 +527,7 @@ class QualifiedMailAddress(MailAddress):
         )
 
         if name:
-            _name = to_str(name).strip()
-            if not isinstance(_name, six.string_types):
-                msg = _("Invalid full user name.")
-                raise InvalidMailAddressError(name, msg)
-            if _name:
-                self._name = _name
+            self._name = name
 
     # -------------------------------------------------------------------------
     def _init_from_address(self, address, verbose=0, empty_ok=False):
@@ -575,12 +565,6 @@ class QualifiedMailAddress(MailAddress):
             user=user, domain=domain, verbose=verbose, empty_ok=empty_ok
         )
 
-    # -----------------------------------------------------------
-    @property
-    def name(self):
-        """Return the full and elaborate name of the owner of the mail address."""
-        return self._name
-
     # -------------------------------------------------------------------------
     def as_dict(self, short=True):
         """
@@ -616,11 +600,14 @@ class QualifiedMailAddress(MailAddress):
     # -------------------------------------------------------------------------
     def __copy__(self):
         """Return a copy of the current address."""
+        if self.verbose > 1:
+            LOG.debug(f"Copying address {self!r} ...")
+
         addr = self.__class__(empty_ok=True)
 
-        addr._user = self.user
-        addr._domain = self.domain
-        addr._name = self.name
+        addr.user = self.user
+        addr.domain = self.domain
+        addr.name = self.name
         addr.verbose = self.verbose
         addr.empty_ok = self.empty_ok
 

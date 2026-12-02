@@ -54,8 +54,12 @@ import six
 # Own modules
 from . import DEFAULT_TERMINAL_HEIGHT, DEFAULT_TERMINAL_WIDTH
 from . import PROJECT_NAME
-from .common import caller_search_path, encode_or_bust, pp, to_bool, to_str
+from .common import caller_search_path, encode_or_bust, pp, to_str
 from .common import indent, is_sequence
+from .descriptors import BooleanDescriptor
+from .descriptors import IntegerDescriptor
+from .descriptors import PathDescriptor
+from .descriptors import StringDescriptor
 from .errors import AbortAppError
 from .errors import ExitAppError
 from .errors import InterruptError
@@ -66,7 +70,7 @@ from .errors import WriteTimeoutError
 from .obj import FbBaseObject
 from .xlate import XLATOR, format_list
 
-__version__ = "2.6.0"
+__version__ = "2.7.0"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -174,7 +178,7 @@ class HandlingObject(FbBaseObject):
     """
     Base class for an object with extend handling possibilities.
 
-    Properties:
+    Properties and descriptors:
     * address_family      (str or int   - rw)
     * appname             (str          - rw) (inherited from FbBaseObject)
     * assumed_answer      (None or bool - rw)
@@ -227,6 +231,38 @@ class HandlingObject(FbBaseObject):
     default_project_name = PROJECT_NAME
 
     re_project_name = re.compile(r"^[a-z0-9]([a-z0-9+\-_\.]*[a-z0-9])?$", re.IGNORECASE)
+
+    simulate = BooleanDescriptor(name="simulate", default_value=False)
+    force = BooleanDescriptor(name="force", default_value=False)
+    quiet = BooleanDescriptor(name="quiet", default_value=False)
+    assumed_answer = BooleanDescriptor(name="assumed_answer", maybe_none=True, default_value=None)
+    interrupted = BooleanDescriptor(name="interrupted", default_value=False)
+    terminal_has_colors = BooleanDescriptor(name="terminal_has_colors", default_value=False)
+    prompt_timeout = IntegerDescriptor(
+        name="prompt_timeout",
+        lower_limit=0,
+        upper_limit=max_prompt_timeout,
+        default_value=default_prompt_timeout,
+    )
+    project_name = StringDescriptor(
+        name="project_name",
+        stripped=True,
+        re_pattern=re_project_name,
+        default_value=default_project_name,
+    )
+
+    data_dir = PathDescriptor(
+        name="data_dir", must_absolute=True, filetype="dir", default_value=Path.cwd()
+    )
+    cache_dir = PathDescriptor(
+        name="cache_dir", must_absolute=True, filetype="dir", default_value=Path.cwd()
+    )
+    state_dir = PathDescriptor(
+        name="state_dir", must_absolute=True, filetype="dir", default_value=Path.cwd()
+    )
+    runtime_dir = PathDescriptor(
+        name="runtime_dir", must_absolute=True, filetype="dir", default_value=Path.cwd()
+    )
 
     # -------------------------------------------------------------------------
     def __init__(
@@ -283,30 +319,25 @@ class HandlingObject(FbBaseObject):
         """
         self.init_yes_no_lists()
 
-        self._simulate = False
-        self._force = False
-        self._quiet = quiet
-        self._assumed_answer = None
+        self.quiet = quiet
+        self.assumed_answer = assumed_answer
+        self.terminal_has_colors = terminal_has_colors
         self._address_family = self.default_address_family
+        self.interrupted = False
 
-        self._project_name = self.default_project_name
         if project_name:
             self.project_name = project_name
 
-        self._data_dir = self.get_default_data_dir() / self.project_name
-        self._cache_dir = self.get_default_cache_dir() / self.project_name
-        self._state_dir = self.get_default_state_dir() / self.project_name
-        self._runtime_dir = self.get_default_runtime_dir() / self.project_name
+        self.data_dir = (self.get_default_data_dir() / self.project_name).resolve()
+        self.cache_dir = (self.get_default_cache_dir() / self.project_name).resolve()
+        self.state_dir = (self.get_default_state_dir() / self.project_name).resolve()
+        self.runtime_dir = (self.get_default_runtime_dir() / self.project_name).resolve()
 
         self.add_search_paths = []
         """
         @ivar: Additional search paths of executing external commands
         @type: Array of Path
         """
-
-        self._prompt_timeout = self.default_prompt_timeout
-
-        self._terminal_has_colors = bool(terminal_has_colors)
 
         self.signals_dont_interrupt = [
             signal.SIGUSR1,
@@ -317,15 +348,13 @@ class HandlingObject(FbBaseObject):
         @type: Array of int
         """
 
-        self._interrupted = False
-
         super(HandlingObject, self).__init__(
             *args,
             version=version,
             **kwargs,
         )
         if data_dir:
-            self._data_dir = data_dir
+            self.data_dir = data_dir
         if cache_dir:
             self.cache_dir = cache_dir
         if state_dir:
@@ -337,58 +366,6 @@ class HandlingObject(FbBaseObject):
             self.simulate = simulate
         if force is not None:
             self.force = force
-        if assumed_answer is not None:
-            self.assumed_answer = assumed_answer
-
-    # -----------------------------------------------------------
-    @property
-    def simulate(self):
-        """Return whether simulation mode is enabled."""
-        return self._simulate
-
-    @simulate.setter
-    def simulate(self, value):
-        self._simulate = to_bool(value)
-
-    # -----------------------------------------------------------
-    @property
-    def force(self):
-        """Return whether some actions should be executed forced."""
-        return self._force
-
-    @force.setter
-    def force(self, value):
-        self._force = to_bool(value)
-
-    # -----------------------------------------------------------
-    @property
-    def quiet(self):
-        """Return whether the application should be executed quietly.
-
-        Only warnings and errors are emitted.
-        """
-        return self._quiet
-
-    @quiet.setter
-    def quiet(self, value):
-        self._quiet = bool(value)
-
-    # -----------------------------------------------------------
-    @property
-    def assumed_answer(self):
-        """Return the assuming of the answer to all questions.
-
-        If None, no answer is assumed.
-        If True, then assuming 'yes', if False, then assuming 'no'.
-        """
-        return getattr(self, "_assumed_answer", None)
-
-    @assumed_answer.setter
-    def assumed_answer(self, value):
-        if value is None:
-            self._assumed_answer = None
-        else:
-            self._assumed_answer = bool(value)
 
     # -----------------------------------------------------------
     @property
@@ -397,44 +374,6 @@ class HandlingObject(FbBaseObject):
         if hasattr(sys, "real_prefix"):
             return True
         return hasattr(sys, "base_prefix") and sys.base_prefix != sys.prefix
-
-    # -----------------------------------------------------------
-    @property
-    def interrupted(self):
-        """Return the flag indicating, that the current process was interrupted."""
-        return self._interrupted
-
-    @interrupted.setter
-    def interrupted(self, value):
-        self._interrupted = bool(value)
-
-    # -----------------------------------------------------------
-    @property
-    def terminal_has_colors(self):
-        """Return whether the current terminal understands color ANSI codes."""
-        return self._terminal_has_colors
-
-    @terminal_has_colors.setter
-    def terminal_has_colors(self, value):
-        self._terminal_has_colors = bool(value)
-
-    # -----------------------------------------------------------
-    @property
-    def prompt_timeout(self):
-        """Return the timeout in seconds for waiting for an answer on a prompt."""
-        return getattr(self, "_prompt_timeout", self.default_prompt_timeout)
-
-    @prompt_timeout.setter
-    def prompt_timeout(self, value):
-        v = int(value)
-        if v < 0 or v > self.max_prompt_timeout:
-            msg = _(
-                "Wrong prompt timeout {v!r}, must be greater or equal to Null "
-                "and less or equal to {max}."
-            ).format(v=value, max=self.max_prompt_timeout)
-            LOG.warning(msg)
-        else:
-            self._prompt_timeout = v
 
     # -----------------------------------------------------------
     @property
@@ -466,102 +405,6 @@ class HandlingObject(FbBaseObject):
         elif family == 6:
             family = socket.AF_INET6
         self._address_family = family
-
-    # -----------------------------------------------------------
-    @property
-    def project_name(self):
-        """Return the project name used for subdirectories in default directories."""
-        return self._project_name
-
-    @project_name.setter
-    def project_name(self, value):
-        if value is None:
-            self._project_name = self.default_project_name
-            return
-
-        val = str(value)
-        if val == "":
-            raise ValueError(_("A project name must not be empty."))
-
-        if not self.re_project_name.match(val):
-            msg = _("Invalid project name {} given.").format(self.colored(val, "red"))
-            raise ValueError(msg)
-
-    # -----------------------------------------------------------
-    @property
-    def data_dir(self):
-        """Return the directory to which user-specific data files should be stored."""
-        return self._data_dir
-
-    @data_dir.setter
-    def data_dir(self, value):
-        if value is None:
-            self._data_dir = self.get_default_data_dir() / self.project_name
-            return
-
-        path = Path(value)
-        if path.is_absolute():
-            self._data_dir = path
-            return
-
-        self._data_dir = path.resolve()
-
-    # -----------------------------------------------------------
-    @property
-    def cache_dir(self):
-        """Return the dir to which user-specific non-essential data files should be stored."""
-        return self._cache_dir
-
-    @cache_dir.setter
-    def cache_dir(self, value):
-        if value is None:
-            self._cache_dir = self.get_default_cache_dir() / self.project_name
-            return
-
-        path = Path(value)
-        if path.is_absolute():
-            self._cache_dir = path
-            return
-
-        self._cache_dir = path.resolve()
-
-    # -----------------------------------------------------------
-    @property
-    def state_dir(self):
-        """Return the directory to which user-specific state files should be stored."""
-        return self._state_dir
-
-    @state_dir.setter
-    def state_dir(self, value):
-        if value is None:
-            self._state_dir = self.get_default_state_dir() / self.project_name
-            return
-
-        path = Path(value)
-        if path.is_absolute():
-            self._state_dir = path
-            return
-
-        self._state_dir = path.resolve()
-
-    # -----------------------------------------------------------
-    @property
-    def runtime_dir(self):
-        """Return the directory to which user-specific runtime files should be stored."""
-        return self._runtime_dir
-
-    @runtime_dir.setter
-    def runtime_dir(self, value):
-        if value is None:
-            self._runtime_dir = self.get_default_runtime_dir() / self.project_name
-            return
-
-        path = Path(value)
-        if path.is_absolute():
-            self._runtime_dir = path
-            return
-
-        self._runtime_dir = path.resolve()
 
     # -------------------------------------------------------------------------
     @classmethod
@@ -1093,7 +936,7 @@ class HandlingObject(FbBaseObject):
             LOG.info(_("Nothing to do on signal."))
             return
 
-        self._interrupted = True
+        self.interrupted = True
         raise err
 
     # -------------------------------------------------------------------------

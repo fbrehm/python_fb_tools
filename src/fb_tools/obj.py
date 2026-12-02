@@ -63,7 +63,7 @@ class FbBaseObject(FbGenericBaseObject):
     """
     Base class for all objects with some fundamental properties.
 
-    Properties:
+    Properties and descriptors:
     * appname     (str - rw)
     * base_dir    (pathlib.Path - rw)
     * initialized (bool - rw)
@@ -116,26 +116,6 @@ class FbBaseObject(FbGenericBaseObject):
         self.base_dir = self.base_dir.resolve()
 
         self.initialized = initialized
-
-    # -----------------------------------------------------------
-    # @property
-    # def base_dir(self):
-    #     """Return the base directory, which can be used for different purposes."""
-    #     return self._base_dir
-
-    # @base_dir.setter
-    # def base_dir(self, value):
-    #     base_dir_path = pathlib.Path(value)
-    #     if str(base_dir_path).startswith("~"):
-    #         base_dir_path = base_dir_path.expanduser()
-    #     if not base_dir_path.exists():
-    #         msg = _("Base directory {!r} does not exists.").format(str(value))
-    #         self.handle_error(msg, self.appname)
-    #     elif not base_dir_path.is_dir():
-    #         msg = _("Path for base directory {!r} is not a directory.").format(str(value))
-    #         self.handle_error(msg, self.appname)
-    #     else:
-    #         self._base_dir = base_dir_path
 
     # -------------------------------------------------------------------------
     def __repr__(self):
