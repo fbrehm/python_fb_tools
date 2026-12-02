@@ -1480,7 +1480,7 @@ msgstr "Path {!r} does not exists."
 #: src/fb_tools/descriptors.py:463
 #, python-brace-format
 msgid "Path {p!r} is not a {t}."
-msgstr "Path {!r} is not a {t}."
+msgstr "Path {p!r} is not a {t}."
 
 #: src/fb_tools/descriptors.py:472
 #, python-brace-format

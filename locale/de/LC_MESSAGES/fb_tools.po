@@ -1514,7 +1514,7 @@ msgstr "Der Pfad {!r} existiert nicht."
 #: src/fb_tools/descriptors.py:463
 #, python-brace-format
 msgid "Path {p!r} is not a {t}."
-msgstr "Der Pfad {!r} ist kein(e) {t}."
+msgstr "Der Pfad {p!r} ist kein(e) {t}."
 
 #: src/fb_tools/descriptors.py:472
 #, python-brace-format
