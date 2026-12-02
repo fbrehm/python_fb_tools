@@ -51,7 +51,7 @@ from ..xlate import format_list
 
 # from ..multi_config import BaseMultiConfig
 
-__version__ = "0.10.2"
+__version__ = "0.10.3"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -855,7 +855,7 @@ class CfgConvertApplication(BaseApplication):
 
         LOG.debug(_("Starting {a}, version '{v}' ...").format(
             a=self.colored(self.appname, "green"),
-            v=self.colored(self.version, "cyan"))
+            v=self.colored(str(self.version), "cyan"))
         )
         ret = 0
 

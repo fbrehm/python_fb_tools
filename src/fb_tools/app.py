@@ -31,6 +31,8 @@ from . import __version__ as __pkg_version__
 from .argparse_actions import TimeoutOptionAction
 from .common import terminal_can_colors
 from .descriptors import IntegerDescriptor
+from .descriptors import StringArrayDescriptor
+from .descriptors import StringDescriptor
 from .errors import FbAppError
 from .errors import FunctionNotImplementedError
 from .handling_obj import HandlingObject
@@ -40,7 +42,7 @@ from .xlate import __lib_dir__ as __xlate_lib_dir__
 from .xlate import __mo_file__ as __xlate_mo_file__
 from .xlate import __module_dir__ as __xlate_module_dir__
 
-__version__ = "2.4.0"
+__version__ = "2.5.0"
 LOG = logging.getLogger(__name__)
 
 SIGNAL_NAMES = {
@@ -80,7 +82,7 @@ class BaseApplication(HandlingObject):
     * prompt_timeout        (int          - rw) (inherited from HandlingObject)
     * quiet                 (bool         - rw) (inherited from HandlingObject)
     * simulate              (bool         - rw) (inherited from HandlingObject)
-    * testing_args          (array od str - ro)
+    * testing_args          (array of str - ro)
     * usage                 (str          - ro)
     * usage_term            None or int   - ro)
     * verbose               (int          - rw) (inherited from FbBaseObject)
@@ -108,6 +110,28 @@ class BaseApplication(HandlingObject):
     do_init_logging = True
 
     exit_value = IntegerDescriptor(name="exit_value", lower_limit=0, default_value=0)
+    force_desc_msg = StringDescriptor(
+        name="force_desc_msg",
+        readonly=True,
+        default_value=default_force_desc_msg,
+    )
+    usage = StringDescriptor(name="usage", maybe_none=True, stripped=True, default_value=None)
+    description = StringDescriptor(
+        name="description", maybe_none=True, stripped=True, default_value=None)
+    argparse_epilog = StringDescriptor(
+        name="argparse_epilog", maybe_none=True, stripped=True, default_value=None)
+    argparse_prefix_chars = StringDescriptor(
+        name="argparse_prefix_chars", maybe_none=True, stripped=True, default_value="-"
+    )
+    testing_args = StringArrayDescriptor(name="testing_args", maybe_none=True, default_value=None)
+    env_prefix = StringDescriptor(
+        name="env_prefix",
+        maybe_none=True,
+        stripped=True,
+        not_empty=True,
+        re_pattern=re_prefix,
+        default_value=None
+    )
 
     # -------------------------------------------------------------------------
     def __init__(
@@ -159,12 +183,11 @@ class BaseApplication(HandlingObject):
         @param version: version string of the current object or application
         @type: str
         """
-        self._usage = usage
-        self._description = description
-        self._testing_args = testing_args
-        self._argparse_epilog = argparse_epilog
-        self._argparse_prefix_chars = argparse_prefix_chars
-        self._env_prefix = None
+        self.usage = usage
+        self.description = description
+        self.testing_args = testing_args
+        self.argparse_epilog = argparse_epilog
+        self.argparse_prefix_chars = argparse_prefix_chars
 
         self.exit_value = 0
         """
@@ -197,22 +220,10 @@ class BaseApplication(HandlingObject):
         super(BaseApplication, self).__init__(*args, version=version, initialized=False, **kwargs)
 
         if env_prefix:
-            ep = str(env_prefix).strip()
-            if not ep:
-                msg = _("Invalid env_prefix {!r} given - it may not be empty.").format(env_prefix)
-                raise FbAppError(msg)
-            match = self.re_prefix.search(ep)
-            if not match:
-                msg = _(
-                    "Invalid characters found in env_prefix {!r}, only "
-                    "alphanumeric characters and digits and underscore "
-                    "(this not as the first character) are allowed."
-                ).format(env_prefix)
-                raise FbAppError(msg)
-            self._env_prefix = ep
+            self.env_prefix = env_prefix
         else:
             ep = self.appname.upper() + "_"
-            self._env_prefix = self.re_anum.sub("_", ep)
+            self.env_prefix = self.re_anum.sub("_", ep)
 
         if not self.description:
             self._description = _("Unknown and undescriped application.")
@@ -233,15 +244,6 @@ class BaseApplication(HandlingObject):
 
     # -----------------------------------------------------------
     @property
-    def force_desc_msg(self):
-        """Get the help text for the --force command line option."""
-        msg = getattr(self, "_force_desc_msg", None)
-        if not msg:
-            msg = self.default_force_desc_msg
-        return msg
-
-    # -----------------------------------------------------------
-    @property
     def exitvalue(self):
         """Get the return value of the application for exiting with sys.exit()."""
         return self.exit_value
@@ -249,54 +251,6 @@ class BaseApplication(HandlingObject):
     @exitvalue.setter
     def exitvalue(self, value):
         self.exit_value = value
-
-    # -----------------------------------------------------------
-    @property
-    def usage(self):
-        """Get the usage text used on argparse."""
-        return self._usage
-
-    # -----------------------------------------------------------
-    @property
-    def description(self):
-        """Get a short text describing the application."""
-        return self._description
-
-    # -----------------------------------------------------------
-    @property
-    def testing_args(self):
-        """Get command line arguments to use for testing purposes."""
-        return self._testing_args
-
-    # -----------------------------------------------------------
-    @property
-    def argparse_epilog(self):
-        """Get the epilog displayed at the end of the argparse help screen."""
-        return self._argparse_epilog
-
-    # -----------------------------------------------------------
-    @property
-    def argparse_prefix_chars(self):
-        """Get the set of characters that prefix optional arguments."""
-        return self._argparse_prefix_chars
-
-    # -----------------------------------------------------------
-    @property
-    def env_prefix(self):
-        """Get a prefix for environment variables to detect them."""
-        return self._env_prefix
-
-    # -----------------------------------------------------------
-    @property
-    def usage_term(self):
-        """Get the localized version of 'usage: '."""
-        return "Usage: "
-
-    # -----------------------------------------------------------
-    @property
-    def usage_term_len(self):
-        """Get the length of the localized version of 'usage: '."""
-        return len(self.usage_term)
 
     # -------------------------------------------------------------------------
     def exit(self, retval=-1, msg=None, trace=False):  # noqa A003
