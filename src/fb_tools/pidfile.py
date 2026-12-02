@@ -27,13 +27,19 @@ from six import reraise
 
 # Own modules
 from .common import to_utf8
+from .descriptors import BooleanDescriptor
+from .descriptors import IntegerDescriptor
+from .descriptors import PathDescriptor
 from .errors import ReadTimeoutError
 from .obj import FbBaseObject, FbBaseObjectError
 from .xlate import XLATOR
 
-__version__ = "2.0.3"
+__version__ = "2.1.0"
 
 LOG = logging.getLogger(__name__)
+
+# Maximum timeout to be set == 1 day
+MAX_TIMEOUT = 60 * 60 * 24
 
 _ = XLATOR.gettext
 
@@ -112,6 +118,17 @@ class PidFile(FbBaseObject):
             "errors": "surrogateescape",
         }
 
+    filename = PathDescriptor(
+        name="filename", maybe_none=True, readonly=True, default_value=None
+    )
+    auto_remove = BooleanDescriptor(name="auto_remove", default_value=True)
+    simulate = BooleanDescriptor(name="simulate", default_value=False)
+    timeout = IntegerDescriptor(
+        name="timeout", lower_limit=1, upper_limit=MAX_TIMEOUT, default_value=10
+    )
+
+    created = BooleanDescriptor(name="created", default_value=False)
+
     # -------------------------------------------------------------------------
     def __init__(
         self,
@@ -154,7 +171,7 @@ class PidFile(FbBaseObject):
 
         @return: None
         """
-        self._created = False
+        self.created = False
         """
         @ivar: the pidfile was created by this current object
         @type: bool
@@ -177,57 +194,23 @@ class PidFile(FbBaseObject):
         @type: str
         """
 
-        self._auto_remove = bool(auto_remove)
+        self.auto_remove = auto_remove
         """
         @ivar: Remove the self created pidfile on destroying the current object
         @type: bool
         """
 
-        self._simulate = bool(simulate)
+        self.simulate = simulate
         """
         @ivar: Simulation mode
         @type: bool
         """
 
-        self._timeout = int(timeout)
+        self.timeout = timeout
         """
         @ivar: timeout in seconds for IO operations on pidfile
         @type: int
         """
-
-    # -----------------------------------------------------------
-    @property
-    def filename(self):
-        """Return the filename of the pidfile."""
-        return self._filename
-
-    # -----------------------------------------------------------
-    @property
-    def auto_remove(self):
-        """Remove the self created pidfile on destroying the current object."""
-        return self._auto_remove
-
-    @auto_remove.setter
-    def auto_remove(self, value):
-        self._auto_remove = bool(value)
-
-    # -----------------------------------------------------------
-    @property
-    def simulate(self):
-        """Return the Simulation mode."""
-        return self._simulate
-
-    # -----------------------------------------------------------
-    @property
-    def created(self):
-        """Return, whether the pidfile was created by this current object."""
-        return self._created
-
-    # -----------------------------------------------------------
-    @property
-    def timeout(self):
-        """Return the timeout in seconds for IO operations on pidfile."""
-        return self._timeout
 
     # -----------------------------------------------------------
     @property
@@ -351,7 +334,7 @@ class PidFile(FbBaseObject):
             LOG.debug(
                 _("Simulation mode - don't real writing in {!r}.").format(str(self.filename))
             )
-            self._created = True
+            self.created = True
             return
 
         fd = None
@@ -371,7 +354,7 @@ class PidFile(FbBaseObject):
         finally:
             os.close(fd)
 
-        self._created = True
+        self.created = True
 
     # -------------------------------------------------------------------------
     def recreate(self, pid=None):

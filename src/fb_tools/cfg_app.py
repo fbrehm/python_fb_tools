@@ -71,7 +71,6 @@ class FbConfigApplication(BaseApplication):
     * simulate              (bool                  - rw) (inherited from HandlingObject)
     * testing_args          (array od str          - ro) (inherited from BaseApplication)
     * usage                 (str                   - ro) (inherited from BaseApplication)
-    * usage_term            None or int            - ro) (inherited from BaseApplication)
     * use_chardet           (bool                  - rw)
     * verbose               (int                   - rw) (inherited from FbBaseObject)
     * version               (str                   - ro) (inherited from FbBaseObject)

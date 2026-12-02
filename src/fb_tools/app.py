@@ -84,7 +84,6 @@ class BaseApplication(HandlingObject):
     * simulate              (bool         - rw) (inherited from HandlingObject)
     * testing_args          (array of str - ro)
     * usage                 (str          - ro)
-    * usage_term            None or int   - ro)
     * verbose               (int          - rw) (inherited from FbBaseObject)
     * version               (str          - ro) (inherited from FbBaseObject)
 
