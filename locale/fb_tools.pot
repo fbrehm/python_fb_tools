@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fb_tools 3.3.1\n"
 "Report-Msgid-Bugs-To: frank@brehm-online.com\n"
-"POT-Creation-Date: 2026-12-02 14:49+0100\n"
+"POT-Creation-Date: 2026-12-02 14:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <frank@brehm-online.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -153,11 +153,11 @@ msgstr ""
 msgid "File '{fo}' is already existing. Do you want to override it [{y}|{n}]"
 msgstr ""
 
-#: src/fb_tools/any_config.py:685 src/fb_tools/handling_obj.py:570
+#: src/fb_tools/any_config.py:685 src/fb_tools/handling_obj.py:413
 msgid "yes"
 msgstr ""
 
-#: src/fb_tools/any_config.py:686 src/fb_tools/app.py:739 src/fb_tools/handling_obj.py:1434
+#: src/fb_tools/any_config.py:686 src/fb_tools/app.py:728 src/fb_tools/handling_obj.py:1277
 msgid "No"
 msgstr ""
 
@@ -195,160 +195,155 @@ msgstr ""
 msgid "Could not detect file type of file '{}'."
 msgstr ""
 
-#: src/fb_tools/app.py:99
+#: src/fb_tools/app.py:100
 msgid "Forced execution - whatever it means."
 msgstr ""
 
-#: src/fb_tools/app.py:199
+#: src/fb_tools/app.py:202
 #, python-brace-format
 msgid "Invalid env_prefix {!r} given - it may not be empty."
 msgstr ""
 
-#: src/fb_tools/app.py:204
+#: src/fb_tools/app.py:207
 #, python-brace-format
 msgid ""
 "Invalid characters found in env_prefix {!r}, only alphanumeric characters and digits and "
 "underscore (this not as the first character) are allowed."
 msgstr ""
 
-#: src/fb_tools/app.py:215
+#: src/fb_tools/app.py:218
 msgid "Unknown and undescriped application."
 msgstr ""
 
-#: src/fb_tools/app.py:243
-#, python-brace-format
-msgid "Wrong exit_value {!r}, must be >= 0."
-msgstr ""
-
-#: src/fb_tools/app.py:505
+#: src/fb_tools/app.py:494
 #, python-brace-format
 msgid "Trying to get {} via console ..."
 msgstr ""
 
-#: src/fb_tools/app.py:521 src/fb_tools/application/show_spinner.py:235
+#: src/fb_tools/app.py:510 src/fb_tools/application/show_spinner.py:235
 #, python-brace-format
 msgid "Got a signal {}."
 msgstr ""
 
-#: src/fb_tools/app.py:524 src/fb_tools/application/show_spinner.py:238
+#: src/fb_tools/app.py:513 src/fb_tools/application/show_spinner.py:238
 #, python-brace-format
 msgid "Got a signal {n!r} ({s})."
 msgstr ""
 
-#: src/fb_tools/app.py:535 src/fb_tools/application/show_spinner.py:251
+#: src/fb_tools/app.py:524 src/fb_tools/application/show_spinner.py:251
 #, python-brace-format
 msgid "Exit on signal {n!r} ({s})."
 msgstr ""
 
-#: src/fb_tools/app.py:542 src/fb_tools/application/show_spinner.py:258
+#: src/fb_tools/app.py:531 src/fb_tools/application/show_spinner.py:258
 msgid "Tweaking signal handlers."
 msgstr ""
 
-#: src/fb_tools/app.py:552 src/fb_tools/application/show_spinner.py:268
+#: src/fb_tools/app.py:541 src/fb_tools/application/show_spinner.py:268
 #, python-brace-format
 msgid "Setting signal handler for {n!r} ({s})."
 msgstr ""
 
-#: src/fb_tools/app.py:562
+#: src/fb_tools/app.py:551
 msgid "Enter "
 msgstr ""
 
-#: src/fb_tools/app.py:569
+#: src/fb_tools/app.py:558
 msgid "Repeat enter "
 msgstr ""
 
-#: src/fb_tools/app.py:579
+#: src/fb_tools/app.py:568
 #, python-brace-format
 msgid "{n} and repeated {n} did not match."
 msgstr ""
 
-#: src/fb_tools/app.py:583 src/fb_tools/application/show_spinner.py:286
+#: src/fb_tools/app.py:572 src/fb_tools/application/show_spinner.py:286
 msgid "Restoring original signal handlers."
 msgstr ""
 
-#: src/fb_tools/app.py:588
+#: src/fb_tools/app.py:577
 #, python-brace-format
 msgid "Got {n!r}: {s!r}"
 msgstr ""
 
-#: src/fb_tools/app.py:637
+#: src/fb_tools/app.py:626
 msgid "The application is not completely initialized."
 msgstr ""
 
-#: src/fb_tools/app.py:648
+#: src/fb_tools/app.py:637
 #, python-brace-format
 msgid "Object {!r} seems not to be completely initialized."
 msgstr ""
 
-#: src/fb_tools/app.py:660
+#: src/fb_tools/app.py:649
 msgid "Ending."
 msgstr ""
 
-#: src/fb_tools/app.py:678
+#: src/fb_tools/app.py:667
 #, python-brace-format
 msgid "Executing {} ..."
 msgstr ""
 
-#: src/fb_tools/app.py:700
+#: src/fb_tools/app.py:689
 msgid "General options"
 msgstr ""
 
-#: src/fb_tools/app.py:708
+#: src/fb_tools/app.py:697
 msgid "Simulation mode, nothing is really done."
 msgstr ""
 
-#: src/fb_tools/app.py:728 src/fb_tools/app.py:738
+#: src/fb_tools/app.py:717 src/fb_tools/app.py:727
 #, python-brace-format
 msgid "Automatically answer '{}' for all questions."
 msgstr ""
 
-#: src/fb_tools/app.py:729 src/fb_tools/handling_obj.py:1436
+#: src/fb_tools/app.py:718 src/fb_tools/handling_obj.py:1279
 msgid "Yes"
 msgstr ""
 
-#: src/fb_tools/app.py:746 src/fb_tools/application/show_spinner.py:143
+#: src/fb_tools/app.py:735 src/fb_tools/application/show_spinner.py:143
 msgid "SECONDS"
 msgstr ""
 
-#: src/fb_tools/app.py:751
+#: src/fb_tools/app.py:740
 #, python-brace-format
 msgid "The timeout in seconds for console input. Default: {}"
 msgstr ""
 
-#: src/fb_tools/app.py:764
+#: src/fb_tools/app.py:753
 msgid "Use colored output for messages."
 msgstr ""
 
-#: src/fb_tools/app.py:767
+#: src/fb_tools/app.py:756
 msgid "Increase the verbosity level"
 msgstr ""
 
-#: src/fb_tools/app.py:782
+#: src/fb_tools/app.py:771
 msgid "Silent execution, only warnings and errors are emitted."
 msgstr ""
 
-#: src/fb_tools/app.py:794
+#: src/fb_tools/app.py:783
 msgid "Show this help message and exit."
 msgstr ""
 
-#: src/fb_tools/app.py:800
+#: src/fb_tools/app.py:789
 msgid "Display brief usage message and exit."
 msgstr ""
 
-#: src/fb_tools/app.py:802
+#: src/fb_tools/app.py:791
 #, python-brace-format, python-format
 msgid "Version of %(prog)s: {}"
 msgstr ""
 
-#: src/fb_tools/app.py:808
+#: src/fb_tools/app.py:797
 msgid "Show program's version number and exit."
 msgstr ""
 
-#: src/fb_tools/app.py:938
+#: src/fb_tools/app.py:927
 msgid "Starting in:"
 msgstr ""
 
-#: src/fb_tools/app.py:960
+#: src/fb_tools/app.py:949
 msgid "Aborted by user interrupt."
 msgstr ""
 
@@ -1230,7 +1225,7 @@ msgstr ""
 msgid "Invalid parameter {p!r}: {v!r}."
 msgstr ""
 
-#: src/fb_tools/colcts.py:807 src/fb_tools/collections.py:807 src/fb_tools/descriptors.py:525
+#: src/fb_tools/colcts.py:807 src/fb_tools/collections.py:807 src/fb_tools/descriptors.py:527
 #, python-brace-format
 msgid "Invalid coding error handler {hdlr!r} given on init of a {cls} object."
 msgstr ""
@@ -1357,169 +1352,174 @@ msgstr ""
 msgid "Checking config section {!r} ..."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:107
+#: src/fb_tools/descriptors.py:108
 #, python-brace-format
 msgid "The default value of attribute {a!r} must not be None."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:111 src/fb_tools/descriptors.py:132
+#: src/fb_tools/descriptors.py:112 src/fb_tools/descriptors.py:133
 #, python-brace-format
 msgid "The attribute {a!r} must not be None."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:125
+#: src/fb_tools/descriptors.py:126
 #, python-brace-format
 msgid "The attribute {!r} is set to readonly."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:173 src/fb_tools/descriptors.py:265
+#: src/fb_tools/descriptors.py:174 src/fb_tools/descriptors.py:266
 #, python-brace-format
 msgid "The upper limit of an {} must be greater or equal to its lower_limit."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:181 src/fb_tools/descriptors.py:274
+#: src/fb_tools/descriptors.py:182 src/fb_tools/descriptors.py:275
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be greater or equal to {m}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:185 src/fb_tools/descriptors.py:285
+#: src/fb_tools/descriptors.py:186 src/fb_tools/descriptors.py:286
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be less or equal to {m}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:278
+#: src/fb_tools/descriptors.py:279
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be greater to {m}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:288
+#: src/fb_tools/descriptors.py:289
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be less to {m}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:365
+#: src/fb_tools/descriptors.py:366
 msgid "regular file"
 msgstr ""
 
-#: src/fb_tools/descriptors.py:366
+#: src/fb_tools/descriptors.py:367
 msgid "directory"
 msgstr ""
 
-#: src/fb_tools/descriptors.py:367
+#: src/fb_tools/descriptors.py:368
 msgid "symbolic link"
 msgstr ""
 
-#: src/fb_tools/descriptors.py:368
+#: src/fb_tools/descriptors.py:369
 msgid "Unix socket"
 msgstr ""
 
-#: src/fb_tools/descriptors.py:369
+#: src/fb_tools/descriptors.py:370
 msgid "FIFO"
 msgstr ""
 
-#: src/fb_tools/descriptors.py:370
+#: src/fb_tools/descriptors.py:371
 msgid "block device"
 msgstr ""
 
-#: src/fb_tools/descriptors.py:371
+#: src/fb_tools/descriptors.py:372
 msgid "character_device"
 msgstr ""
 
-#: src/fb_tools/descriptors.py:398
+#: src/fb_tools/descriptors.py:399
 #, python-brace-format
 msgid "Invalid file type {!r} given."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:415
+#: src/fb_tools/descriptors.py:416
 #, python-brace-format
 msgid "The default value of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:420
+#: src/fb_tools/descriptors.py:421
 #, python-brace-format
 msgid "The given path of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:433
+#: src/fb_tools/descriptors.py:434
 #, python-brace-format
 msgid "Path {!r} does not exists."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:438 src/fb_tools/descriptors.py:441 src/fb_tools/descriptors.py:446
-#: src/fb_tools/descriptors.py:451 src/fb_tools/descriptors.py:454 src/fb_tools/descriptors.py:457
-#: src/fb_tools/descriptors.py:462
+#: src/fb_tools/descriptors.py:439 src/fb_tools/descriptors.py:442 src/fb_tools/descriptors.py:447
+#: src/fb_tools/descriptors.py:452 src/fb_tools/descriptors.py:455 src/fb_tools/descriptors.py:458
+#: src/fb_tools/descriptors.py:463
 #, python-brace-format
 msgid "Path {p!r} is not a {t}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:471
+#: src/fb_tools/descriptors.py:472
 #, python-brace-format
 msgid "The default value of {a!r} must be an absolute path, given {p!r}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:474
+#: src/fb_tools/descriptors.py:475
 #, python-brace-format
 msgid "The attribute {a!r} must be an absolute path, given {p!r}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:536
+#: src/fb_tools/descriptors.py:548
 #, python-brace-format
 msgid "The properties {lc!r} and {uc!r} of attribute {a!r} must not be set to {w} at the same time."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:548
+#: src/fb_tools/descriptors.py:560
 #, python-brace-format
 msgid "Invalid {c} given (not a sequence): {v!r}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:552
+#: src/fb_tools/descriptors.py:564
 #, python-brace-format
 msgid "Invalid {} given - empty sequence."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:557
+#: src/fb_tools/descriptors.py:569
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} is not a {o} object."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:565
+#: src/fb_tools/descriptors.py:577
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} has non lowcase characters."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:572
+#: src/fb_tools/descriptors.py:584
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} has non upcase characters."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:591
+#: src/fb_tools/descriptors.py:603
 #, python-brace-format
 msgid "Invalid type {typ} of {v!r} as default value for attribute {a!r}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:594
+#: src/fb_tools/descriptors.py:606
 #, python-brace-format
 msgid "Invalid type {typ} of {v!r} given for attribute {a!r}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:609
+#: src/fb_tools/descriptors.py:621
 #, python-brace-format
 msgid "The default value of ttribute {a!r} must not be empty."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:613
+#: src/fb_tools/descriptors.py:625
 #, python-brace-format
 msgid "The attribute {a!r} must not be empty."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:618
+#: src/fb_tools/descriptors.py:630
 #, python-brace-format
 msgid "The default value {!r} must be included in choices."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:620
+#: src/fb_tools/descriptors.py:632
 #, python-brace-format
 msgid "The given value {!r} must be included in choices."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:637
+#, python-brace-format
+msgid "Value {val!r} for attribute {a!r} does not match pattern {p!r}."
 msgstr ""
 
 #: src/fb_tools/errors.py:70
@@ -1938,282 +1938,259 @@ msgstr ""
 msgid "Invalid PID {pid} in {file!r} found."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:87
+#: src/fb_tools/handling_obj.py:91
 msgid "Timeout on communicating with process."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:113
+#: src/fb_tools/handling_obj.py:117
 #, python-brace-format
 msgid "Command {c!r} returned non-zero exit status {rc}."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:153
+#: src/fb_tools/handling_obj.py:157
 #, python-brace-format
 msgid "Command {c!r} timed out after {s} second."
 msgid_plural "Command {c!r} timed out after {s} seconds."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/fb_tools/handling_obj.py:432
-#, python-brace-format
-msgid "Wrong prompt timeout {v!r}, must be greater or equal to Null and less or equal to {max}."
-msgstr ""
-
-#: src/fb_tools/handling_obj.py:455 src/fb_tools/handling_obj.py:731
+#: src/fb_tools/handling_obj.py:394 src/fb_tools/handling_obj.py:574
 #, python-brace-format
 msgid "Wrong address family {!r} given. Valid values are:"
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:484
-msgid "A project name must not be empty."
-msgstr ""
-
-#: src/fb_tools/handling_obj.py:487
-#, python-brace-format
-msgid "Invalid project name {} given."
-msgstr ""
-
-#: src/fb_tools/handling_obj.py:577
+#: src/fb_tools/handling_obj.py:420
 msgid "no"
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:790
+#: src/fb_tools/handling_obj.py:633
 msgid "No hostname or IP address given on calling get_address()."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:858
+#: src/fb_tools/handling_obj.py:701
 #, python-brace-format
 msgid "Searching for command {!r} ..."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:863
+#: src/fb_tools/handling_obj.py:706
 #, python-brace-format
 msgid "Command {!r} doesn't exists."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:866 src/fb_tools/handling_obj.py:890
+#: src/fb_tools/handling_obj.py:709 src/fb_tools/handling_obj.py:733
 #, python-brace-format
 msgid "Command {!r} is not executable."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:880
+#: src/fb_tools/handling_obj.py:723
 #, python-brace-format
 msgid "Searching command in {!r} ..."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:893
+#: src/fb_tools/handling_obj.py:736
 #, python-brace-format
 msgid "Command {!r} not found."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:965
+#: src/fb_tools/handling_obj.py:808
 msgid "STDIN and input arguments may not both be used."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:969
+#: src/fb_tools/handling_obj.py:812
 msgid "Executing command args:"
 msgstr ""
 
-#: src/fb_tools/handler/__init__.py:259 src/fb_tools/handling_obj.py:972
+#: src/fb_tools/handler/__init__.py:259 src/fb_tools/handling_obj.py:815
 #, python-brace-format
 msgid "Executing: {}"
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:975
+#: src/fb_tools/handling_obj.py:818
 #, python-brace-format
 msgid "Simulation mode, not executing: {}"
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:983
+#: src/fb_tools/handling_obj.py:826
 #, python-brace-format
 msgid "PID of process: {}"
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:989
+#: src/fb_tools/handling_obj.py:832
 #, python-brace-format
 msgid "{c} happened, killing process: {e}"
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1093
+#: src/fb_tools/handling_obj.py:936
 msgid "Nothing to do on signal."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1145 src/fb_tools/handling_obj.py:1246
+#: src/fb_tools/handling_obj.py:988 src/fb_tools/handling_obj.py:1089
 msgid "File doesn't exists."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1147
+#: src/fb_tools/handling_obj.py:990
 msgid "Read permission denied."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1150
+#: src/fb_tools/handling_obj.py:993
 #, python-brace-format
 msgid "Reading file content of {!r} ..."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1186
+#: src/fb_tools/handling_obj.py:1029
 msgid "Removing BOM from read file content ..."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1251 src/fb_tools/handling_obj.py:1258
+#: src/fb_tools/handling_obj.py:1094 src/fb_tools/handling_obj.py:1101
 #, python-brace-format
 msgid "Write permission to {!r} denied."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1253 src/fb_tools/handling_obj.py:1260
+#: src/fb_tools/handling_obj.py:1096 src/fb_tools/handling_obj.py:1103
 msgid "Write permission denied."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1264
+#: src/fb_tools/handling_obj.py:1107
 #, python-brace-format
 msgid "Write {what!r} into {to!r}."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1266
+#: src/fb_tools/handling_obj.py:1109
 #, python-brace-format
 msgid "Writing {!r} ..."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1278
+#: src/fb_tools/handling_obj.py:1121
 #, python-brace-format
 msgid "Simulating write into {!r}."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1286
+#: src/fb_tools/handling_obj.py:1129
 #, python-brace-format
 msgid "Opening {!r} for write unbuffered ..."
 msgstr ""
 
-#: src/fb_tools/handler/lock.py:964 src/fb_tools/handling_obj.py:1290
+#: src/fb_tools/handler/lock.py:964 src/fb_tools/handling_obj.py:1133
 #, python-brace-format
 msgid "Closing {!r} ..."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1331
+#: src/fb_tools/handling_obj.py:1174
 msgid "Password:"
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1334
+#: src/fb_tools/handling_obj.py:1177
 msgid "Repeat password:"
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1350
+#: src/fb_tools/handling_obj.py:1193
 msgid "The entered passwords does not match."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1363 src/fb_tools/handling_obj.py:1444
+#: src/fb_tools/handling_obj.py:1206 src/fb_tools/handling_obj.py:1287
 msgid "Interrupted on demand."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1388 src/fb_tools/handling_obj.py:1396
-#: src/fb_tools/handling_obj.py:1478 src/fb_tools/handling_obj.py:1483
+#: src/fb_tools/handling_obj.py:1231 src/fb_tools/handling_obj.py:1239
+#: src/fb_tools/handling_obj.py:1321 src/fb_tools/handling_obj.py:1326
 #, python-brace-format
 msgid "Got a {}:"
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1429
+#: src/fb_tools/handling_obj.py:1272
 msgid "Yes/No"
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1437
+#: src/fb_tools/handling_obj.py:1280
 #, python-brace-format
 msgid "Automatic answer: '{}'."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1546 src/fb_tools/handling_obj.py:1553
+#: src/fb_tools/handling_obj.py:1389 src/fb_tools/handling_obj.py:1396
 #, python-brace-format
 msgid "Parameter {t!r} must be a {e}, {v!r} was given."
 msgstr ""
 
-#: src/fb_tools/handling_obj.py:1624
+#: src/fb_tools/handling_obj.py:1467
 msgid "Completed process"
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:68 src/fb_tools/mailaddress.py:476
+#: src/fb_tools/mailaddress.py:86 src/fb_tools/mailaddress.py:471
 msgid "Empty address."
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:77 src/fb_tools/mailaddress.py:485
+#: src/fb_tools/mailaddress.py:95 src/fb_tools/mailaddress.py:480
 msgid "Wrong type."
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:91 src/fb_tools/mailaddress.py:503 src/fb_tools/mailaddress.py:546
-#: src/fb_tools/mailaddress.py:570
+#: src/fb_tools/mailaddress.py:109 src/fb_tools/mailaddress.py:498 src/fb_tools/mailaddress.py:536
+#: src/fb_tools/mailaddress.py:560
 msgid "Invalid address."
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:109 src/fb_tools/mailaddress.py:174
+#: src/fb_tools/mailaddress.py:125 src/fb_tools/mailaddress.py:188
 #, python-brace-format
 msgid "Given user: {u!r}, given domain: {d!r}."
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:114
+#: src/fb_tools/mailaddress.py:130
 msgid "Invalid mail address."
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:135 src/fb_tools/mailaddress.py:150
+#: src/fb_tools/mailaddress.py:151 src/fb_tools/mailaddress.py:166
 msgid "Invalid user/mailbox name."
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:157
+#: src/fb_tools/mailaddress.py:173
 msgid "Invalid domain."
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:211
-#, python-brace-format
-msgid "Wrong verbose level {!r}, must be >= 0"
-msgstr ""
-
-#: src/fb_tools/mailaddress.py:303 src/fb_tools/mailaddress.py:670
+#: src/fb_tools/mailaddress.py:276 src/fb_tools/mailaddress.py:657
 #, python-brace-format
 msgid "Checking equality {self!r} with {other!r} ..."
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:359 src/fb_tools/mailaddress.py:694
+#: src/fb_tools/mailaddress.py:332 src/fb_tools/mailaddress.py:681
 #, python-brace-format
 msgid "Object {o!r} for comparing is not a {c} object."
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:365 src/fb_tools/mailaddress.py:700
+#: src/fb_tools/mailaddress.py:338 src/fb_tools/mailaddress.py:687
 #, python-brace-format
 msgid "Comparing {self!r} with {other!r} ..."
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:493
+#: src/fb_tools/mailaddress.py:488
 #, python-brace-format
 msgid "Evaluating address {!r} ..."
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:494
+#: src/fb_tools/mailaddress.py:489
 #, python-brace-format
 msgid "Search pattern simple: {}"
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:499
+#: src/fb_tools/mailaddress.py:494
 #, python-brace-format
 msgid "Search pattern full: {}"
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:524
+#: src/fb_tools/mailaddress.py:519
 #, python-brace-format
 msgid "Parameters {lst} may not be given, if parameter {a!r} was given."
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:537
-msgid "Invalid full user name."
-msgstr ""
-
-#: src/fb_tools/mailaddress.py:915 src/fb_tools/mailaddress.py:929
+#: src/fb_tools/mailaddress.py:902 src/fb_tools/mailaddress.py:916
 #, python-brace-format
 msgid "Given object {o!r} is not a sequence type, but a {t!r} type instead."
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:945
+#: src/fb_tools/mailaddress.py:932
 #, python-brace-format
 msgid "{m} takes at most {max} arguments ({n} given)."
 msgstr ""
 
-#: src/fb_tools/mailaddress.py:987
+#: src/fb_tools/mailaddress.py:974
 #, python-brace-format
 msgid "Mail address {} is not in address list."
 msgstr ""
