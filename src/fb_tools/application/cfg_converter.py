@@ -40,6 +40,8 @@ from ..cfg_options.inifile import ConfigOptionsInifile
 from ..cfg_options.json import ConfigOptionsJson
 from ..cfg_options.yaml import ConfigOptionsYaml
 from ..common import pp
+from ..descriptors import PathDescriptor
+from ..descriptors import StringDescriptor
 from ..errors import ConfigDetectionError
 from ..errors import ConfigWrongTypeError
 from ..errors import FbAppError
@@ -51,7 +53,7 @@ from ..xlate import format_list
 
 # from ..multi_config import BaseMultiConfig
 
-__version__ = "0.10.3"
+__version__ = "0.11.0"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -137,6 +139,40 @@ class CfgConvertApplication(BaseApplication):
     show_quiet_option = False
     show_force_option = True
 
+    from_type = StringDescriptor(
+        name="from_type",
+        lowcase=True,
+        maybe_none=True,
+        stripped=True,
+        not_empty=True,
+        choices=AnyConfigHandler.supported_read_cfg_types,
+        default_value=None,
+    )
+
+    to_type = StringDescriptor(
+        name="to_type",
+        lowcase=True,
+        maybe_none=True,
+        stripped=True,
+        not_empty=True,
+        choices=AnyConfigHandler.supported_write_cfg_types,
+        default_value=None,
+    )
+
+    input_file = PathDescriptor(
+        name="input_file",
+        must_exists=True,
+        filetype="file",
+        maybe_none=True,
+        default_value=None,
+    )
+
+    output_file = PathDescriptor(
+        name="output_file",
+        filetype="file",
+        maybe_none=True,
+        default_value=None,
+    )
     # -------------------------------------------------------------------------
     def __init__(self, version=GLOBAL_VERSION, *args, **kwargs):
         """Initialize the application object."""
@@ -146,10 +182,10 @@ class CfgConvertApplication(BaseApplication):
             "or into a given output file."
         ).format(o="STDOUT")
 
-        self._from_type = None
-        self._to_type = None
-        self._input_file = "-"
-        self._output_file = "-"
+        self.from_type = None
+        self.to_type = None
+        self.input_file = None
+        self.output_file = None
         self.cfg_content = None
 
         self._force_desc_msg = _(
@@ -176,86 +212,6 @@ class CfgConvertApplication(BaseApplication):
         self.fileio_timeout = 10
 
         self.initialized = True
-
-    # -------------------------------------------------------------------------
-    @property
-    def from_type(self):
-        """Type of configuration of source files."""
-        return self._from_type
-
-    @from_type.setter
-    def from_type(self, value):
-        if value is None:
-            self._from_type = None
-            return
-        v = str(value).strip().lower()
-        if v not in AnyConfigHandler.supported_read_cfg_types:
-            msg = _("Invalid input configuration type {!r}").format(value)
-            raise ConfigWrongTypeError(msg)
-        self._from_type = v
-
-    # -------------------------------------------------------------------------
-    @property
-    def to_type(self):
-        """Type of configuration of target files."""
-        return self._to_type
-
-    @to_type.setter
-    def to_type(self, value):
-        if value is None:
-            self._to_type = None
-            return
-        v = str(value).strip().lower()
-        if v not in AnyConfigHandler.supported_write_cfg_types:
-            msg = _("Invalid target configuration type {!r}").format(value)
-            raise ConfigWrongTypeError(msg)
-        self._to_type = v
-
-    # -------------------------------------------------------------------------
-    @property
-    def input_file(self):
-        """Give the file name of the input, the source configuration."""
-        return self._input_file
-
-    @input_file.setter
-    def input_file(self, value):
-        if value is None:
-            self._input_file = "-"
-            return
-        path = value
-        if not isinstance(value, Path):
-            v = str(value).strip()
-            if v == "" or v == "-":
-                self._input_file = "-"
-                return
-            path = Path(v)
-
-        if not path.exists():
-            raise InputFileNotExistingError(path)
-        if not os.access(str(path), os.R_OK):
-            raise InputFileNotReadableError(path)
-        self._input_file = path
-
-    # -------------------------------------------------------------------------
-    @property
-    def output_file(self):
-        """Give the file name of the output, the target configuration."""
-        return self._output_file
-
-    @output_file.setter
-    def output_file(self, value):
-        if value is None:
-            self._output_file = "-"
-            return
-        path = value
-        if not isinstance(value, Path):
-            v = str(value).strip()
-            if v == "" or v == "-":
-                self._output_file = "-"
-                return
-            path = Path(v)
-
-        self._output_file = path
 
     # -------------------------------------------------------------------------
     def as_dict(self, short=True):
@@ -601,8 +557,15 @@ class CfgConvertApplication(BaseApplication):
 
         self.to_type = getattr(self.args, "to_type", None)
 
-        self.input_file = getattr(self.args, "input_file", "-")
-        self.output_file = getattr(self.args, "output_file", "-")
+        _input_file = getattr(self.args, "input_file", None)
+        if _input_file == "-":
+            _input_file = None
+        self.input_file = _input_file
+
+        _output_file = getattr(self.args, "output_file", None)
+        if _output_file == "-":
+            _output_file = None
+        self.output_file = _output_file
 
     # -------------------------------------------------------------------------
     def eval_args_cfg_types(self):
