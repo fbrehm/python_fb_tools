@@ -8,14 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fb_tools 3.3.1\n"
 "Report-Msgid-Bugs-To: frank@brehm-online.com\n"
-"POT-Creation-Date: 2026-11-25 18:03+0100\n"
+"POT-Creation-Date: 2026-12-02 14:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <frank@brehm-online.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: src/fb_tools/any_config.py:199 src/fb_tools/config.py:103 src/fb_tools/multi_config/__init__.py:220
 #, python-brace-format
@@ -1230,7 +1230,7 @@ msgstr ""
 msgid "Invalid parameter {p!r}: {v!r}."
 msgstr ""
 
-#: src/fb_tools/colcts.py:807 src/fb_tools/collections.py:807 src/fb_tools/descriptors.py:447
+#: src/fb_tools/colcts.py:807 src/fb_tools/collections.py:807 src/fb_tools/descriptors.py:525
 #, python-brace-format
 msgid "Invalid coding error handler {hdlr!r} given on init of a {cls} object."
 msgstr ""
@@ -1397,82 +1397,127 @@ msgstr ""
 msgid "Invalid value {{v}} of attribute {a}, must be less to {m}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:373
+#: src/fb_tools/descriptors.py:365
+msgid "regular file"
+msgstr ""
+
+#: src/fb_tools/descriptors.py:366
+msgid "directory"
+msgstr ""
+
+#: src/fb_tools/descriptors.py:367
+msgid "symbolic link"
+msgstr ""
+
+#: src/fb_tools/descriptors.py:368
+msgid "Unix socket"
+msgstr ""
+
+#: src/fb_tools/descriptors.py:369
+msgid "FIFO"
+msgstr ""
+
+#: src/fb_tools/descriptors.py:370
+msgid "block device"
+msgstr ""
+
+#: src/fb_tools/descriptors.py:371
+msgid "character_device"
+msgstr ""
+
+#: src/fb_tools/descriptors.py:398
+#, python-brace-format
+msgid "Invalid file type {!r} given."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:415
 #, python-brace-format
 msgid "The default value of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:378
+#: src/fb_tools/descriptors.py:420
 #, python-brace-format
 msgid "The given path of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:393
+#: src/fb_tools/descriptors.py:433
+#, python-brace-format
+msgid "Path {!r} does not exists."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:438 src/fb_tools/descriptors.py:441 src/fb_tools/descriptors.py:446
+#: src/fb_tools/descriptors.py:451 src/fb_tools/descriptors.py:454 src/fb_tools/descriptors.py:457
+#: src/fb_tools/descriptors.py:462
+#, python-brace-format
+msgid "Path {p!r} is not a {t}."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:471
 #, python-brace-format
 msgid "The default value of {a!r} must be an absolute path, given {p!r}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:396
+#: src/fb_tools/descriptors.py:474
 #, python-brace-format
 msgid "The attribute {a!r} must be an absolute path, given {p!r}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:458
+#: src/fb_tools/descriptors.py:536
 #, python-brace-format
 msgid "The properties {lc!r} and {uc!r} of attribute {a!r} must not be set to {w} at the same time."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:470
+#: src/fb_tools/descriptors.py:548
 #, python-brace-format
 msgid "Invalid {c} given (not a sequence): {v!r}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:474
+#: src/fb_tools/descriptors.py:552
 #, python-brace-format
 msgid "Invalid {} given - empty sequence."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:479
+#: src/fb_tools/descriptors.py:557
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} is not a {o} object."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:487
+#: src/fb_tools/descriptors.py:565
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} has non lowcase characters."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:494
+#: src/fb_tools/descriptors.py:572
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} has non upcase characters."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:513
+#: src/fb_tools/descriptors.py:591
 #, python-brace-format
 msgid "Invalid type {typ} of {v!r} as default value for attribute {a!r}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:516
+#: src/fb_tools/descriptors.py:594
 #, python-brace-format
 msgid "Invalid type {typ} of {v!r} given for attribute {a!r}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:531
+#: src/fb_tools/descriptors.py:609
 #, python-brace-format
 msgid "The default value of ttribute {a!r} must not be empty."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:535
+#: src/fb_tools/descriptors.py:613
 #, python-brace-format
 msgid "The attribute {a!r} must not be empty."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:540
+#: src/fb_tools/descriptors.py:618
 #, python-brace-format
 msgid "The default value {!r} must be included in choices."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:542
+#: src/fb_tools/descriptors.py:620
 #, python-brace-format
 msgid "The given value {!r} must be included in choices."
 msgstr ""
