@@ -17,10 +17,12 @@ import logging
 import os
 import pathlib
 import re
+import stat
 import sys
 from pathlib import Path
 
 # Third party modules
+import six
 
 HAS_YAML = False
 try:
@@ -49,18 +51,16 @@ except ImportError:
 
 
 # Own modules
-from .files import MultiCfgFilesMixin
-from .inits import MultiCfgInitMixin
-from .. import DEFAULT_ENCODING
-from ..any_config import AnyConfigHandler
-from ..common import is_sequence, pp, to_bool
-from ..errors import MultiConfigError
-from ..handling_obj import HandlingObject
-from ..merge import merge_structure
-from ..obj import FbBaseObject
-from ..xlate import XLATOR
+from . import DEFAULT_ENCODING
+from .any_config import AnyConfigHandler
+from .common import is_sequence, pp, to_bool, to_str
+from .errors import MultiConfigError
+from .handling_obj import HandlingObject
+from .merge import merge_structure
+from .obj import FbBaseObject
+from .xlate import XLATOR, format_list
 
-__version__ = "2.4.0"
+__version__ = "3.0.0"
 
 LOG = logging.getLogger(__name__)
 
@@ -68,7 +68,7 @@ _ = XLATOR.gettext
 
 
 # =============================================================================
-class BaseMultiConfig(FbBaseObject, MultiCfgInitMixin, MultiCfgFilesMixin):
+class BaseMultiConfig(FbBaseObject):
     """
     A base class for providing a configuration based in different config files.
 
@@ -527,6 +527,190 @@ class BaseMultiConfig(FbBaseObject, MultiCfgInitMixin, MultiCfgFilesMixin):
         return True
 
     # -------------------------------------------------------------------------
+    def _init_config_dirs(self, additional_cfgdirs=None):
+        """Create the list of possible configuration directories."""
+        self.config_dirs = []
+
+        # Insert in this list possible paths in decreasing priority
+
+        # Exceptionally given additional config directory or directories
+        if additional_cfgdirs:
+            if is_sequence(additional_cfgdirs):
+                for item in additional_cfgdirs:
+                    path = Path(item)
+                    if path not in self.config_dirs:
+                        self.config_dirs.append(path)
+            else:
+                path = Path(additional_cfgdirs)
+                self.config_dirs.append(Path(additional_cfgdirs))
+
+        # Current working directory
+        path = Path.cwd()
+        if path not in self.config_dirs:
+            self.config_dirs.append(path)
+
+        # The base directory itselv (whatever it is)
+        path = self.base_dir
+        if path not in self.config_dirs:
+            self.config_dirs.append(path)
+
+        # ${base_dir}/etc
+        path = self.base_dir / "etc"
+        if path not in self.config_dirs:
+            self.config_dirs.append(path)
+
+        # ${current_working_directory}/etc
+        path = Path.cwd() / "etc"
+        if path not in self.config_dirs:
+            self.config_dirs.append(path)
+
+        # ${virtual_env_directory}/etc
+        if self.is_venv():
+            path = Path(sys.prefix) / "etc"
+            if path not in self.config_dirs:
+                self.config_dirs.append(path)
+
+        # ${XDG_CONFIG_HOME}/${config_dir}
+        xdg_dir = os.environ.get("XDG_CONFIG_HOME", None)
+        if xdg_dir:
+            path = Path(xdg_dir) / self.config_dir
+        else:
+            path = Path("~/.config").expanduser() / self.config_dir
+        if path not in self.config_dirs:
+            self.config_dirs.append(path)
+
+        # All directories in $XDG_CONFIG_DIRS, appended by ${config_dir}
+        xdg_dirs = os.environ.get("XDG_CONFIG_DIRS", None)
+        if xdg_dirs:
+            xdg_dirs = [Path(x) for x in xdg_dirs.split(os.pathsep)]
+            for path in xdg_dirs:
+                path = path / self.config_dir
+                if path not in self.config_dirs:
+                    self.config_dirs.append(path)
+
+        # last, but not least /etc/${config_dir}
+        path = Path("/etc") / self.config_dir
+        if path not in self.config_dirs:
+            self.config_dirs.append(path)
+
+        # And now revert the list, so the lowest prioritized dirs come first,
+        # and the highest prioritized dir comes at last
+        self.config_dirs.reverse()
+
+    # -------------------------------------------------------------------------
+    def _init_stems(self, append_appname_to_stems, additional_stems=None):
+
+        self.stems = copy.copy(self.default_stems)
+
+        if additional_stems:
+            if is_sequence(additional_stems):
+                for stem in additional_stems:
+                    if not isinstance(stem, (six.string_types, six.binary_type, Path)):
+                        msg = _("Stem {!r} is not a String type.").format(stem)
+                        raise TypeError(msg)
+                    s = str(to_str(stem))
+                    if not self.valid_stem(s):
+                        msg = _("File name stem {!r} is invalid.").format(s)
+                        raise ValueError(msg)
+                    if s not in self.stems:
+                        self.stems.append(s)
+            else:
+                if not isinstance(additional_stems, (six.string_types, six.binary_type, Path)):
+                    msg = _("Stem {!r} is not a String type.").format(additional_stems)
+                    raise TypeError(msg)
+                s = str(to_str(additional_stems))
+                if not self.valid_stem(s):
+                    msg = _("File name stem {!r} is invalid.").format(s)
+                    raise ValueError(msg)
+                if s not in self.stems:
+                    self.stems.append(s)
+
+        if not self.stems or append_appname_to_stems:
+            if not self.valid_stem(self.appname):
+                msg = _("File name stem {!r} is invalid.").format(self.appname)
+                raise ValueError(msg)
+            if self.appname not in self.stems:
+                self.stems.append(self.appname)
+
+    # -------------------------------------------------------------------------
+    def append_stem(self, stem):
+        """Append the given stem to the list of basename stems."""
+        if self.verbose > 2:
+            LOG.debug("Appending basename stem {!r} ...".format(stem))
+
+        stems = []
+
+        for st in self.stems:
+            if st != stem:
+                stems.append(st)
+
+        stems.append(stem)
+        self.stems = stems
+
+    # -------------------------------------------------------------------------
+    def add_stem(self, stem):
+        """
+        Append the given stem to the list of basename stems.
+
+        This is a wrapper method for append_stem().
+        """
+        self.append_stem(stem)
+
+    # -------------------------------------------------------------------------
+    def prepend_stem(self, stem):
+        """Put the given stem to the begin of the list of basename stems."""
+        if self.verbose > 2:
+            LOG.debug("Prepending basename stem {!r} ...".format(stem))
+
+        stems = [stem]
+
+        for st in self.stems:
+            if st != stem:
+                stems.append(st)
+
+        self.stems = stems
+
+    # -------------------------------------------------------------------------
+    def _init_types(self):
+        """Initialize configuration types and their assigned file extensions."""
+        invalid_msg = _("Invalid configuration type {t!r} - not found in {w!r}.")
+
+        for cfg_type in self.available_cfg_types:
+
+            if cfg_type not in self.default_loader_methods:
+                msg = invalid_msg.format(t=cfg_type, w="default_loader_methods")
+                raise RuntimeError(msg)
+            if cfg_type not in self.default_type_extension_patterns:
+                msg = invalid_msg.format(t=cfg_type, w="default_type_extension_patterns")
+                raise RuntimeError(msg)
+
+            method = self.default_loader_methods[cfg_type]
+            for pattern in self.default_type_extension_patterns[cfg_type]:
+                ini_style = False
+                if cfg_type in self.default_ini_style_types:
+                    ini_style = True
+                self.assign_extension(cfg_type, pattern, method, ini_style)
+
+    # -------------------------------------------------------------------------
+    def assign_extension(self, type_name, ext_pattern, loader_method_name, ini_style=None):
+        """Assign a file extension to a cofiguration type."""
+        type_name = type_name.lower()
+        if type_name not in self.available_cfg_types:
+            self.available_cfg_types.append(type_name)
+        if type_name not in self.ext_patterns:
+            self.ext_patterns[type_name] = []
+        self.ext_patterns[type_name].append(ext_pattern)
+        self.ext_loader[ext_pattern] = loader_method_name
+        self.ext_re[ext_pattern] = re.compile(r"\." + ext_pattern + r"$", re.IGNORECASE)
+        if ini_style is not None:
+            if ini_style:
+                if ext_pattern not in self.ini_style_types:
+                    self.ini_style_types.append(ext_pattern)
+            else:
+                if ext_pattern in self.ini_style_types:
+                    self.ini_style_types.remove(ext_pattern)
+
+    # -------------------------------------------------------------------------
     def read(self):
         """Read all collected config files and save their configuration."""
         if not self.cfgfiles_collected:
@@ -634,6 +818,296 @@ class BaseMultiConfig(FbBaseObject, MultiCfgInitMixin, MultiCfgFilesMixin):
         Should be overridden in descendant classes.
         """
         pass
+
+    # -------------------------------------------------------------------------
+    def collect_config_files(self):
+        """Collect all appropriate config file from different directories."""
+        LOG.debug(_("Collecting all configuration files."))
+
+        self.config_files = []
+        self.config_file_pattern = {}
+
+        for cfg_dir in self.config_dirs:
+            if self.verbose > 1:
+                msg = _("Discovering config directory {!r} ...").format(str(cfg_dir))
+                LOG.debug(msg)
+            self._eval_config_dir(cfg_dir)
+
+        self._set_additional_file(self.additional_config_file)
+
+        self.check_privacy()
+
+        if self.verbose > 2:
+            LOG.debug(_("Collected config files:") + "\n" + pp(self.config_files))
+
+        self._cfgfiles_collected = True
+
+    # -------------------------------------------------------------------------
+    def check_privacy(self):
+        """Check the permissions of the given config file.
+
+        If it  is not located below /etc and public visible, then raise a MultiConfigError.
+        """
+        if not self.ensure_privacy:
+            return
+
+        LOG.debug(_("Checking permissions of config files ..."))
+
+        def is_relative_to_etc(cfile):
+            try:
+                rel = cfile.relative_to("/etc")  # noqa
+                return True
+            except ValueError:
+                return False
+
+        for cfg_file in self.config_files:
+
+            # if cfg_file.is_relative_to('/etc'):
+            if is_relative_to_etc(cfg_file):
+                continue
+
+            if self.verbose > 1:
+                LOG.debug(_("Checking permissions of {!r} ...").format(str(cfg_file)))
+
+            mode = cfg_file.stat().st_mode
+            if self.verbose > 2:
+                msg = _("Found file permissions of {fn!r}: {mode:04o}")
+                LOG.debug(msg.format(fn=str(cfg_file), mode=mode))
+            if (mode & stat.S_IRGRP) or (mode & stat.S_IROTH):
+                msg = _("File {fn!r} is readable by group or by others, found mode {mode:04o}.")
+                if self.raise_on_error:
+                    raise MultiConfigError(msg.format(fn=str(cfg_file), mode=mode))
+                LOG.error(msg.format(fn=str(cfg_file), mode=mode))
+
+    # -------------------------------------------------------------------------
+    def _eval_config_dir(self, cfg_dir):
+
+        file_list = []
+        for found_file in cfg_dir.glob("*"):
+            file_list.append(found_file)
+
+        avail_dir_names = []
+        avail_file_names = []
+
+        for stem in self.stems:
+
+            avail_dir_names.append(cfg_dir / (stem + ".d"))
+
+            for type_name in self.available_cfg_types:
+                for ext_pattern in self.ext_patterns[type_name]:
+                    base_name_pattern = stem + "." + ext_pattern
+                    avail_file_names.append(str(cfg_dir / base_name_pattern))
+
+        if self.verbose > 2:
+            msg = _("Possible usable config directories:") + "\n" + pp(avail_dir_names)
+            LOG.debug(msg)
+            msg = _("Possible usable config files:") + "\n" + pp(avail_file_names)
+            LOG.debug(msg)
+
+        for fn in file_list:
+
+            if fn.is_dir():
+                if fn in avail_dir_names:
+                    self._eval_whole_dir(fn)
+                    continue
+                if self.verbose > 2:
+                    msg = _("Path {!r} is a unusable directory.").format(str(fn))
+                    LOG.debug(msg)
+                continue
+
+            if not fn.is_file():
+                if self.verbose > 2:
+                    msg = _("Path {!r} is not a regular file.").format(str(fn))
+                    LOG.debug(msg)
+                continue
+
+            found_file = False
+            for file_pattern in avail_file_names:
+                if re.match(file_pattern, str(fn)):
+                    found_file = True
+                    break
+
+            if found_file:
+                file_info = self._get_file_type(fn, raise_on_error=False)
+                if file_info is None:
+                    if self.verbose > 2:
+                        msg = _("File {!r} is not useable.").format(str(fn))
+                        LOG.debug(msg)
+                    continue
+                if self.verbose > 1:
+                    msg = _("Got file info for {!r}:").format(str(fn)) + "\n" + pp(file_info)
+                    LOG.debug(msg)
+                type_name = file_info["type_name"]
+                self.append_config_file(
+                    fn, type_name=file_info["type_name"], method=file_info["method"]
+                )
+
+            elif self.verbose > 2:
+                msg = _("File {!r} is not useable.").format(str(fn))
+                LOG.debug(msg)
+
+    # -------------------------------------------------------------------------
+    def _get_file_type(self, fn, raise_on_error=None):
+
+        if self.verbose > 1:
+            msg = _("Trying to detect file type of file {!r}.")
+            LOG.debug(msg.format(str(fn)))
+
+        if raise_on_error is None:
+            raise_on_error = self.raise_on_error
+
+        for type_name in self.available_cfg_types:
+            for ext_pattern in self.ext_patterns[type_name]:
+
+                pat = r"\." + ext_pattern + r"$"
+                if self.verbose > 3:
+                    msg = _("Checking file {fn!r} for pattern {pat!r}.")
+                    LOG.debug(msg.format(fn=fn.name, pat=pat))
+
+                if re.search(pat, fn.name, re.IGNORECASE):
+                    method = self.ext_loader[ext_pattern]
+                    if self.verbose > 1:
+                        msg = _("Found config file {fi!r}, loader method {m!r}.")
+                        LOG.debug(msg.format(fi=str(fn), m=method))
+                    return {"type_name": type_name, "method": method}
+
+        msg = _(
+            "Did not found file type of config file {fn!r}. " "Available config types are: {list}."
+        ).format(fn=str(fn), list=format_list(self.available_cfg_types))
+        if raise_on_error:
+            raise MultiConfigError(msg)
+        LOG.debug(msg)
+
+        return None
+
+    # -------------------------------------------------------------------------
+    def add_config_file(
+        self, filename, prepend=False, type_name=None, method=None, raise_on_error=None
+    ):
+        """Append or prepend a file to the list of config files to use."""
+        fn = Path(filename)
+
+        if raise_on_error is None:
+            raise_on_error = self.raise_on_error
+
+        if self.verbose > 3:
+            msg = _("Checking, whether {!r} is a possible config file.").format(str(fn))
+            LOG.debug(msg)
+
+        if not fn.exists():
+            msg = _("File {!r} does not exists.").format(str(fn))
+            if raise_on_error:
+                raise MultiConfigError(msg)
+            if self.verbose > 2:
+                LOG.debug(msg)
+            return False
+
+        if not fn.is_file():
+            msg = _("Path {!r} is not a regular file.").format(str(fn))
+            if raise_on_error:
+                raise MultiConfigError(msg)
+            if self.verbose > 2:
+                LOG.debug(msg)
+            return False
+
+        if type_name is None or method is None:
+            file_info = self._get_file_type(fn, raise_on_error=raise_on_error)
+            if file_info is None:
+                return False
+            if self.verbose > 1:
+                msg = _("Got file info for {!r}:").format(str(fn)) + "\n" + pp(file_info)
+                LOG.debug(msg)
+            type_name = file_info["type_name"]
+            method = file_info["method"]
+
+        if fn in self.config_files:
+            self.config_files.remove(fn)
+        if prepend:
+            msg = _("Prepending {!r} to config files.").format(str(fn))
+            self.config_files.insert(0, fn)
+        else:
+            msg = _("Appending {!r} to config files.").format(str(fn))
+            self.config_files.append(fn)
+        if self.verbose > 1:
+            LOG.debug(msg)
+            msg = _("Loading method of {fn!r} is: {m!r}.").format(fn=str(fn), m=method)
+            LOG.debug(msg)
+        self.config_file_methods[fn] = method
+
+        return True
+
+    # -------------------------------------------------------------------------
+    def append_config_file(self, filename, type_name=None, method=None, raise_on_error=None):
+        """Append a file to the list of config files to use."""
+        if self.verbose > 1:
+            msg = _("Trying to append file {!r} to the list of config files ...").format(
+                str(filename)
+            )
+            LOG.debug(msg)
+        return self.add_config_file(
+            filename=filename, type_name=type_name, method=method, raise_on_error=raise_on_error
+        )
+
+    # -------------------------------------------------------------------------
+    def prepend_config_file(self, filename, type_name=None, method=None, raise_on_error=None):
+        """Prepend a file to the list of config files to use."""
+        if self.verbose > 1:
+            msg = _("Trying to prepend file {!r} to the list of config files ...").format(
+                str(filename)
+            )
+            LOG.debug(msg)
+        return self.add_config_file(
+            filename=filename,
+            prepend=True,
+            type_name=type_name,
+            method=method,
+            raise_on_error=raise_on_error,
+        )
+
+    # -------------------------------------------------------------------------
+    def _set_additional_file(self, cfg_file):
+
+        if not cfg_file:
+            return
+
+        if self.verbose > 1:
+            msg = _("Trying to add additional config file {!r}.")
+            LOG.debug(msg.format(str(cfg_file)))
+
+        self.append_config_file(cfg_file)
+
+    # -------------------------------------------------------------------------
+    def _eval_whole_dir(self, dirname):
+        """Take all possible config files in this directory independend of the filename stem."""
+        if self.verbose > 1:
+            msg = _("Checking directory {!r} for all config files ...").format(str(dirname))
+            LOG.debug(msg)
+
+        for found_file in dirname.glob("*"):
+
+            if self.verbose > 1:
+                msg = _("Checking {!r} as a possible config file.").format(str(found_file))
+                LOG.debug(msg)
+
+            if not found_file.is_file():
+                if self.verbose > 1:
+                    msg = _("Path {!r} is not a regular file.").format(str(found_file))
+                    LOG.debug(msg)
+                continue
+
+            file_info = self._get_file_type(found_file, raise_on_error=False)
+            if file_info is None:
+                if self.verbose > 1:
+                    msg = _("File {!r} is not useable.").format(str(found_file))
+                    LOG.debug(msg)
+                continue
+            if self.verbose > 1:
+                msg = _("Got file info for {!r}:").format(str(found_file)) + "\n" + pp(file_info)
+                LOG.debug(msg)
+            method = file_info["method"]
+
+            self.config_files.append(found_file)
+            self.config_file_methods[found_file] = method
 
 
 # =============================================================================
