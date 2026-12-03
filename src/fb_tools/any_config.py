@@ -33,7 +33,7 @@ from .cfg_options.inifile import ConfigOptionsInifile
 from .cfg_options.json import ConfigOptionsJson
 from .cfg_options.toml import ConfigOptionsToml
 from .cfg_options.yaml import ConfigOptionsYaml
-from .common import pp, to_bool
+from .common import pp
 from .descriptors import BooleanDescriptor
 from .errors import ConfigDetectionError
 from .errors import ConfigError

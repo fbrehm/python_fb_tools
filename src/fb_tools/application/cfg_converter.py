@@ -15,7 +15,6 @@ import argparse
 import copy
 import locale
 import logging
-import os
 import sys
 from pathlib import Path
 
@@ -45,8 +44,6 @@ from ..descriptors import StringDescriptor
 from ..errors import ConfigDetectionError
 from ..errors import ConfigWrongTypeError
 from ..errors import FbAppError
-from ..errors import InputFileNotExistingError
-from ..errors import InputFileNotReadableError
 from ..xlate import DEFAULT_LOCALE
 from ..xlate import XLATOR
 from ..xlate import format_list
@@ -173,6 +170,7 @@ class CfgConvertApplication(BaseApplication):
         maybe_none=True,
         default_value=None,
     )
+
     # -------------------------------------------------------------------------
     def __init__(self, version=GLOBAL_VERSION, *args, **kwargs):
         """Initialize the application object."""
