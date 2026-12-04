@@ -50,7 +50,7 @@ from ..xlate import format_list
 
 # from ..multi_config import BaseMultiConfig
 
-__version__ = "0.11.0"
+__version__ = "0.11.1"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -161,6 +161,7 @@ class CfgConvertApplication(BaseApplication):
         must_exists=True,
         filetype="file",
         maybe_none=True,
+        readable=True,
         default_value=None,
     )
 
@@ -168,6 +169,7 @@ class CfgConvertApplication(BaseApplication):
         name="output_file",
         filetype="file",
         maybe_none=True,
+        writeable=True,
         default_value=None,
     )
 

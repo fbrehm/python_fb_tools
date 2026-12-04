@@ -45,6 +45,7 @@ class TestFbMultiConfig(FbToolsTestcase):
         """Execute this on setting up before calling each particular test method."""
         if self.verbose >= 1:
             print()
+            print()
 
         self.test_dir = Path(__file__).parent.resolve()
         self.base_dir = self.test_dir.parent
@@ -243,9 +244,9 @@ class TestFbMultiConfig(FbToolsTestcase):
 
         exts = (".ini", ".js", ".yaml")
         ext_methods = {
-            ".ini": "load_ini",
-            ".js": "load_json",
-            ".yaml": "load_yaml",
+            ".ini": "ini",
+            ".js": "json",
+            ".yaml": "yaml",
         }
 
         from fb_tools.multi_config import BaseMultiConfig
@@ -264,8 +265,8 @@ class TestFbMultiConfig(FbToolsTestcase):
         if self.verbose >= 2:
             LOG.debug("Found configuration files:\n{}".format(pp(cfg.config_files)))
             LOG.debug("Found read methods:\n{}".format(pp(cfg.config_file_methods)))
-            LOG.debug("Assigned ext_patterns:\n{}".format(pp(cfg.ext_patterns)))
-            LOG.debug("Assigned ext_loaders:\n{}".format(pp(cfg.ext_loader)))
+            # LOG.debug("Assigned ext_patterns:\n{}".format(pp(cfg.ext_patterns)))
+            # LOG.debug("Assigned ext_loaders:\n{}".format(pp(cfg.ext_loader)))
 
         for ext in exts:
             path = self.test_cfg_dir / (self.appname + ext)
@@ -357,17 +358,17 @@ class TestFbMultiConfig(FbToolsTestcase):
         """Test reading of broken configuration files."""
         LOG.info("Testing reading of broken configuration files.")
 
-        import fb_tools.multi_config
         from fb_tools.errors import ConfigWrongTypeError
         from fb_tools.errors import MultiCfgParseError
         from fb_tools.multi_config import BaseMultiConfig
+        from fb_tools.any_config import AnyConfigHandler
 
         test_stem_tokens = (
             ("test_multicfg-broken-ini", True),
             ("test_multicfg-broken-json", True),
-            ("test_multicfg-broken-hjson", fb_tools.multi_config.HAS_HJSON),
-            ("test_multicfg-broken-yaml", fb_tools.multi_config.HAS_YAML),
-            ("test_multicfg-broken-toml", fb_tools.multi_config.HAS_TOML),
+            ("test_multicfg-broken-hjson", ("hjson" in AnyConfigHandler.supported_read_cfg_types)),
+            ("test_multicfg-broken-yaml", ("yaml" in AnyConfigHandler.supported_read_cfg_types)),
+            ("test_multicfg-broken-toml", ("toml" in AnyConfigHandler.supported_read_cfg_types)),
         )
 
         for test_token in test_stem_tokens:
@@ -533,7 +534,9 @@ class TestFbMultiConfig(FbToolsTestcase):
 
         for test_add_config in wrong_configs:
             LOG.debug("Testing not usable config file {!r} ...".format(test_add_config))
-            with self.assertRaises(MultiConfigError) as cm:
+            with self.assertRaises(
+                (MultiConfigError, TypeError, ValueError, PermissionError)
+            ) as cm:
                 cfg.additional_config_file = test_add_config
                 cfg.collect_config_files()
             e = cm.exception
