@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fb_tools 3.3.1\n"
 "Report-Msgid-Bugs-To: frank@brehm-online.com\n"
-"POT-Creation-Date: 2026-12-02 18:54+0100\n"
-"PO-Revision-Date: 2026-12-25 15:10+0100\n"
+"POT-Creation-Date: 2026-12-04 13:34+0100\n"
+"PO-Revision-Date: 2026-12-04 14:00+0100\n"
 "Last-Translator: Frank Brehm <frank@brehm-online.com>\n"
 "Language: de\n"
 "Language-Team: de <frank@brehm-online.com>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: src/fb_tools/any_config.py:204 src/fb_tools/config.py:103 src/fb_tools/multi_config/__init__.py:220
+#: src/fb_tools/any_config.py:204 src/fb_tools/config.py:103 src/fb_tools/multi_config.py:182
 #, python-brace-format
 msgid "Encoding {v!r} must be a {s!r} object, but is a {c!r} object instead."
 msgstr "Die Kodierung {v!r} muss ein {s!r}-Objekt sein, ist aber statt dessen ein {c!r}-Objekt."
@@ -342,16 +342,16 @@ msgstr "Start in:"
 msgid "Aborted by user interrupt."
 msgstr "Abbruch durch Benutzer-Unterbrechung."
 
-#: src/fb_tools/application/cfg_converter.py:85
+#: src/fb_tools/application/cfg_converter.py:82
 msgid "The configuration file type may not be None."
 msgstr "Der Typ der Konfigurationssdatei darf nicht None sein."
 
-#: src/fb_tools/application/cfg_converter.py:90
+#: src/fb_tools/application/cfg_converter.py:87
 #, python-brace-format
 msgid "The configuration file type must be one of {lst}, given {g!r}."
 msgstr "Der Typ der Konfigurationssdatei muss einer aus {lst} sein, gegeben wurde {g!r}."
 
-#: src/fb_tools/application/cfg_converter.py:120
+#: src/fb_tools/application/cfg_converter.py:117
 #, python-brace-format
 msgid "The YAML style type must be one of {opt}, given {g!r}."
 msgstr "Der YAML-Stiltyp muss einer aus {opt} sein, {g!r} wurden gegeben."
@@ -605,9 +605,10 @@ msgid ""
 "exactly one time in the pattern. The default pattern is: '{}'."
 msgstr ""
 "Das Muster, das zum Feststellen des Rotationsdatums der Datei aus dem Datenamen verwendet wird. "
-"Die notwendigen Platzhalter im Muster sind: %%Y für das Jahr der Rotation (vier Ziffern), %%m für "
-"den Monat der Rotation (zwei Ziffern) und %%d für den Tag der Rotation (ebenfalls zwei Ziffern). "
-"All diese Platzhalter müssen exakt einmal im Muster vorkommen. Das Vorgabe-Muster ist: '{}'."
+"Die notwendigen Platzhalter im Muster sind: %%Y für das Jahr der Rotation (vier Ziffern), %%m "
+"für den Monat der Rotation (zwei Ziffern) und %%d für den Tag der Rotation (ebenfalls zwei "
+"Ziffern). All diese Platzhalter müssen exakt einmal im Muster vorkommen. Das Vorgabe-Muster ist:"
+" '{}'."
 
 #: src/fb_tools/application/get_file_rm.py:206
 msgid "File pattern to generate list of files to remove."
@@ -922,7 +923,7 @@ msgstr "Der angegebene Pfad {!r} existiert, ist aber kein Verzeichnis."
 msgid "File {!r} is not a regular file."
 msgstr "Die Datei {!r} ist keine reguläre Datei."
 
-#: src/fb_tools/argparse_actions.py:259
+#: src/fb_tools/argparse_actions.py:259 src/fb_tools/descriptors.py:464
 #, python-brace-format
 msgid "File {!r} is not writeable."
 msgstr "Die Datei {!r} ist nicht schreibbar."
@@ -933,12 +934,12 @@ msgid "Directory {!r} is not writeable."
 msgstr "In das angegebene Verzeichnis {!r} kann nicht geschrieben werden."
 
 #: src/fb_tools/application/get_file_rm.py:366 src/fb_tools/argparse_actions.py:287
-#: src/fb_tools/multi_config/files.py:218
+#: src/fb_tools/multi_config.py:570
 #, python-brace-format
 msgid "File {!r} does not exists."
 msgstr "Die Datei {!r} existiert nicht."
 
-#: src/fb_tools/argparse_actions.py:312 src/fb_tools/multi_config/__init__.py:619
+#: src/fb_tools/argparse_actions.py:312 src/fb_tools/multi_config.py:756
 #, python-brace-format
 msgid "A timeout must be greater than zero and less or equal to {}."
 msgstr "Ein Timeout muss größer als Null und kleiner oder gleich {} sein."
@@ -1271,7 +1272,7 @@ msgstr "Nicht behandeleter Parameter-Typ {!r}."
 msgid "Invalid parameter {p!r}: {v!r}."
 msgstr "Ungültiger Parameter {p!r}: {v!r}."
 
-#: src/fb_tools/colcts.py:807 src/fb_tools/collections.py:807 src/fb_tools/descriptors.py:527
+#: src/fb_tools/colcts.py:807 src/fb_tools/collections.py:807 src/fb_tools/descriptors.py:571
 #, python-brace-format
 msgid "Invalid coding error handler {hdlr!r} given on init of a {cls} object."
 msgstr ""
@@ -1354,7 +1355,7 @@ msgstr "Konnte die Maßeinheit in {!r} nicht ermitteln."
 msgid "Argument {a!r} must be of type {t1!r} or {t2!r}."
 msgstr "Das Argument {a!r} muss vom Typ {t1!r} oder {t2!r} sein."
 
-#: src/fb_tools/config.py:119 src/fb_tools/multi_config/__init__.py:276
+#: src/fb_tools/config.py:119
 msgid "A configuration directory may not be None."
 msgstr "Ein Konfigurations-Verzeichnis darf nicht None sein."
 
@@ -1362,7 +1363,7 @@ msgstr "Ein Konfigurations-Verzeichnis darf nicht None sein."
 msgid "A configuration file may not be None."
 msgstr "Eine Konfigurations-Datei darf nicht None sein."
 
-#: src/fb_tools/config.py:140 src/fb_tools/config.py:149 src/fb_tools/multi_config/__init__.py:248
+#: src/fb_tools/config.py:140 src/fb_tools/config.py:149
 #, python-brace-format
 msgid "Configuration file {!r} exists, but is not a regular file."
 msgstr "Die Konfigurations-Datei {!r} existiert, ist aber keine reguläre Datei."
@@ -1395,186 +1396,210 @@ msgstr "Falsche Konfiguration in {!r} gefunden"
 msgid "Configuration parse error"
 msgstr "Fehler beim Parsen der Konfiguration"
 
-#: src/fb_tools/config.py:231 src/fb_tools/multi_config/__init__.py:587
+#: src/fb_tools/config.py:231 src/fb_tools/multi_config.py:724
 #, python-brace-format
 msgid "Checking config section {!r} ..."
 msgstr "Überprüfe Konfigurationsabschnitt {!r} …"
 
-#: src/fb_tools/descriptors.py:108
+#: src/fb_tools/descriptors.py:109
 #, python-brace-format
 msgid "The default value of attribute {a!r} must not be None."
 msgstr "Der Vorgabewert des Attributs {a!r} darf nicht None sein."
 
-#: src/fb_tools/descriptors.py:112 src/fb_tools/descriptors.py:133
+#: src/fb_tools/descriptors.py:113 src/fb_tools/descriptors.py:134
 #, python-brace-format
 msgid "The attribute {a!r} must not be None."
 msgstr "Das Attribut {a!r} darf nicht None sein."
 
-#: src/fb_tools/descriptors.py:126
+#: src/fb_tools/descriptors.py:127
 #, python-brace-format
 msgid "The attribute {!r} is set to readonly."
 msgstr "Das Attribut {!r} is readonly."
 
-#: src/fb_tools/descriptors.py:174 src/fb_tools/descriptors.py:266
+#: src/fb_tools/descriptors.py:175 src/fb_tools/descriptors.py:267
 #, python-brace-format
 msgid "The upper limit of an {} must be greater or equal to its lower_limit."
 msgstr "Die obere Grenze eines {} muss größer oder gleich seiner unteren Grenze sein."
 
-#: src/fb_tools/descriptors.py:182 src/fb_tools/descriptors.py:275
+#: src/fb_tools/descriptors.py:183 src/fb_tools/descriptors.py:276
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be greater or equal to {m}."
 msgstr "Ungültiger Wert {{v}} des Attributs {a}, er muss größer oder gleich {m} sein."
 
-#: src/fb_tools/descriptors.py:186 src/fb_tools/descriptors.py:286
+#: src/fb_tools/descriptors.py:187 src/fb_tools/descriptors.py:287
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be less or equal to {m}."
 msgstr "Ungültiger Wert {{v}} des Attributs {a}, er muss kleiner oder gleich {m} sein."
 
-#: src/fb_tools/descriptors.py:279
+#: src/fb_tools/descriptors.py:280
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be greater to {m}."
 msgstr "Ungültiger Wert {{v}} des Attributs {a}, er muss größer als {m} sein."
 
-#: src/fb_tools/descriptors.py:289
+#: src/fb_tools/descriptors.py:290
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be less to {m}."
 msgstr "Ungültiger Wert {{v}} des Attributs {a}, er muss kleiner als {m} sein."
 
 # | msgid "It is not a regular file."
-#: src/fb_tools/descriptors.py:366
+#: src/fb_tools/descriptors.py:367
 msgid "regular file"
 msgstr "reguläre Datei"
 
 # | msgid "Lib directory:"
-#: src/fb_tools/descriptors.py:367
+#: src/fb_tools/descriptors.py:368
 msgid "directory"
 msgstr "Verzeichnis"
 
-#: src/fb_tools/descriptors.py:368
+#: src/fb_tools/descriptors.py:369
 msgid "symbolic link"
 msgstr "symbolische Verknüpfung"
 
-#: src/fb_tools/descriptors.py:369
+#: src/fb_tools/descriptors.py:370
 msgid "Unix socket"
 msgstr "Unix-Socket"
 
-#: src/fb_tools/descriptors.py:370
+#: src/fb_tools/descriptors.py:371
 msgid "FIFO"
 msgstr "FIFO"
 
-#: src/fb_tools/descriptors.py:371
+#: src/fb_tools/descriptors.py:372
 msgid "block device"
 msgstr "blockorientiertes Gerät"
 
-#: src/fb_tools/descriptors.py:372
+#: src/fb_tools/descriptors.py:373
 msgid "character_device"
 msgstr "zeichenorientiertes Gerät"
 
-# | msgid "Invalid pidfile {!r} given."
-#: src/fb_tools/descriptors.py:399
+#: src/fb_tools/descriptors.py:406
 #, python-brace-format
 msgid "Invalid file type {!r} given."
 msgstr "Ungültiger Dateityp {!r} übergeben."
 
-#: src/fb_tools/descriptors.py:416
+#: src/fb_tools/descriptors.py:414
+#, python-brace-format
+msgid "Properties {ma!r} and {na!r} of attribute {a!r} must not be {t} at the same time."
+msgstr ""
+"Die Eigenschaften {ma!r} und {na!r} des Attributs {a!r} dürfen nicht zugleich auf {t} gesetzt "
+"werden."
+
+#: src/fb_tools/descriptors.py:429
 #, python-brace-format
 msgid "The default value of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
 msgstr "Der Vorgabewert von {a!r} {p!r} ist ein Windows-Pfad, es ist aber ein Posix-Pfad erforderlich."
 
-#: src/fb_tools/descriptors.py:421
+#: src/fb_tools/descriptors.py:434
 #, python-brace-format
 msgid "The given path of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
 msgstr ""
 "Der angegebene Pfad von {a!r} {p!r} ist ein Windows-Pfad, es ist aber ein Posix-Pfad "
 "erforderlich."
 
-# | msgid "File {!r} does not exists."
-#: src/fb_tools/descriptors.py:434
+#: src/fb_tools/descriptors.py:447
+#, python-brace-format
+msgid "Object {!r} is not a concrete path."
+msgstr "Das Objekt {!r} ist kein konkreter Pfad."
+
+#: src/fb_tools/descriptors.py:450
 #, python-brace-format
 msgid "Path {!r} does not exists."
 msgstr "Der Pfad {!r} existiert nicht."
 
-# | msgid "Path {!r} is not a directory"
-#: src/fb_tools/descriptors.py:439 src/fb_tools/descriptors.py:442 src/fb_tools/descriptors.py:447
-#: src/fb_tools/descriptors.py:452 src/fb_tools/descriptors.py:455 src/fb_tools/descriptors.py:458
-#: src/fb_tools/descriptors.py:463
+#: src/fb_tools/descriptors.py:459
 #, python-brace-format
-msgid "Path {p!r} is not a {t}."
-msgstr "Der Pfad {p!r} ist kein(e) {t}."
+msgid "File {!r} is not readable."
+msgstr "Die Datei {!r} ist nicht lesbar."
 
-#: src/fb_tools/descriptors.py:472
+#: src/fb_tools/descriptors.py:478
 #, python-brace-format
 msgid "The default value of {a!r} must be an absolute path, given {p!r}."
 msgstr "Der Vorgabewert von {a!r} muss ein absoluter Pfad sein, gegeben wurde {p!r}."
 
-#: src/fb_tools/descriptors.py:475
+#: src/fb_tools/descriptors.py:481
 #, python-brace-format
 msgid "The attribute {a!r} must be an absolute path, given {p!r}."
 msgstr "Das Attribut {a!r} muss ein absoluter Pfad sein, gegeben wurde {p!r}."
 
-#: src/fb_tools/descriptors.py:548
+#: src/fb_tools/descriptors.py:489
+#, python-brace-format
+msgid "The default value of {a!r} must not be an absolute path, given {p!r}."
+msgstr "Der Vorgabewert von {a!r} darf kein absoluter Pfad sein, gegeben wurde {p!r}."
+
+#: src/fb_tools/descriptors.py:493
+#, python-brace-format
+msgid "The attribute {a!r} must not be an absolute path, given {p!r}."
+msgstr "Das Attribut {a!r} darf kein absoluter Pfad sein, gegeben wurde {p!r}."
+
+#: src/fb_tools/descriptors.py:501 src/fb_tools/descriptors.py:504 src/fb_tools/descriptors.py:507
+#: src/fb_tools/descriptors.py:510 src/fb_tools/descriptors.py:513 src/fb_tools/descriptors.py:516
+#: src/fb_tools/descriptors.py:521
+#, python-brace-format
+msgid "Path {p!r} is not a {t}."
+msgstr "Der Pfad {p!r} ist kein(e) {t}."
+
+#: src/fb_tools/descriptors.py:592
 #, python-brace-format
 msgid "The properties {lc!r} and {uc!r} of attribute {a!r} must not be set to {w} at the same time."
 msgstr ""
 "Die Eigenschaften {lc!r} und {uc!r} des Attributs {a!r} dürfen nicht zugleich auf {w} gesetzt "
 "werden."
 
-#: src/fb_tools/descriptors.py:560
+#: src/fb_tools/descriptors.py:604
 #, python-brace-format
 msgid "Invalid {c} given (not a sequence): {v!r}."
 msgstr "Ungültiges {c}-Objekt gegeben (keine Sequenz): {v!r}."
 
-#: src/fb_tools/descriptors.py:564
+#: src/fb_tools/descriptors.py:608
 #, python-brace-format
 msgid "Invalid {} given - empty sequence."
 msgstr "Ungültiges {}-Objekt gegeben - leere Sequenz."
 
-#: src/fb_tools/descriptors.py:569
+#: src/fb_tools/descriptors.py:613
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} is not a {o} object."
 msgstr "Ungültiges {c}-Objekt übergeben - der Eintrag {i!r} ist kein {o}-Objekt.."
 
-#: src/fb_tools/descriptors.py:577
+#: src/fb_tools/descriptors.py:621
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} has non lowcase characters."
 msgstr "Ungültiges {c}-Objekt übergeben - der Eintrag {i!r} besitzt Kleinbuchstaben."
 
-#: src/fb_tools/descriptors.py:584
+#: src/fb_tools/descriptors.py:628
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} has non upcase characters."
 msgstr "Ungültiges {c}-Objekt übergeben - der Eintrag {i!r} besitzt Großbuchstaben."
 
-#: src/fb_tools/descriptors.py:603
+#: src/fb_tools/descriptors.py:647
 #, python-brace-format
 msgid "Invalid type {typ} of {v!r} as default value for attribute {a!r}."
 msgstr "Ungültiger Typ {typ} von {v!r} für den Vorgabewert des Attributs {a!r}."
 
-#: src/fb_tools/descriptors.py:606
+#: src/fb_tools/descriptors.py:650
 #, python-brace-format
 msgid "Invalid type {typ} of {v!r} given for attribute {a!r}."
 msgstr "Ungültiger Typ {typ} von {v!r} für das Attribut {a!r} angegeben."
 
-#: src/fb_tools/descriptors.py:621
+#: src/fb_tools/descriptors.py:665
 #, python-brace-format
 msgid "The default value of ttribute {a!r} must not be empty."
 msgstr "Der Vorgabewert des Attributs {a!r} darf nicht leer sein."
 
-#: src/fb_tools/descriptors.py:625
+#: src/fb_tools/descriptors.py:669
 #, python-brace-format
 msgid "The attribute {a!r} must not be empty."
 msgstr "Das Attribut {a!r} darf nicht leer sein."
 
-#: src/fb_tools/descriptors.py:630
+#: src/fb_tools/descriptors.py:674
 #, python-brace-format
 msgid "The default value {!r} must be included in choices."
 msgstr "Der Vorgabewert {!r} muss in der Auswahl enthalten sein."
 
-#: src/fb_tools/descriptors.py:632
+#: src/fb_tools/descriptors.py:676
 #, python-brace-format
 msgid "The given value {!r} must be included in choices."
 msgstr "Der angegebene Wert {!r} muss in der Auswahl enthalten sein."
 
-#: src/fb_tools/descriptors.py:637
+#: src/fb_tools/descriptors.py:681
 #, python-brace-format
 msgid "Value {val!r} for attribute {a!r} does not match pattern {p!r}."
 msgstr "Der Wert {val!r} des Attributs {a!r} entspricht nicht dem Muster {p!r}."
@@ -2252,208 +2277,149 @@ msgstr "{m} akzeptiert höchstens {max} Argumente ({n} wurden gegeben)."
 msgid "Mail address {} is not in address list."
 msgstr "Die Mailadresse {} ist nicht in der Adressliste."
 
-#: src/fb_tools/multi_config/__init__.py:185 src/fb_tools/multi_config/__init__.py:187
-#: src/fb_tools/multi_config/__init__.py:189
-#, python-brace-format
-msgid "{} configuration is not supported."
-msgstr "{}-Konfiguration wird nicht unterstützt."
-
-#: src/fb_tools/multi_config/__init__.py:241
-#, python-brace-format
-msgid "Additional config file {!r} does not exists."
-msgstr "Die zusätzliche Konfigurationsdatei {!r} existiert nicht."
-
-#: src/fb_tools/multi_config/__init__.py:255
-#, python-brace-format
-msgid "Configuration file {!r} is not readable."
-msgstr "Die Konfigurations-Datei {!r} ist nicht lesbar."
-
-#: src/fb_tools/multi_config/__init__.py:279
-#, python-brace-format
-msgid "Configuration directory {!r} may not be absolute."
-msgstr "Das Konfigurations-Verzeichnis {!r} darf nicht absolut sein."
-
-#: src/fb_tools/multi_config/__init__.py:359
-#, python-brace-format
-msgid "Cannot use {!r} as delimiters for ini-files."
-msgstr "Kann {!r} nicht als Trennzeichen für ini-Dateien verwenden."
-
-#: src/fb_tools/multi_config/__init__.py:381
-#, python-brace-format
-msgid "Cannot use {!r} as comment prefixes for ini-files."
-msgstr "Kann {!r} nicht als Kommentar-Präfix für ini-Dateien verwenden."
-
-#: src/fb_tools/multi_config/__init__.py:403
-#, python-brace-format
-msgid "Cannot use {!r} as inline comment prefixes for ini-files."
-msgstr "Kann {!r} nicht als Inline-Kommentar-Präfix für ini-Dateien verwenden."
-
-#: src/fb_tools/multi_config/__init__.py:548
-#, python-brace-format
-msgid "Reading configuration file {!r} ..."
-msgstr "Lese Konfigurationsdatei {!r} …"
-
-#: src/fb_tools/multi_config/__init__.py:553
-#, python-brace-format
-msgid "Read config from {fn!r}:"
-msgstr "Von {fn!r} gelesene Konfiguration:"
-
-#: src/fb_tools/multi_config/__init__.py:564
-msgid "Read merged config:"
-msgstr "Gelesene und zusammengeführte Konfiguration:"
-
-#: src/fb_tools/multi_config/__init__.py:570
-msgid "Evaluation of configuration could only be happen after reading it."
-msgstr "Die Evaluierung der Konfiguration kann erst erfolgen, nachdem die gelesen wurde."
-
-#: src/fb_tools/multi_config/__init__.py:590
-#, python-brace-format
-msgid "Invalid value {val!r} in section {sec!r} for console timeout."
-msgstr "Ungültiger Wert {val!r} für Konsolen-Timeout in Abschnitt {sec!r}."
-
-#: src/fb_tools/multi_config/files.py:45
-msgid "Collecting all configuration files."
-msgstr "Sammle alle Konfigurationsdateien."
-
-#: src/fb_tools/multi_config/files.py:52
-#, python-brace-format
-msgid "Discovering config directory {!r} ..."
-msgstr "Untersuche Konfigurations-Verzeichnis {!r} …"
-
-#: src/fb_tools/multi_config/files.py:61
-msgid "Collected config files:"
-msgstr "Gesammelte Konfigurationsdateien:"
-
-#: src/fb_tools/multi_config/files.py:74
-msgid "Checking permissions of config files ..."
-msgstr "Überprüfe Rechte auf Konfigurationsdateien …"
-
-#: src/fb_tools/multi_config/files.py:90
-#, python-brace-format
-msgid "Checking permissions of {!r} ..."
-msgstr "Überprüfe Rechte auf {!r} …"
-
-#: src/fb_tools/multi_config/files.py:94
-#, python-brace-format
-msgid "Found file permissions of {fn!r}: {mode:04o}"
-msgstr "Fand Datei-Rechte auf {fn!r}: {mode:04o}"
-
-#: src/fb_tools/multi_config/files.py:97
-#, python-brace-format
-msgid "File {fn!r} is readable by group or by others, found mode {mode:04o}."
-msgstr "Die Datei {fn!r} ist für die Gruppe oder für andere lesbar, gefundener Modus {mode:04o}."
-
-#: src/fb_tools/multi_config/files.py:122
-msgid "Possible usable config directories:"
-msgstr "Möglicherweise verwendbares Konfigurationsverzeichnis:"
-
-#: src/fb_tools/multi_config/files.py:124
-msgid "Possible usable config files:"
-msgstr "Möglicherweise verwendbare Konfigurationsdateien:"
-
-#: src/fb_tools/multi_config/files.py:134
-#, python-brace-format
-msgid "Path {!r} is a unusable directory."
-msgstr "Der Pfad {!r} ist ein nicht verwendbares Verzeichnis."
-
-#: src/fb_tools/multi_config/files.py:140 src/fb_tools/multi_config/files.py:226
-#: src/fb_tools/multi_config/files.py:314
-#, python-brace-format
-msgid "Path {!r} is not a regular file."
-msgstr "Der Pfad {!r} ist keine reguläre Datei."
-
-#: src/fb_tools/multi_config/files.py:154 src/fb_tools/multi_config/files.py:166
-#: src/fb_tools/multi_config/files.py:321
-#, python-brace-format
-msgid "File {!r} is not useable."
-msgstr "Die Datei {!r} ist nicht verwendbar."
-
-#: src/fb_tools/multi_config/files.py:158 src/fb_tools/multi_config/files.py:238
-#: src/fb_tools/multi_config/files.py:325
-#, python-brace-format
-msgid "Got file info for {!r}:"
-msgstr "Erhaltene Dateiinformationen für {!r}:"
-
-#: src/fb_tools/multi_config/files.py:173
-#, python-brace-format
-msgid "Trying to detect file type of file {!r}."
-msgstr "Versuche den Dateityp der Datei {!r} zu ermitteln."
-
-#: src/fb_tools/multi_config/files.py:184
-#, python-brace-format
-msgid "Checking file {fn!r} for pattern {pat!r}."
-msgstr "Überprüfe Datei {fn!r} nach Muster {pat!r}."
-
-#: src/fb_tools/multi_config/files.py:190
-#, python-brace-format
-msgid "Found config file {fi!r}, loader method {m!r}."
-msgstr "Fand Konfigurationsdatei {fi!r}, Lademethode {m!r}."
-
-#: src/fb_tools/multi_config/files.py:195
-#, python-brace-format
-msgid "Did not found file type of config file {fn!r}. Available config types are: {list}."
-msgstr "Keinen Dateityp der Datei {fn!r} gefunden. Verfügbare Konfigurationstypen sind: {list}."
-
-#: src/fb_tools/multi_config/files.py:214
-#, python-brace-format
-msgid "Checking, whether {!r} is a possible config file."
-msgstr "Teste, ob {!r} möglicherweise eine Konfigurationsdatei ist."
-
-#: src/fb_tools/multi_config/files.py:246
-#, python-brace-format
-msgid "Prepending {!r} to config files."
-msgstr "Füge {!r} an den Anfang der Liste der Konfigurationsdateien ein."
-
-#: src/fb_tools/multi_config/files.py:249
-#, python-brace-format
-msgid "Appending {!r} to config files."
-msgstr "Hänge {!r} am Ende der Liste der Konfigurationsdateien an."
-
-#: src/fb_tools/multi_config/files.py:253
-#, python-brace-format
-msgid "Loading method of {fn!r} is: {m!r}."
-msgstr "Lade-Methode von{fn!r} ist: {m!r}."
-
-#: src/fb_tools/multi_config/files.py:263
-#, python-brace-format
-msgid "Trying to append file {!r} to the list of config files ..."
-msgstr "Versuche die Datei {!r} an die Liste der Konfigurationsdateien anzuhängen …"
-
-#: src/fb_tools/multi_config/files.py:275
-#, python-brace-format
-msgid "Trying to prepend file {!r} to the list of config files ..."
-msgstr "Versuche die Datei {!r} am Anfang der Liste der Konfigurationsdateien einzufügen …"
-
-#: src/fb_tools/multi_config/files.py:294
-#, python-brace-format
-msgid "Trying to add additional config file {!r}."
-msgstr "Versuche die zusätzliche Konfigurationsdatei {!r} hinzuzufügen."
-
-#: src/fb_tools/multi_config/files.py:303
-#, python-brace-format
-msgid "Checking directory {!r} for all config files ..."
-msgstr "Überprüfe das Verzeichnis {!r} nach allen Konfigurationsdateien …."
-
-#: src/fb_tools/multi_config/files.py:309
-#, python-brace-format
-msgid "Checking {!r} as a possible config file."
-msgstr "Teste, ob {!r} möglicherweise eine Konfigurationsdatei ist."
-
-#: src/fb_tools/multi_config/inits.py:124 src/fb_tools/multi_config/inits.py:134
+#: src/fb_tools/multi_config.py:314 src/fb_tools/multi_config.py:324
 #, python-brace-format
 msgid "Stem {!r} is not a String type."
 msgstr "Der Konfigurations-Namens-Stamm {!r} ist kein String-Typ."
 
-#: src/fb_tools/multi_config/inits.py:128 src/fb_tools/multi_config/inits.py:138
-#: src/fb_tools/multi_config/inits.py:145
+#: src/fb_tools/multi_config.py:318 src/fb_tools/multi_config.py:328 src/fb_tools/multi_config.py:335
 #, python-brace-format
 msgid "File name stem {!r} is invalid."
 msgstr "der Konfigurations-Namens-Stamm {!r} ist ungültig."
 
-#: src/fb_tools/multi_config/inits.py:191
+#: src/fb_tools/multi_config.py:381
 #, python-brace-format
 msgid "Invalid configuration type {t!r} - not found in {w!r}."
 msgstr "Ungültiger Konfigurationstyp {t!r} - wurde nicht in {w!r} gefunden."
+
+#: src/fb_tools/multi_config.py:407
+#, python-brace-format
+msgid "Reading configuration file {fn!r} of type {t!r} ..."
+msgstr "Lese Konfigurationsdatei {fn!r} vom Typ {t!r} …"
+
+#: src/fb_tools/multi_config.py:415
+#, python-brace-format
+msgid "Read config from {fn!r}:"
+msgstr "Von {fn!r} gelesene Konfiguration:"
+
+#: src/fb_tools/multi_config.py:426
+msgid "Read merged config:"
+msgstr "Gelesene und zusammengeführte Konfiguration:"
+
+#: src/fb_tools/multi_config.py:431
+msgid "Collecting all configuration files."
+msgstr "Sammle alle Konfigurationsdateien."
+
+#: src/fb_tools/multi_config.py:438
+#, python-brace-format
+msgid "Discovering config directory {!r} ..."
+msgstr "Untersuche Konfigurations-Verzeichnis {!r} …"
+
+#: src/fb_tools/multi_config.py:447
+msgid "Collected config files:"
+msgstr "Gesammelte Konfigurationsdateien:"
+
+#: src/fb_tools/multi_config.py:460
+msgid "Checking permissions of config files ..."
+msgstr "Überprüfe Rechte auf Konfigurationsdateien …"
+
+#: src/fb_tools/multi_config.py:476
+#, python-brace-format
+msgid "Checking permissions of {!r} ..."
+msgstr "Überprüfe Rechte auf {!r} …"
+
+#: src/fb_tools/multi_config.py:480
+#, python-brace-format
+msgid "Found file permissions of {fn!r}: {mode:04o}"
+msgstr "Fand Datei-Rechte auf {fn!r}: {mode:04o}"
+
+#: src/fb_tools/multi_config.py:483
+#, python-brace-format
+msgid "File {fn!r} is readable by group or by others, found mode {mode:04o}."
+msgstr "Die Datei {fn!r} ist für die Gruppe oder für andere lesbar, gefundener Modus {mode:04o}."
+
+#: src/fb_tools/multi_config.py:508
+msgid "Possible usable config directories:"
+msgstr "Möglicherweise verwendbares Konfigurationsverzeichnis:"
+
+#: src/fb_tools/multi_config.py:510
+msgid "File name patterns:"
+msgstr "Dateinamesmuster"
+
+#: src/fb_tools/multi_config.py:520
+#, python-brace-format
+msgid "Path {!r} is an unusable directory."
+msgstr "Der Pfad {!r} ist ein nicht verwendbares Verzeichnis."
+
+#: src/fb_tools/multi_config.py:526 src/fb_tools/multi_config.py:578 src/fb_tools/multi_config.py:682
+#, python-brace-format
+msgid "Path {!r} is not a regular file."
+msgstr "Der Pfad {!r} ist keine reguläre Datei."
+
+#: src/fb_tools/multi_config.py:538
+#, python-brace-format
+msgid "File {!r} is not useable."
+msgstr "Die Datei {!r} ist nicht verwendbar."
+
+#: src/fb_tools/multi_config.py:547 src/fb_tools/multi_config.py:609 src/fb_tools/multi_config.py:630
+#: src/fb_tools/multi_config.py:691
+#, python-brace-format
+msgid "Got no config type for file {!r}."
+msgstr "Keinen Konfigurationstyp der Datei {!r} ierhalten."
+
+#: src/fb_tools/multi_config.py:551
+#, python-brace-format
+msgid "Got config type for {p!r}: {ct!r}"
+msgstr "Erhaltener Konfigurationstyp von {p!r}: »{ct}«."
+
+#: src/fb_tools/multi_config.py:566
+#, python-brace-format
+msgid "Checking, whether {!r} is a possible config file."
+msgstr "Teste, ob {!r} möglicherweise eine Konfigurationsdatei ist."
+
+#: src/fb_tools/multi_config.py:589
+#, python-brace-format
+msgid "Prepending {!r} to config files."
+msgstr "Füge {!r} an den Anfang der Liste der Konfigurationsdateien ein."
+
+#: src/fb_tools/multi_config.py:592
+#, python-brace-format
+msgid "Appending {!r} to config files."
+msgstr "Hänge {!r} am Ende der Liste der Konfigurationsdateien an."
+
+#: src/fb_tools/multi_config.py:615 src/fb_tools/multi_config.py:661 src/fb_tools/multi_config.py:697
+#, python-brace-format
+msgid "Trying to append file {fn!r} of type {t!r} to the list of config files ..."
+msgstr "Versuche die Datei {fn!r} vom Typ {t!r} an die Liste der Konfigurationsdateien anzuhängen …"
+
+#: src/fb_tools/multi_config.py:636
+#, python-brace-format
+msgid "Trying to prepend file {fn!r} of type {t!r} to the list of config files ..."
+msgstr "Versuche die Datei {fn!r} vom Typ {t!r} am Anfang der Liste der Konfigurationsdateien einzufügen …"
+
+#: src/fb_tools/multi_config.py:651
+#, python-brace-format
+msgid "Config file {!r} is not useable, unknown configuration type."
+msgstr "Die Konfigurations-Datei {!r} ist nicht verwendbar, unbekannter Konfigurationstyp."
+
+#: src/fb_tools/multi_config.py:671
+#, python-brace-format
+msgid "Checking directory {!r} for all config files ..."
+msgstr "Überprüfe das Verzeichnis {!r} nach allen Konfigurationsdateien …."
+
+#: src/fb_tools/multi_config.py:677
+#, python-brace-format
+msgid "Checking {!r} as a possible config file."
+msgstr "Teste, ob {!r} möglicherweise eine Konfigurationsdatei ist."
+
+#: src/fb_tools/multi_config.py:707
+msgid "Evaluation of configuration could only be happen after reading it."
+msgstr "Die Evaluierung der Konfiguration kann erst erfolgen, nachdem die gelesen wurde."
+
+#: src/fb_tools/multi_config.py:727
+#, python-brace-format
+msgid "Invalid value {val!r} in section {sec!r} for console timeout."
+msgstr "Ungültiger Wert {val!r} für Konsolen-Timeout in Abschnitt {sec!r}."
 
 #: src/fb_tools/obj.py:55
 #, python-brace-format
