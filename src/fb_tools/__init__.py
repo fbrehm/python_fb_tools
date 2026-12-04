@@ -49,6 +49,7 @@ from .colcts import FrozenCIStringSet  # noqa: F401
 from .colcts import FrozenStringArray  # noqa: F401
 from .colcts import StringArray  # noqa: F401
 from .descriptors import BooleanDescriptor  # noqa: F401
+from .descriptors import EncodingDescriptor  # noqa: F401
 from .descriptors import FloatDescriptor  # noqa: F401
 from .descriptors import IntegerDescriptor  # noqa: F401
 from .descriptors import PathDescriptor  # noqa: F401
