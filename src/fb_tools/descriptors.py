@@ -41,7 +41,7 @@ from .common import is_sequence
 from .common import to_bool
 from .xlate import XLATOR
 
-__version__ = "0.12.2"
+__version__ = "0.13.2"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -748,6 +748,34 @@ class VersionDescriptor(BaseDescriptor):
             return val
 
         return Version.parse(val)
+
+
+# =============================================================================
+class EncodingDescriptor(BaseDescriptor):
+    """Descriptor for a encoding attribute."""
+
+    # -------------------------------------------------------------------------
+    def __init__(self, default_value=DEFAULT_ENCODING, **kwargs):
+        """Initialize the EncodingDescriptor."""
+        kwargs["default_value"] = default_value
+        super(EncodingDescriptor, self).__init__(**kwargs)
+
+    # -------------------------------------------------------------------------
+    def check_value(self, value, for_default=False):
+        """Check the given value."""
+        val = super(EncodingDescriptor, self).check_value(value, for_default=for_default)
+        if val is None:
+            return None
+
+        if not isinstance(val, str):
+            msg = _(
+                "Value {v!r} of attribute {a!r} must be a {s!r} object, "
+                "but is a {c!r} object instead."
+            ).format(v=val, s="str", a=self.public_name, c=value.__class__.__name__)
+            raise TypeError(msg)
+
+        encoder = codecs.lookup(val)
+        return encoder.name
 
 
 # =============================================================================

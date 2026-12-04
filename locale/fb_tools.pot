@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fb_tools 3.3.1\n"
 "Report-Msgid-Bugs-To: frank@brehm-online.com\n"
-"POT-Creation-Date: 2026-12-04 13:34+0100\n"
+"POT-Creation-Date: 2026-12-04 14:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <frank@brehm-online.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1529,6 +1529,11 @@ msgstr ""
 #: src/fb_tools/descriptors.py:681
 #, python-brace-format
 msgid "Value {val!r} for attribute {a!r} does not match pattern {p!r}."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:772
+#, python-brace-format
+msgid "Value {v!r} of attribute {a!r} must be a {s!r} object, but is a {c!r} object instead."
 msgstr ""
 
 #: src/fb_tools/errors.py:70

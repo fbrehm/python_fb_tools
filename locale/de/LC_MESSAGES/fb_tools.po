@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fb_tools 3.3.1\n"
 "Report-Msgid-Bugs-To: frank@brehm-online.com\n"
-"POT-Creation-Date: 2026-12-04 13:34+0100\n"
+"POT-Creation-Date: 2026-12-04 14:27+0100\n"
 "PO-Revision-Date: 2026-12-04 14:00+0100\n"
 "Last-Translator: Frank Brehm <frank@brehm-online.com>\n"
 "Language: de\n"
@@ -1604,6 +1604,13 @@ msgstr "Der angegebene Wert {!r} muss in der Auswahl enthalten sein."
 msgid "Value {val!r} for attribute {a!r} does not match pattern {p!r}."
 msgstr "Der Wert {val!r} des Attributs {a!r} entspricht nicht dem Muster {p!r}."
 
+#: src/fb_tools/descriptors.py:772
+#, python-brace-format
+msgid "Value {v!r} of attribute {a!r} must be a {s!r} object, but is a {c!r} object instead."
+msgstr ""
+"Der Wert{v!r} des Attributs {a!r} muss ein {s!r}-Objekt sein, ist aber statt dessen ein "
+"{c!r}-Objekt."
+
 #: src/fb_tools/errors.py:70
 #, python-brace-format
 msgid "Config loader method {!r} was not found."
@@ -2395,7 +2402,9 @@ msgstr "Versuche die Datei {fn!r} vom Typ {t!r} an die Liste der Konfigurationsd
 #: src/fb_tools/multi_config.py:636
 #, python-brace-format
 msgid "Trying to prepend file {fn!r} of type {t!r} to the list of config files ..."
-msgstr "Versuche die Datei {fn!r} vom Typ {t!r} am Anfang der Liste der Konfigurationsdateien einzufügen …"
+msgstr ""
+"Versuche die Datei {fn!r} vom Typ {t!r} am Anfang der Liste der Konfigurationsdateien einzufügen"
+" …"
 
 #: src/fb_tools/multi_config.py:651
 #, python-brace-format

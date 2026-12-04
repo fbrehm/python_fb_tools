@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fb_tools 3.3.1\n"
 "Report-Msgid-Bugs-To: frank@brehm-online.com\n"
-"POT-Creation-Date: 2026-12-04 13:34+0100\n"
+"POT-Creation-Date: 2026-12-04 14:27+0100\n"
 "PO-Revision-Date: 2026-12-04 14:00+0100\n"
 "Last-Translator: Frank Brehm <frank@brehm-online.com>\n"
 "Language: en\n"
@@ -1460,7 +1460,7 @@ msgid "The given path of {a!r} {p!r} is a WindowsPath, but a PosixPath is requir
 msgstr "The given path of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
 
 #: src/fb_tools/descriptors.py:447
-#,  python-brace-format
+#, python-brace-format
 msgid "Object {!r} is not a concrete path."
 msgstr "Object {!r} is not a concrete path."
 
@@ -1565,6 +1565,11 @@ msgstr "The given value {!r} must be included in choices."
 #, python-brace-format
 msgid "Value {val!r} for attribute {a!r} does not match pattern {p!r}."
 msgstr "Value {val!r} for attribute {a!r} does not match pattern {p!r}."
+
+#: src/fb_tools/descriptors.py:772
+#, python-brace-format
+msgid "Value {v!r} of attribute {a!r} must be a {s!r} object, but is a {c!r} object instead."
+msgstr "Value {v!r} of attribute {a!r} must be a {s!r} object, but is a {c!r} object instead."
 
 #: src/fb_tools/errors.py:70
 #, python-brace-format

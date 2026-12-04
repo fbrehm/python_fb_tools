@@ -45,6 +45,7 @@ class TestDescriptors(FbToolsTestcase):
         """Execute this on setting up before calling each particular test method."""
         if self.verbose >= 1:
             print()
+            print()
 
     # -------------------------------------------------------------------------
     def tearDown(self):
@@ -906,6 +907,43 @@ class TestDescriptors(FbToolsTestcase):
         LOG.debug(f"test_obj.test_version: {test_obj.test_version!r}")
         self.assertEqual(str(test_obj.test_version), version02)
 
+    # -------------------------------------------------------------------------
+    def test_encoding_descriptors(self):
+        """Test object with a EncodingDescriptor."""
+        LOG.info(self.get_method_doc())
+
+        from fb_tools.descriptors import EncodingDescriptor
+        from fb_tools import DEFAULT_ENCODING
+
+        LOG.debug("Testing an EncodingDescriptor.")
+
+        class TestClass01:
+
+            test_encoding = EncodingDescriptor(name="test_encoding")
+
+            def __init__(myself):
+                """Init TestClass01."""
+                pass
+
+        test_obj = TestClass01()
+
+        LOG.debug(f"test_obj.test_encoding default: {test_obj.test_encoding!r}")
+        self.assertEqual(test_obj.test_encoding, DEFAULT_ENCODING)
+        self.assertIsInstance(test_obj.test_encoding, str)
+
+        LOG.debug("Testing assigning a valid encoding 'latin1' => 'iso8859-1'.")
+        test_obj.test_encoding = "latin1"
+        LOG.debug(f"test_obj.test_encoding: {test_obj.test_encoding!r}")
+        self.assertEqual(test_obj.test_encoding, "iso8859-1")
+
+        if self.verbose > 1:
+            print()
+        LOG.debug("Testing invalid value for a EncodingDescriptor ...")
+        with self.assertRaises(LookupError) as cm:
+            test_obj.test_encoding = "Uhu-Banane"
+        e = cm.exception
+        LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
+
 
 # =============================================================================
 if __name__ == "__main__":
@@ -927,6 +965,7 @@ if __name__ == "__main__":
     suite.addTest(TestDescriptors("test_string_descriptor", verbose))
     suite.addTest(TestDescriptors("test_string_array_descriptor", verbose))
     suite.addTest(TestDescriptors("test_version_descriptor", verbose))
+    suite.addTest(TestDescriptors("test_encoding_descriptors", verbose))
 
     runner = unittest.TextTestRunner(verbosity=verbose)
 
