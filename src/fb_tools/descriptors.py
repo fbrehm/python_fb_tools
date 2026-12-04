@@ -15,6 +15,7 @@ from __future__ import absolute_import
 # Standard modules
 import codecs
 import logging
+import os
 from abc import ABCMeta, abstractmethod
 from pathlib import Path
 from pathlib import PurePath
@@ -40,7 +41,7 @@ from .common import is_sequence
 from .common import to_bool
 from .xlate import XLATOR
 
-__version__ = "0.12.1"
+__version__ = "0.12.2"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -377,19 +378,25 @@ class PathDescriptor(BaseDescriptor):
         self,
         default_value="",
         must_absolute=False,
+        not_absolute=False,
         posix=False,
         pure_path=False,
         must_exists=False,
         filetype=None,
+        readable=False,
+        writeable=False,
         **kwargs,
     ):
         """Initialize the PathDescriptor descriptor."""
         kwargs["default_value"] = default_value
 
         self.must_absolute = to_bool(must_absolute)
+        self.not_absolute = to_bool(not_absolute)
         self.posix = to_bool(posix)
         self.pure_path = to_bool(pure_path)
         self.must_exists = to_bool(must_exists)
+        self.readable = to_bool(readable)
+        self.writeable = to_bool(writeable)
         self.filetype = None
 
         if filetype is not None:
@@ -401,6 +408,12 @@ class PathDescriptor(BaseDescriptor):
                 self.filetype = self.valid_types[ftype]
 
         super(PathDescriptor, self).__init__(**kwargs)
+
+        if self.must_absolute and self.not_absolute:
+            msg = _(
+                "Properties {ma!r} and {na!r} of attribute {a!r} must not be {t} at the same time."
+            ).format(ma="must_absolute", na="not_absolute", a=self.public_name, t="True")
+            raise AttributeError(msg)
 
     # -------------------------------------------------------------------------
     def check_value(self, value, for_default=False):
@@ -430,40 +443,33 @@ class PathDescriptor(BaseDescriptor):
                 path = Path(value)
 
         if self.must_exists:
+            if not isinstance(path, Path):
+                msg = _("Object {!r} is not a concrete path.").format(str(path))
+                raise TypeError(msg)
             if not path.exists():
                 msg = _("Path {!r} does not exists.").format(str(path))
                 raise ValueError(msg)
 
-        if self.filetype is not None and path.exists():
-            if self.filetype == "file" and not path.is_file():
-                msg = _("Path {p!r} is not a {t}.").format(p=str(path), t=self.type_name["file"])
-                raise ValueError(msg)
-            if self.filetype == "directory" and not path.is_dir():
-                msg = _("Path {p!r} is not a {t}.").format(
-                    p=str(path), t=self.type_name["directory"]
-                )
-                raise ValueError(msg)
-            if self.filetype == "symlink" and not path.is_symlink():
-                msg = _("Path {p!r} is not a {t}.").format(
-                    p=str(path), t=self.type_name["symlink"]
-                )
-                raise ValueError(msg)
-            if self.filetype == "socket" and not path.is_socket():
-                msg = _("Path {p!r} is not a {t}.").format(p=str(path), t=self.type_name["socket"])
-                raise ValueError(msg)
-            if self.filetype == "fifo" and not path.is_fifo():
-                msg = _("Path {p!r} is not a {t}.").format(p=str(path), t=self.type_name["fifo"])
-                raise ValueError(msg)
-            if self.filetype == "block_device" and not path.is_block_device():
-                msg = _("Path {p!r} is not a {t}.").format(
-                    p=str(path), t=self.type_name["block_device"]
-                )
-                raise ValueError(msg)
-            if self.filetype == "char_device" and not path.is_char_device():
-                msg = _("Path {p!r} is not a {t}.").format(
-                    p=str(path), t=self.type_name["char_device"]
-                )
-                raise ValueError(msg)
+        if isinstance(path, Path):
+            if self.filetype is not None and path.exists():
+                self._check_filetype(path)
+
+            if path.exists() and self.readable:
+                if not os.access(path, os.R_OK):
+                    msg = _("File {!r} is not readable.").format(str(path))
+                    raise PermissionError(msg)
+
+            if path.exists() and self.writeable:
+                if not os.access(path, os.W_OK):
+                    msg = _("File {!r} is not writeable.").format(str(path))
+                    raise PermissionError(msg)
+
+        self._check_absoluteness(path, for_default)
+
+        return path
+
+    # -------------------------------------------------------------------------
+    def _check_absoluteness(self, path, for_default=False):
 
         if self.must_absolute:
             if not path.is_absolute():
@@ -476,8 +482,46 @@ class PathDescriptor(BaseDescriptor):
                         a=self.public_name, p=str(path)
                     )
                 raise ValueError(msg)
+        elif self.not_absolute:
+            if path.is_absolute():
+                if for_default:
+                    msg = _(
+                        "The default value of {a!r} must not be an absolute path, given {p!r}."
+                    ).format(a=self.public_name, p=str(path))
+                else:
+                    msg = _(
+                        "The attribute {a!r} must not be an absolute path, given {p!r}."
+                    ).format(a=self.public_name, p=str(path))
+                raise ValueError(msg)
 
-        return path
+    # -------------------------------------------------------------------------
+    def _check_filetype(self, path):
+
+        if self.filetype == "file" and not path.is_file():
+            msg = _("Path {p!r} is not a {t}.").format(p=str(path), t=self.type_name["file"])
+            raise ValueError(msg)
+        if self.filetype == "directory" and not path.is_dir():
+            msg = _("Path {p!r} is not a {t}.").format(p=str(path), t=self.type_name["directory"])
+            raise ValueError(msg)
+        if self.filetype == "symlink" and not path.is_symlink():
+            msg = _("Path {p!r} is not a {t}.").format(p=str(path), t=self.type_name["symlink"])
+            raise ValueError(msg)
+        if self.filetype == "socket" and not path.is_socket():
+            msg = _("Path {p!r} is not a {t}.").format(p=str(path), t=self.type_name["socket"])
+            raise ValueError(msg)
+        if self.filetype == "fifo" and not path.is_fifo():
+            msg = _("Path {p!r} is not a {t}.").format(p=str(path), t=self.type_name["fifo"])
+            raise ValueError(msg)
+        if self.filetype == "block_device" and not path.is_block_device():
+            msg = _("Path {p!r} is not a {t}.").format(
+                p=str(path), t=self.type_name["block_device"]
+            )
+            raise ValueError(msg)
+        if self.filetype == "char_device" and not path.is_char_device():
+            msg = _("Path {p!r} is not a {t}.").format(
+                p=str(path), t=self.type_name["char_device"]
+            )
+            raise ValueError(msg)
 
 
 # =============================================================================
