@@ -1608,7 +1608,7 @@ msgstr "Der Wert {val!r} des Attributs {a!r} entspricht nicht dem Muster {p!r}."
 #, python-brace-format
 msgid "Value {v!r} of attribute {a!r} must be a {s!r} object, but is a {c!r} object instead."
 msgstr ""
-"Der Wert{v!r} des Attributs {a!r} muss ein {s!r}-Objekt sein, ist aber statt dessen ein "
+"Der Wert {v!r} des Attributs {a!r} muss ein {s!r}-Objekt sein, ist aber statt dessen ein "
 "{c!r}-Objekt."
 
 #: src/fb_tools/errors.py:70

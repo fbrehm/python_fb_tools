@@ -27,6 +27,7 @@ from .app import BaseApplication
 from .argparse_actions import CfgFileOptionAction
 from .argparse_actions import LogFileOptionAction
 from .common import pp, to_bool
+from .descriptors import EncodingDescriptor
 from .errors import CommonPathError
 from .errors import DirectoryAccessError
 from .errors import DirectoryNotDirError
@@ -37,7 +38,7 @@ from .errors import MultiConfigError
 from .multi_config import BaseMultiConfig
 from .xlate import XLATOR
 
-__version__ = "2.3.4"
+__version__ = "2.4.0"
 LOG = logging.getLogger(__name__)
 
 
@@ -85,6 +86,8 @@ class FbConfigApplication(BaseApplication):
     """
 
     default_logfile = None
+
+    cfg_encoding = EncodingDescriptor(name="cfg_encoding")
 
     # -------------------------------------------------------------------------
     def __init__(
@@ -170,7 +173,7 @@ class FbConfigApplication(BaseApplication):
         self._config_dir = config_dir
         self._additional_stems = additional_stems
         self._additional_cfgdirs = additional_cfgdirs
-        self._cfg_encoding = cfg_encoding
+        self.cfg_encoding = cfg_encoding
 
         super(FbConfigApplication, self).__init__(
             *args, version=version, initialized=False, **kwargs
@@ -302,7 +305,7 @@ class FbConfigApplication(BaseApplication):
             additional_stems=self._additional_stems,
             additional_cfgdirs=self._additional_cfgdirs,
             additional_config_file=self.additional_cfg_file,
-            encoding=self._cfg_encoding,
+            encoding=self.cfg_encoding,
             use_chardet=self.use_chardet,
             initialized=True,
         )

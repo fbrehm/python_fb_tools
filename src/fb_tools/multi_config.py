@@ -11,7 +11,6 @@
 from __future__ import absolute_import
 
 # Standard module
-import codecs
 import copy
 import logging
 import os
@@ -28,6 +27,7 @@ from . import DEFAULT_ENCODING
 from .any_config import AnyConfigHandler
 from .common import is_sequence, pp, to_str
 from .descriptors import BooleanDescriptor
+from .descriptors import EncodingDescriptor
 from .descriptors import IntegerDescriptor
 from .descriptors import PathDescriptor
 from .errors import MultiConfigError
@@ -37,7 +37,7 @@ from .merge import merge_structure
 from .obj import FbBaseObject
 from .xlate import XLATOR
 
-__version__ = "3.1.0"
+__version__ = "3.1.1"
 
 LOG = logging.getLogger(__name__)
 
@@ -81,6 +81,7 @@ class BaseMultiConfig(FbBaseObject):
         readable=True,
         default_value=None,
     )
+    encoding = EncodingDescriptor(name="encoding")
     use_chardet = BooleanDescriptor(name="use_chardet", default_value=True)
     raise_on_error = BooleanDescriptor(name="raise_on_error", default_value=True)
     ensure_privacy = BooleanDescriptor(name="ensure_privacy", default_value=False)
@@ -116,7 +117,6 @@ class BaseMultiConfig(FbBaseObject):
         **kwargs,
     ):
         """Initialise a BaseMultiConfig object."""
-        self._encoding = None
         self.use_chardet = use_chardet
         self.raise_on_error = raise_on_error
         self.ensure_privacy = ensure_privacy
@@ -168,23 +168,6 @@ class BaseMultiConfig(FbBaseObject):
 
         if initialized:
             self.initialized = True
-
-    # -------------------------------------------------------------------------
-    @property
-    def encoding(self):
-        """Return the default encoding used to read config files."""
-        return self._encoding
-
-    @encoding.setter
-    def encoding(self, value):
-        if not isinstance(value, str):
-            msg = _(
-                "Encoding {v!r} must be a {s!r} object, " "but is a {c!r} object instead."
-            ).format(v=value, s="str", c=value.__class__.__name__)
-            raise TypeError(msg)
-
-        encoder = codecs.lookup(value)
-        self._encoding = encoder.name
 
     # -------------------------------------------------------------------------
     def as_dict(self, short=True):

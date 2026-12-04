@@ -92,7 +92,7 @@ class UnixSocket(GenericSocket):
     * bonded             (bool              - ro) (inherited from GenericSocket)
     * buffer_size        (int               - rw) (inherited from GenericSocket)
     * connected          (bool              - ro) (inherited from GenericSocket)
-    * encoding           (str               - rw) (inherited from GenericSocket)
+    * encoding           (str               - rw) (inherited from HandlingObject)
     * filename           (pathlib.Path      - rw)
     * fileno             (None or int       - rw) (inherited from GenericSocket)
     * force              (bool              - rw) (inherited from HandlingObject)

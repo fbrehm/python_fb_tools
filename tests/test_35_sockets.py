@@ -162,12 +162,12 @@ class TestSocketHandler(FbToolsTestcase):
             print()
         LOG.debug("Testing for default encoding {!r}.".format(DEFAULT_ENCODING))
         self.assertEqual(min_socket.encoding, DEFAULT_ENCODING)
-        for enc in ("utf-16", "latin1"):
+        for enc in ("utf-16", "iso8859-1"):
             LOG.debug("Testing set encoding to {!r}.".format(enc))
             min_socket.encoding = enc
             self.assertEqual(min_socket.encoding, enc)
         for enc in (0, "bla", FbBaseObject()):
-            with self.assertRaises(ValueError) as cm:
+            with self.assertRaises((ValueError, TypeError, LookupError)) as cm:
                 min_socket.encoding = enc
             e = cm.exception
             LOG.debug(

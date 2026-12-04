@@ -52,11 +52,13 @@ from fb_logging.colored import colorstr
 import six
 
 # Own modules
+from . import DEFAULT_ENCODING
 from . import DEFAULT_TERMINAL_HEIGHT, DEFAULT_TERMINAL_WIDTH
 from . import PROJECT_NAME
 from .common import caller_search_path, encode_or_bust, pp, to_str
 from .common import indent, is_sequence
 from .descriptors import BooleanDescriptor
+from .descriptors import EncodingDescriptor
 from .descriptors import IntegerDescriptor
 from .descriptors import PathDescriptor
 from .descriptors import StringDescriptor
@@ -70,7 +72,7 @@ from .errors import WriteTimeoutError
 from .obj import FbBaseObject
 from .xlate import XLATOR, format_list
 
-__version__ = "2.7.0"
+__version__ = "2.8.0"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -185,6 +187,7 @@ class HandlingObject(FbBaseObject):
     * base_dir            (pathlib.Path - rw) (inherited from FbBaseObject)
     * cache_dir           (pathlib.Path - rw)
     * data_dir            (pathlib.Path - rw)
+    * encoding            (str          - rw)
     * force               (bool         - rw)
     * initialized         (bool         - rw) (inherited from FbBaseObject)
     * interrupted         (bool         - rw)
@@ -250,6 +253,8 @@ class HandlingObject(FbBaseObject):
         re_pattern=re_project_name,
         default_value=default_project_name,
     )
+    default_encoding = DEFAULT_ENCODING
+    encoding = EncodingDescriptor(name="encoding")
 
     data_dir = PathDescriptor(
         name="data_dir", must_absolute=True, filetype="dir", default_value=Path.cwd()
@@ -274,6 +279,7 @@ class HandlingObject(FbBaseObject):
         force=None,
         assumed_answer=None,
         project_name=None,
+        encoding=None,
         data_dir=None,
         cache_dir=None,
         state_dir=None,
@@ -297,6 +303,8 @@ class HandlingObject(FbBaseObject):
         @param assumed_answer: The assumed answer to all yes/no questions.
         @type: bool or None
         @param project_name: Project name used for subdirectories in default directories
+        @type: str
+        @param encoding: the encoding for all I/O operations
         @type: str
         @param data_dir: directory to which user-specific data files should be stored.
         @type: Path or None
@@ -324,6 +332,11 @@ class HandlingObject(FbBaseObject):
         self.terminal_has_colors = terminal_has_colors
         self._address_family = self.default_address_family
         self.interrupted = False
+
+        if encoding is None:
+            self.encoding = self.default_encoding
+        else:
+            self.encoding = encoding
 
         if project_name:
             self.project_name = project_name
@@ -519,6 +532,8 @@ class HandlingObject(FbBaseObject):
         res["assumed_answer"] = self.assumed_answer
         res["cache_dir"] = self.cache_dir
         res["data_dir"] = self.data_dir
+        res["default_encoding"] = self.default_encoding
+        res["encoding"] = self.encoding
         res["fileio_timeout"] = self.fileio_timeout
         res["force"] = self.force
         res["interrupted"] = self.interrupted
@@ -940,7 +955,9 @@ class HandlingObject(FbBaseObject):
         raise err
 
     # -------------------------------------------------------------------------
-    def read_file(self, filename, timeout=None, binary=False, quiet=False, encoding="utf-8"):
+    def read_file(
+        self, filename, timeout=None, binary=False, quiet=False, encoding=None
+    ):
         """
         Read the content of the given filename.
 
@@ -964,6 +981,9 @@ class HandlingObject(FbBaseObject):
         needed_verbose_level = 1
         if quiet:
             needed_verbose_level = 3
+
+        if encoding is None:
+            encoding = self.encoding
 
         def read_alarm_caller(signum, sigframe):
             """
@@ -1033,7 +1053,13 @@ class HandlingObject(FbBaseObject):
 
     # -------------------------------------------------------------------------
     def write_file(
-        self, filename, content, timeout=None, must_exists=True, quiet=False, encoding="utf-8"
+        self,
+        filename,
+        content,
+        timeout=None,
+        must_exists=True,
+        quiet=False,
+        encoding=None,
     ):
         """
         Write the given content into the given filename.
@@ -1057,6 +1083,8 @@ class HandlingObject(FbBaseObject):
 
         @return: None
         """
+        if encoding is None:
+            encoding = self.encoding
 
         def write_alarm_caller(signum, sigframe):
             """

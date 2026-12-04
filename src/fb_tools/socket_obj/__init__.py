@@ -12,7 +12,6 @@
 from __future__ import absolute_import
 
 # Standard modules
-import codecs
 import logging
 import select
 from abc import ABCMeta
@@ -24,7 +23,6 @@ from abc import abstractmethod
 from six import add_metaclass
 
 # Own modules
-from .. import DEFAULT_ENCODING
 from .. import MAX_TIMEOUT
 from ..common import RE_FIRST_LINE
 from ..common import to_bytes
@@ -34,7 +32,7 @@ from ..errors import GenericSocketError
 from ..handling_obj import HandlingObject
 from ..xlate import XLATOR
 
-__version__ = "0.8.1"
+__version__ = "0.8.2"
 
 LOG = logging.getLogger(__name__)
 
@@ -65,7 +63,7 @@ class GenericSocket(HandlingObject):
     * bonded             (bool         - ro)
     * buffer_size        (int          - rw)
     * connected          (bool         - ro)
-    * encoding           (str          - rw)
+    * encoding           (str          - rw) (inherited from HandlingObject)
     * fileno             (None or int  - rw)
     * force              (bool         - rw) (inherited from HandlingObject)
     * initialized        (bool         - rw) (inherited from FbBaseObject)
@@ -105,7 +103,6 @@ class GenericSocket(HandlingObject):
         timeout=None,
         request_queue_size=None,
         buffer_size=None,
-        encoding=None,
         polling_interval=None,
         *args,
         **kwargs,
@@ -123,8 +120,6 @@ class GenericSocket(HandlingObject):
         @type request_queue_size: int
         @param buffer_size: The size of the buffer for receiving data from sockets
         @type buffer_size: int
-        @param encoding: The used encoding for Byte-Strings.
-        @type encoding: str or None
         @param polling_interval: The interval in seconds between polling attempts from socket
         @type polling_interval: float or None
 
@@ -146,13 +141,14 @@ class GenericSocket(HandlingObject):
         @type terminal_has_colors: bool
         @param verbose: verbosity level (0 - 9)
         @type verbose: int
+        @param encoding: The used encoding for Byte-Strings.
+        @type encoding: str or None
 
         @return: None
         """
         self._timeout = self.default_timeout
         self._request_queue_size = self.default_request_queue_size
         self._buffer_size = self.default_buffer_size
-        self._encoding = DEFAULT_ENCODING
         self._bonded = False
         self._connected = False
         self._fileno = None
@@ -193,7 +189,6 @@ class GenericSocket(HandlingObject):
 
         self.request_queue_size = request_queue_size
         self.buffer_size = buffer_size
-        self.encoding = encoding
         self.polling_interval = polling_interval
 
         self._input_buffer = bytes("", self.encoding)
@@ -314,32 +309,6 @@ class GenericSocket(HandlingObject):
 
     # -----------------------------------------------------------
     @property
-    def encoding(self):
-        """Return the the used encoding."""
-        return self._encoding
-
-    @encoding.setter
-    def encoding(self, value):
-        if value is None:
-            self._encoding = DEFAULT_ENCODING
-            return
-
-        enc = str(value).strip()
-
-        found_encoding = True
-        try:
-            codecs.lookup(enc)
-        except LookupError:
-            found_encoding = False
-
-        if not found_encoding:
-            msg = _("Did not found encoding {!r}.").format(value)
-            raise ValueError(msg)
-
-        self._encoding = enc
-
-    # -----------------------------------------------------------
-    @property
     def polling_interval(self):
         """Return the interval in seconds between polling attempts from socket."""
         return self._polling_interval
@@ -411,7 +380,6 @@ class GenericSocket(HandlingObject):
         res["bonded"] = self.bonded
         res["buffer_size"] = self.buffer_size
         res["connected"] = self.connected
-        res["encoding"] = self.encoding
         res["fileno"] = self.fileno
         res["name"] = self.name
         res["polling_interval"] = self.polling_interval

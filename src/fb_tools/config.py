@@ -11,7 +11,6 @@
 from __future__ import absolute_import
 
 # Standard module
-import codecs
 import logging
 from configparser import Error as ConfigParseError
 
@@ -27,11 +26,12 @@ from six.moves import configparser
 
 # Own modules
 from . import DEFAULT_ENCODING
+from .descriptors import EncodingDescriptor
 from .errors import ConfigError
 from .obj import FbBaseObject
 from .xlate import XLATOR
 
-__version__ = "2.1.3"
+__version__ = "2.1.4"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -46,6 +46,8 @@ class BaseConfiguration(FbBaseObject):
     """
 
     default_encoding = DEFAULT_ENCODING
+
+    encoding = EncodingDescriptor(name="encoding")
 
     # -------------------------------------------------------------------------
     def __init__(
@@ -89,23 +91,6 @@ class BaseConfiguration(FbBaseObject):
 
         if initialized:
             self.initialized = True
-
-    # -------------------------------------------------------------------------
-    @property
-    def encoding(self):
-        """Return the encoding used to read config files."""
-        return self._encoding
-
-    @encoding.setter
-    def encoding(self, value):
-        if not isinstance(value, str):
-            msg = _(
-                "Encoding {v!r} must be a {s!r} object, " "but is a {c!r} object instead."
-            ).format(v=value, s="str", c=value.__class__.__name__)
-            raise TypeError(msg)
-
-        encoder = codecs.lookup(value)
-        self._encoding = encoder.name
 
     # -------------------------------------------------------------------------
     @property

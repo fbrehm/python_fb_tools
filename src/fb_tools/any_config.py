@@ -11,7 +11,6 @@
 from __future__ import absolute_import
 
 # Standard module
-import codecs
 import copy
 import importlib.util
 import logging
@@ -25,7 +24,6 @@ from pathlib import Path
 import chardet
 
 # Own modules
-from . import DEFAULT_ENCODING
 from . import DEFAULT_TERMINAL_HEIGHT, DEFAULT_TERMINAL_WIDTH
 from .cfg_options.dump import ConfigOptionsDump
 from .cfg_options.hjson import ConfigOptionsHJson
@@ -42,7 +40,7 @@ from .errors import ReadTimeoutError
 from .handling_obj import HandlingObject
 from .xlate import XLATOR
 
-__version__ = "0.7.0"
+__version__ = "0.7.1"
 
 LOG = logging.getLogger(__name__)
 
@@ -78,7 +76,7 @@ class AnyConfigHandler(HandlingObject):
     * appname             (str          - rw) (inherited from FbBaseObject)
     * assumed_answer      (None or bool - rw) (inherited from HandlingObject)
     * base_dir            (pathlib.Path - rw) (inherited from FbBaseObject)
-    * encoding            (str          - rw)
+    * encoding            (str          - rw) (inherited from HandlingObject)
     * force               (bool         - rw) (inherited from HandlingObject)
     * initialized         (bool         - rw) (inherited from FbBaseObject)
     * interrupted         (bool         - rw) (inherited from HandlingObject)
@@ -103,8 +101,6 @@ class AnyConfigHandler(HandlingObject):
     * options_yaml              (ConfigOptionsYaml)
     * signals_dont_interrupt    (Array of int)          (inherited from HandlingObject)
     """
-
-    default_encoding = DEFAULT_ENCODING
 
     chardet_min_level_confidence = 1.0 / 3
 
@@ -168,11 +164,9 @@ class AnyConfigHandler(HandlingObject):
 
     # -------------------------------------------------------------------------
     def __init__(
-        self, encoding=DEFAULT_ENCODING, use_chardet=True, raise_on_error=True, *args, **kwargs
+        self, use_chardet=True, raise_on_error=True, *args, **kwargs
     ):
         """Initialise a AnyConfigHandler object."""
-        self._encoding = DEFAULT_ENCODING
-
         self.use_chardet = use_chardet
         self.raise_on_error = raise_on_error
 
@@ -192,23 +186,6 @@ class AnyConfigHandler(HandlingObject):
         self.initialized = True
 
     # -------------------------------------------------------------------------
-    @property
-    def encoding(self):
-        """Return the default encoding used to read config files."""
-        return self._encoding
-
-    @encoding.setter
-    def encoding(self, value):
-        if not isinstance(value, str):
-            msg = _(
-                "Encoding {v!r} must be a {s!r} object, " "but is a {c!r} object instead."
-            ).format(v=value, s="str", c=value.__class__.__name__)
-            raise TypeError(msg)
-
-        encoder = codecs.lookup(value)
-        self._encoding = encoder.name
-
-    # -------------------------------------------------------------------------
     def as_dict(self, short=True):
         """
         Transform the elements of the object into a dict.
@@ -221,10 +198,8 @@ class AnyConfigHandler(HandlingObject):
         """
         res = super(AnyConfigHandler, self).as_dict(short=short)
 
-        res["default_encoding"] = self.default_encoding
         res["chardet_min_level_confidence"] = self.chardet_min_level_confidence
         res["cfg_modules"] = self.cfg_modules
-        res["encoding"] = self.encoding
         res["modules_read"] = copy.copy(self.modules_read)
         res["modules_write"] = copy.copy(self.modules_write)
         res["raise_on_error"] = self.raise_on_error
