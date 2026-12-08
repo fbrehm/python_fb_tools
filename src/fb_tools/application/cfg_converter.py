@@ -314,7 +314,7 @@ class CfgConvertApplication(BaseApplication):
             type=int,
             action=RangeOptionAction,
             min_val=0,
-            max_val=9,
+            max_val=self.max_indent,
             help=indent_help,
         )
 

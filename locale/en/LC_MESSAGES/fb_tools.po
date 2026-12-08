@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fb_tools 3.3.1\n"
 "Report-Msgid-Bugs-To: frank@brehm-online.com\n"
-"POT-Creation-Date: 2026-12-04 14:27+0100\n"
-"PO-Revision-Date: 2026-12-04 14:00+0100\n"
+"POT-Creation-Date: 2026-12-08 14:37+0100\n"
+"PO-Revision-Date: 2026-12-08 15:00+0100\n"
 "Last-Translator: Frank Brehm <frank@brehm-online.com>\n"
 "Language: en\n"
 "Language-Team: en <frank@brehm-online.com>\n"
@@ -18,12 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: src/fb_tools/any_config.py:204 src/fb_tools/config.py:103 src/fb_tools/multi_config.py:182
-#, python-brace-format
-msgid "Encoding {v!r} must be a {s!r} object, but is a {c!r} object instead."
-msgstr "Encoding {v!r} must be a {s!r} object, but is a {c!r} object instead."
-
-#: src/fb_tools/any_config.py:252
+#: src/fb_tools/any_config.py:227
 #, python-brace-format
 msgid ""
 "Character set detection by module {mod!r} for file {fn!r} should not be used, using character "
@@ -32,12 +27,12 @@ msgstr ""
 "Character set detection by module {mod!r} for file {fn!r} should not be used, using character "
 "set {enc!r}."
 
-#: src/fb_tools/any_config.py:260
+#: src/fb_tools/any_config.py:235
 #, python-brace-format
 msgid "Trying to detect character set of file {fn!r} ..."
 msgstr "Trying to detect character set of file {fn!r} …"
 
-#: src/fb_tools/any_config.py:272
+#: src/fb_tools/any_config.py:247
 #, python-brace-format, python-format
 msgid ""
 "The confidence of {con:0.1f}% is lower than the limit of {lim:0.1f}%, using character set "
@@ -46,156 +41,156 @@ msgstr ""
 "The confidence of {con:0.1f}% is lower than the limit of {lim:0.1f}%, using character set "
 "{cs_def!r} instead of {cs_found!r}."
 
-#: src/fb_tools/any_config.py:284
+#: src/fb_tools/any_config.py:259
 #, python-brace-format
 msgid "Got {what} on detecting cheracter set of {fn!r}: {e}"
 msgstr "Got {what} on detecting cheracter set of {fn!r}: {e}"
 
-#: src/fb_tools/any_config.py:291
+#: src/fb_tools/any_config.py:266
 #, python-brace-format
 msgid "Found character set {cs} for file {fn} with a confidence of {con:0.1f}%."
 msgstr "Found character set {cs} for file {fn} with a confidence of {con:0.1f}%."
 
-#: src/fb_tools/any_config.py:326 src/fb_tools/cfg_app.py:330 src/fb_tools/pidfile.py:501
+#: src/fb_tools/any_config.py:301 src/fb_tools/cfg_app.py:333 src/fb_tools/pidfile.py:501
 #, python-brace-format
 msgid "Got a {c}: {e}."
 msgstr "Got a {c}: {e}."
 
-#: src/fb_tools/any_config.py:330
+#: src/fb_tools/any_config.py:305
 msgid "Read configuration:"
 msgstr "Read configuration:"
 
-#: src/fb_tools/any_config.py:342
+#: src/fb_tools/any_config.py:317
 #, python-brace-format
 msgid "Detected configuration type {t} by file name {f}."
 msgstr "Detected configuration type {t} by file name {f}."
 
-#: src/fb_tools/any_config.py:350
+#: src/fb_tools/any_config.py:325
 #, python-brace-format
 msgid "Detected configuration type {t} from file '{f}'."
 msgstr "Detected configuration type {t} from file “{f}”."
 
-#: src/fb_tools/any_config.py:373 src/fb_tools/any_config.py:425
+#: src/fb_tools/any_config.py:348 src/fb_tools/any_config.py:400
 #, python-brace-format
 msgid "Loader method {m} not defined in class {c}."
 msgstr "Loader method {m} not defined in class {c}."
 
-#: src/fb_tools/any_config.py:385
+#: src/fb_tools/any_config.py:360
 #, python-brace-format
 msgid "Unable to parse '{f}' as {t}: {e}"
 msgstr "Unable to parse “{f}” as {t}: {e}"
 
-#: src/fb_tools/any_config.py:390
+#: src/fb_tools/any_config.py:365
 #, python-brace-format
 msgid "Could not detect file type by file content from '{}'."
 msgstr "Could not detect file type by file content from “{}”."
 
-#: src/fb_tools/any_config.py:400
+#: src/fb_tools/any_config.py:375
 #, python-brace-format
 msgid "Loaded configuration of type {}:"
 msgstr "Loaded configuration of type {}:"
 
-#: src/fb_tools/any_config.py:418
+#: src/fb_tools/any_config.py:393
 #, python-brace-format
 msgid "Invalid configuration type '{}' given on calling load_config()."
 msgstr "Invalid configuration type “{}” given on calling load_config()."
 
-#: src/fb_tools/any_config.py:435
+#: src/fb_tools/any_config.py:410
 msgid "Loaded configuration:"
 msgstr "Loaded configuration:"
 
-#: src/fb_tools/any_config.py:460
+#: src/fb_tools/any_config.py:435
 #, python-brace-format
 msgid "Arguments on initializing {}:"
 msgstr "Arguments on initializing {}:"
 
-#: src/fb_tools/any_config.py:470
+#: src/fb_tools/any_config.py:445
 #, python-brace-format
 msgid "{what} on parsing: {e}"
 msgstr "{what} on parsing: {e}"
 
-#: src/fb_tools/any_config.py:504 src/fb_tools/any_config.py:535
+#: src/fb_tools/any_config.py:479 src/fb_tools/any_config.py:510
 #, python-brace-format
 msgid "{what} parse error in '{fn}', line {line}, column {col}: {msg}"
 msgstr "{what} parse error in “{fn}”, line {line}, column {col}: {msg}"
 
-#: src/fb_tools/any_config.py:566
+#: src/fb_tools/any_config.py:541
 #, python-brace-format
 msgid "{what} parse error in '{fn}': {e}"
 msgstr "{what} parse error in “{fn}”: {e}"
 
-#: src/fb_tools/any_config.py:580
+#: src/fb_tools/any_config.py:555
 #, python-brace-format
 msgid "Loading content from {!r} format."
 msgstr "Loading content from {!r} format."
 
-#: src/fb_tools/any_config.py:595
+#: src/fb_tools/any_config.py:570
 #, python-brace-format
 msgid "{what} in '{fn}': {msg}"
 msgstr "{what} in “{fn}”: {msg}"
 
-#: src/fb_tools/any_config.py:632
+#: src/fb_tools/any_config.py:607
 msgid "Cannot use STDOUT to dump the configuration, if no configuration type was given."
 msgstr "Cannot use STDOUT to dump the configuration, if no configuration type was given."
 
-#: src/fb_tools/any_config.py:640 src/fb_tools/any_config.py:697
+#: src/fb_tools/any_config.py:615 src/fb_tools/any_config.py:672
 #, python-brace-format
 msgid "Invalid configuration type {} for dumping given."
 msgstr "Invalid configuration type {} for dumping given."
 
-#: src/fb_tools/any_config.py:646
+#: src/fb_tools/any_config.py:621
 #, python-brace-format
 msgid "writing {file_name} as {config_type} ..."
 msgstr "writing {file_name} as {config_type} …"
 
-#: src/fb_tools/any_config.py:660
+#: src/fb_tools/any_config.py:635
 #, python-brace-format
 msgid "File '{}' is already existing and will be overridden."
 msgstr "File “{}” is already existing and will be overridden."
 
-#: src/fb_tools/any_config.py:667
+#: src/fb_tools/any_config.py:642
 #, python-brace-format
 msgid "File '{fo}' is already existing. Do you want to override it [{y}|{n}]"
 msgstr "File “{fo}” is already existing. Do you want to override it [{y}|{n}]"
 
-#: src/fb_tools/any_config.py:671 src/fb_tools/handling_obj.py:413
+#: src/fb_tools/any_config.py:646 src/fb_tools/handling_obj.py:426
 msgid "yes"
 msgstr "yes"
 
-#: src/fb_tools/any_config.py:672 src/fb_tools/app.py:681 src/fb_tools/handling_obj.py:1277
+#: src/fb_tools/any_config.py:647 src/fb_tools/app.py:681 src/fb_tools/handling_obj.py:1305
 msgid "No"
 msgstr "No"
 
-#: src/fb_tools/any_config.py:678
+#: src/fb_tools/any_config.py:653
 #, python-brace-format
 msgid "File '{}' will not be overridden."
 msgstr "File “{}” will not be overridden."
 
-#: src/fb_tools/any_config.py:706
+#: src/fb_tools/any_config.py:681
 #, python-brace-format
 msgid "Dumper method {m} not defined in class {c}."
 msgstr "Dumper method {m} not defined in class {c}."
 
-#: src/fb_tools/any_config.py:716
+#: src/fb_tools/any_config.py:691
 msgid "Dumped configuration:"
 msgstr "Dumped configuration:"
 
-#: src/fb_tools/any_config.py:860 src/fb_tools/any_config.py:872
+#: src/fb_tools/any_config.py:835 src/fb_tools/any_config.py:847
 #, python-brace-format
 msgid "Trying to load module {} ..."
 msgstr "Trying to load module {} …"
 
-#: src/fb_tools/any_config.py:887
+#: src/fb_tools/any_config.py:862
 #, python-brace-format
 msgid "Could not detect file type by a file name of type {}."
 msgstr "Could not detect file type by a file name of type {}."
 
-#: src/fb_tools/any_config.py:895
+#: src/fb_tools/any_config.py:870
 #, python-brace-format
 msgid "Could not detect file type by file name '{}'."
 msgstr "Could not detect file type by file name “{}”."
 
-#: src/fb_tools/any_config.py:913
+#: src/fb_tools/any_config.py:888
 #, python-brace-format
 msgid "Could not detect file type of file '{}'."
 msgstr "Could not detect file type of file “{}”."
@@ -290,7 +285,7 @@ msgstr "Simulation mode, nothing is really done."
 msgid "Automatically answer '{}' for all questions."
 msgstr "Automatically answer “{}” for all questions."
 
-#: src/fb_tools/app.py:671 src/fb_tools/handling_obj.py:1279
+#: src/fb_tools/app.py:671 src/fb_tools/handling_obj.py:1307
 msgid "Yes"
 msgstr "Yes"
 
@@ -883,8 +878,8 @@ msgstr "The option must not be zero."
 
 #: src/fb_tools/argparse_actions.py:212
 #, python-brace-format
-msgid "The value for {opt!r} may be at least {m}, {v} were given."
-msgstr "The value for {opt!r} may be at least {m}, {v} were given."
+msgid "The value for {opt!r} may be at least “{m}”, “{v}” were given."
+msgstr "The value for {opt!r} may be at least “{m}”, “{v}” were given."
 
 #: src/fb_tools/argparse_actions.py:218
 #, python-brace-format
@@ -918,12 +913,12 @@ msgid "Directory {!r} is not writeable."
 msgstr "Directory {!r} is not writeable."
 
 #: src/fb_tools/application/get_file_rm.py:366 src/fb_tools/argparse_actions.py:287
-#: src/fb_tools/multi_config.py:570
+#: src/fb_tools/multi_config.py:553
 #, python-brace-format
 msgid "File {!r} does not exists."
 msgstr "File {!r} does not exists."
 
-#: src/fb_tools/argparse_actions.py:312 src/fb_tools/multi_config.py:756
+#: src/fb_tools/argparse_actions.py:312 src/fb_tools/multi_config.py:739
 #, python-brace-format
 msgid "A timeout must be greater than zero and less or equal to {}."
 msgstr "A timeout must be greater than zero and less or equal to {}."
@@ -941,55 +936,55 @@ msgstr "undefined error."
 msgid "Exception happened"
 msgstr "Exception happened"
 
-#: src/fb_tools/cfg_app.py:158
+#: src/fb_tools/cfg_app.py:161
 #, python-brace-format
 msgid "Parameter {cls!r} must be a subclass of {clinfo!r}."
 msgstr "Parameter {cls!r} must be a subclass of {clinfo!r}."
 
-#: src/fb_tools/cfg_app.py:237
+#: src/fb_tools/cfg_app.py:240
 msgid "Config options and options for logging"
 msgstr "Config options and options for logging"
 
-#: src/fb_tools/application/get_file_rm.py:203 src/fb_tools/cfg_app.py:245 src/fb_tools/cfg_app.py:258
+#: src/fb_tools/application/get_file_rm.py:203 src/fb_tools/cfg_app.py:248 src/fb_tools/cfg_app.py:261
 msgid "FILE"
 msgstr "FILE"
 
-#: src/fb_tools/cfg_app.py:248
+#: src/fb_tools/cfg_app.py:251
 msgid "Configuration files to use additional to the standard configuration files."
 msgstr "Configuration files to use additional to the standard configuration files."
 
-#: src/fb_tools/cfg_app.py:251
+#: src/fb_tools/cfg_app.py:254
 msgid "A logfile for storing all logging output."
 msgstr "A logfile for storing all logging output."
 
 #: src/fb_tools/application/cfg_converter.py:370 src/fb_tools/application/cfg_converter.py:380
-#: src/fb_tools/application/cfg_converter.py:407 src/fb_tools/cfg_app.py:253
+#: src/fb_tools/application/cfg_converter.py:407 src/fb_tools/cfg_app.py:256
 #, python-brace-format
 msgid "Default: {!r}."
 msgstr "Default: {!r}."
 
-#: src/fb_tools/cfg_app.py:268
+#: src/fb_tools/cfg_app.py:271
 msgid "Got command line arguments:"
 msgstr "Got command line arguments:"
 
-#: src/fb_tools/cfg_app.py:314
+#: src/fb_tools/cfg_app.py:317
 msgid "Error on reading configuration:"
 msgstr "Error on reading configuration:"
 
-#: src/fb_tools/cfg_app.py:355
+#: src/fb_tools/cfg_app.py:358
 msgid "file is not writeable."
 msgstr "file is not writeable."
 
-#: src/fb_tools/cfg_app.py:358
+#: src/fb_tools/cfg_app.py:361
 msgid "no write access to directory."
 msgstr "no write access to directory."
 
-#: src/fb_tools/cfg_app.py:360
+#: src/fb_tools/cfg_app.py:363
 #, python-brace-format
 msgid "Start logging into file {!r} ..."
 msgstr "Start logging into file {!r} …"
 
-#: src/fb_tools/cfg_options/__init__.py:55
+#: src/fb_tools/cfg_options/__init__.py:56
 #, python-brace-format
 msgid "Unknown attribute {a!r} for class {c!r}."
 msgstr "Unknown attribute {a!r} for class {c!r}."
@@ -1000,7 +995,7 @@ msgstr "Unknown attribute {a!r} for class {c!r}."
 msgid "Wrong property {p!r} for class {c!r} given."
 msgstr "Wrong property {p!r} for class {c!r} given."
 
-#: src/fb_tools/cfg_options/dump.py:52
+#: src/fb_tools/cfg_options/dump.py:55
 msgid ""
 "If False, each item of a sequence will be formatted on a separate line, otherwise as many items "
 "as will fit within the width will be formatted on each output line."
@@ -1008,54 +1003,34 @@ msgstr ""
 "If False, each item of a sequence will be formatted on a separate line, otherwise as many items "
 "as will fit within the width will be formatted on each output line."
 
-#: src/fb_tools/cfg_options/dump.py:55
+#: src/fb_tools/cfg_options/dump.py:58
 msgid "The number of nesting levels which may be printed."
 msgstr "The number of nesting levels which may be printed."
 
-#: src/fb_tools/cfg_options/dump.py:56
+#: src/fb_tools/cfg_options/dump.py:59
 msgid "The amount of indentation added for each nesting level."
 msgstr "The amount of indentation added for each nesting level."
 
-#: src/fb_tools/cfg_options/dump.py:57 src/fb_tools/cfg_options/hjson.py:49
-#: src/fb_tools/cfg_options/json.py:49
+#: src/fb_tools/cfg_options/dump.py:60 src/fb_tools/cfg_options/hjson.py:52
+#: src/fb_tools/cfg_options/json.py:52
 msgid "Dictionaries will be outputted sorted by key."
 msgstr "Dictionaries will be outputted sorted by key."
 
-#: src/fb_tools/cfg_options/dump.py:59
+#: src/fb_tools/cfg_options/dump.py:62
 #, python-brace-format
 msgid "Integers will be formatted with the {!r} character for a thousands separator."
 msgstr "Integers will be formatted with the {!r} character for a thousands separator."
 
-#: src/fb_tools/cfg_options/dump.py:61
+#: src/fb_tools/cfg_options/dump.py:64
 msgid "The desired maximum number of characters per line in the output."
 msgstr "The desired maximum number of characters per line in the output."
 
-#: src/fb_tools/cfg_options/dump.py:86
-#, python-brace-format
-msgid "The dump depth value must be a positive integer, {} was given."
-msgstr "The dump depth value must be a positive integer, {} was given."
-
-#: src/fb_tools/cfg_options/dump.py:104
-#, python-brace-format
-msgid "The indent value must be a non negative integer, {} was given."
-msgstr "The indent value must be a non negative integer, {} was given."
-
-#: src/fb_tools/cfg_options/dump.py:144
-#, python-brace-format
-msgid "The value for the width must be an integer greater than {m}, {v} was given."
-msgstr "The value for the width must be an integer greater than {m}, {v} was given."
-
-#: src/fb_tools/cfg_options/dump.py:149
-#, python-brace-format
-msgid "The value for the width must be an integer less than {m}, {v} was given."
-msgstr "The value for the width must be an integer less than {m}, {v} was given."
-
-#: src/fb_tools/cfg_options/hjson.py:40 src/fb_tools/cfg_options/json.py:40
+#: src/fb_tools/cfg_options/hjson.py:43 src/fb_tools/cfg_options/json.py:43
 #, python-brace-format
 msgid "Ensure, the {} output is guaranteed to have all non-ASCII characters escaped."
 msgstr "Ensure, the {} output is guaranteed to have all non-ASCII characters escaped."
 
-#: src/fb_tools/cfg_options/hjson.py:43 src/fb_tools/cfg_options/json.py:43
+#: src/fb_tools/cfg_options/hjson.py:46 src/fb_tools/cfg_options/json.py:46
 #, python-brace-format
 msgid ""
 "The indention of the {} output. If given an positive integer value, these number of spaces are "
@@ -1068,121 +1043,76 @@ msgstr ""
 "If a non empty string is given, this will be used as indention to each level. If omitted, the "
 "most compact form without newlines will be generated."
 
-#: src/fb_tools/cfg_options/inifile.py:45
+#: src/fb_tools/cfg_options/inifile.py:46
 msgid "Allow keys without values in inifiles."
 msgstr "Allow keys without values in inifiles."
 
-#: src/fb_tools/cfg_options/inifile.py:46
+#: src/fb_tools/cfg_options/inifile.py:47
 msgid "The prefixes for comment lines in inifiles."
 msgstr "The prefixes for comment lines in inifiles."
 
-#: src/fb_tools/cfg_options/inifile.py:48
+#: src/fb_tools/cfg_options/inifile.py:49
 msgid "The delimiters of inifiles for delimit keys from values within a section."
 msgstr "The delimiters of inifiles for delimit keys from values within a section."
 
-#: src/fb_tools/cfg_options/inifile.py:50
+#: src/fb_tools/cfg_options/inifile.py:51
 msgid "Allow multi-line values in inifiles."
 msgstr "Allow multi-line values in inifiles."
 
-#: src/fb_tools/cfg_options/inifile.py:51
+#: src/fb_tools/cfg_options/inifile.py:52
 msgid "Use ExtendedInterpolation for interpolation of inifiles."
 msgstr "Use ExtendedInterpolation for interpolation of inifiles."
 
-#: src/fb_tools/cfg_options/inifile.py:52
+#: src/fb_tools/cfg_options/inifile.py:53
 msgid "The inline prefixes for comment lines in inifiles."
 msgstr "The inline prefixes for comment lines in inifiles."
 
-#: src/fb_tools/cfg_options/inifile.py:54
+#: src/fb_tools/cfg_options/inifile.py:55
 msgid "Perform strict parsing of inifiles without duplicated sections or options."
 msgstr "Perform strict parsing of inifiles without duplicated sections or options."
 
-#: src/fb_tools/cfg_options/inifile.py:86
-#, python-brace-format
-msgid "Cannot use {!r} as comment prefixes for inifiles."
-msgstr "Cannot use {!r} as comment prefixes for inifiles."
-
-#: src/fb_tools/cfg_options/inifile.py:108
-#, python-brace-format
-msgid "Cannot use {!r} as delimiters for inifiles."
-msgstr "Cannot use {!r} as delimiters for inifiles."
-
-#: src/fb_tools/cfg_options/inifile.py:130
-#, python-brace-format
-msgid "Cannot use {!r} as inline comment prefixes for inifiles."
-msgstr "Cannot use {!r} as inline comment prefixes for inifiles."
-
-#: src/fb_tools/cfg_options/toml.py:36
+#: src/fb_tools/cfg_options/toml.py:39
 msgid "The indention of toml output. It takes a non negative number."
 msgstr "The indention of toml output. It takes a non negative number."
 
-#: src/fb_tools/cfg_options/toml.py:52
-#, python-brace-format
-msgid "Toml indent takes a non negative number, {} was given."
-msgstr "Toml indent takes a non negative number, {} was given."
-
-#: src/fb_tools/cfg_options/yaml.py:62
+#: src/fb_tools/cfg_options/yaml.py:68
 msgid "Are Unicode characters allowed in YAML output."
 msgstr "Are Unicode characters allowed in YAML output."
 
-#: src/fb_tools/cfg_options/yaml.py:63
+#: src/fb_tools/cfg_options/yaml.py:69
 msgid "Include export tag type in YAML output."
 msgstr "Include export tag type in YAML output."
 
-#: src/fb_tools/cfg_options/yaml.py:64
+#: src/fb_tools/cfg_options/yaml.py:70
 msgid "Should be added an explicite end in YAML output."
 msgstr "Should be added an explicite end in YAML output."
 
-#: src/fb_tools/cfg_options/yaml.py:65
+#: src/fb_tools/cfg_options/yaml.py:71
 msgid "Should be added an explicite start in YAML output."
 msgstr "Should be added an explicite start in YAML output."
 
-#: src/fb_tools/cfg_options/yaml.py:66
+#: src/fb_tools/cfg_options/yaml.py:72
 msgid "Print a collection as flow in YAML output."
 msgstr "Print a collection as flow in YAML output."
 
-#: src/fb_tools/cfg_options/yaml.py:68
+#: src/fb_tools/cfg_options/yaml.py:74
+#, python-brace-format
+msgid "The indention level in number of characters. The number must be laying between {min} and {max}."
+msgstr "The indention level in number of characters. The number must be laying between “{min}” and “{max}”."
+
+#: src/fb_tools/cfg_options/yaml.py:78
 #, python-brace-format
 msgid "The linebreak used to generate the YAML output, must be one of {}."
 msgstr "The linebreak used to generate the YAML output, must be one of {}."
 
-#: src/fb_tools/cfg_options/yaml.py:70
+#: src/fb_tools/cfg_options/yaml.py:80
 #, python-brace-format
 msgid "The style of the scalars in YAML output, may be be one of {}."
 msgstr "The style of the scalars in YAML output, may be be one of {}."
 
-#: src/fb_tools/cfg_options/yaml.py:73
+#: src/fb_tools/cfg_options/yaml.py:83
 msgid "The maximum width of generated lines on YAML output."
 msgstr "The maximum width of generated lines on YAML output."
-
-#: src/fb_tools/cfg_options/yaml.py:136
-#, python-brace-format
-msgid "The indention of generated YAML files must be at least {m} characters, {v!r} are given."
-msgstr "The indention of generated YAML files must be at least {m} characters, {v!r} are given."
-
-#: src/fb_tools/cfg_options/yaml.py:142
-#, python-brace-format
-msgid "The indention of generated YAML files must be at most {m} characters, {v!r} are given."
-msgstr "The indention of generated YAML files must be at most {m} characters, {v!r} are given."
-
-#: src/fb_tools/cfg_options/yaml.py:162
-#, python-brace-format
-msgid "The line break used to generate ouput YAML must be one of {lst}, but {v!r} was given."
-msgstr "The line break used to generate ouput YAML must be one of {lst}, but {v!r} was given."
-
-#: src/fb_tools/cfg_options/yaml.py:183
-#, python-brace-format
-msgid "The default style on ouput YAML must be one of {lst}, but {v!r} was given."
-msgstr "The default style on ouput YAML must be one of {lst}, but {v!r} was given."
-
-#: src/fb_tools/cfg_options/yaml.py:203
-#, python-brace-format
-msgid "The maximum width of generated YAML output must be at least {m} characters, {v!r} are given."
-msgstr "The maximum width of generated YAML output must be at least {m} characters, {v!r} are given."
-
-#: src/fb_tools/cfg_options/yaml.py:209
-#, python-brace-format
-msgid "The maximum width of generated YAML output must be at most {m} characters, {v!r} are given."
-msgstr "The maximum width of generated YAML output must be at most {m} characters, {v!r} are given."
 
 #: src/fb_tools/colcts.py:66 src/fb_tools/collections.py:66
 #, python-brace-format
@@ -1322,48 +1252,48 @@ msgstr "Couldn't detect unit {!r}."
 msgid "Argument {a!r} must be of type {t1!r} or {t2!r}."
 msgstr "Argument {a!r} must be of type {t1!r} or {t2!r}."
 
-#: src/fb_tools/config.py:119
+#: src/fb_tools/config.py:104
 msgid "A configuration directory may not be None."
 msgstr "A configuration directory may not be None."
 
-#: src/fb_tools/config.py:135
+#: src/fb_tools/config.py:120
 msgid "A configuration file may not be None."
 msgstr "A configuration file may not be None."
 
-#: src/fb_tools/config.py:140 src/fb_tools/config.py:149
+#: src/fb_tools/config.py:125 src/fb_tools/config.py:134
 #, python-brace-format
 msgid "Configuration file {!r} exists, but is not a regular file."
 msgstr "Configuration file {!r} exists, but is not a regular file."
 
-#: src/fb_tools/config.py:180
+#: src/fb_tools/config.py:165
 #, python-brace-format
 msgid "Searching for {!r} ..."
 msgstr "Searching for {!r} …"
 
-#: src/fb_tools/config.py:182
+#: src/fb_tools/config.py:167
 #, python-brace-format
 msgid "Configuration file {!r} not found."
 msgstr "Configuration file {!r} not found."
 
-#: src/fb_tools/config.py:184
+#: src/fb_tools/config.py:169
 msgid "Configuration file error"
 msgstr "Configuration file error"
 
-#: src/fb_tools/config.py:195
+#: src/fb_tools/config.py:180
 #, python-brace-format
 msgid "Reading {!r} ..."
 msgstr "Reading {!r} …"
 
-#: src/fb_tools/config.py:206
+#: src/fb_tools/config.py:191
 #, python-brace-format
 msgid "Wrong configuration in {!r} found"
 msgstr "Wrong configuration in {!r} found"
 
-#: src/fb_tools/config.py:208
+#: src/fb_tools/config.py:193
 msgid "Configuration parse error"
 msgstr "Configuration parse error"
 
-#: src/fb_tools/config.py:231 src/fb_tools/multi_config.py:724
+#: src/fb_tools/config.py:216 src/fb_tools/multi_config.py:707
 #, python-brace-format
 msgid "Checking config section {!r} ..."
 msgstr "Checking config section {!r} …"
@@ -1566,7 +1496,12 @@ msgstr "The given value {!r} must be included in choices."
 msgid "Value {val!r} for attribute {a!r} does not match pattern {p!r}."
 msgstr "Value {val!r} for attribute {a!r} does not match pattern {p!r}."
 
-#: src/fb_tools/descriptors.py:772
+#: src/fb_tools/descriptors.py:719
+#, python-brace-format
+msgid "Unknown parameter {p!r} givin on init af a {c}."
+msgstr "Unknown parameter {p!r} givin on init af a {c}."
+
+#: src/fb_tools/descriptors.py:783
 #, python-brace-format
 msgid "Value {v!r} of attribute {a!r} must be a {s!r} object, but is a {c!r} object instead."
 msgstr "Value {v!r} of attribute {a!r} must be a {s!r} object, but is a {c!r} object instead."
@@ -1987,180 +1922,180 @@ msgstr "Could not interprete {cont!r} as a PID from {file!r}: {err}"
 msgid "Invalid PID {pid} in {file!r} found."
 msgstr "Invalid PID {pid} in {file!r} found."
 
-#: src/fb_tools/handling_obj.py:91
+#: src/fb_tools/handling_obj.py:93
 msgid "Timeout on communicating with process."
 msgstr "Timeout on communicating with process."
 
-#: src/fb_tools/handling_obj.py:117
+#: src/fb_tools/handling_obj.py:119
 #, python-brace-format
 msgid "Command {c!r} returned non-zero exit status {rc}."
 msgstr "Command {c!r} returned non-zero exit status {rc}."
 
-#: src/fb_tools/handling_obj.py:157
+#: src/fb_tools/handling_obj.py:159
 #, python-brace-format
 msgid "Command {c!r} timed out after {s} second."
 msgid_plural "Command {c!r} timed out after {s} seconds."
 msgstr[0] "Command {c!r} timed out after {s} second."
 msgstr[1] "Command {c!r} timed out after {s} seconds."
 
-#: src/fb_tools/handling_obj.py:394 src/fb_tools/handling_obj.py:574
+#: src/fb_tools/handling_obj.py:407 src/fb_tools/handling_obj.py:589
 #, python-brace-format
 msgid "Wrong address family {!r} given. Valid values are:"
 msgstr "Wrong address family {!r} given. Valid values are:"
 
-#: src/fb_tools/handling_obj.py:420
+#: src/fb_tools/handling_obj.py:433
 msgid "no"
 msgstr "no"
 
-#: src/fb_tools/handling_obj.py:633
+#: src/fb_tools/handling_obj.py:648
 msgid "No hostname or IP address given on calling get_address()."
 msgstr "No hostname or IP address given on calling get_address()."
 
-#: src/fb_tools/handling_obj.py:701
+#: src/fb_tools/handling_obj.py:716
 #, python-brace-format
 msgid "Searching for command {!r} ..."
 msgstr "Searching for command {!r} …"
 
-#: src/fb_tools/handling_obj.py:706
+#: src/fb_tools/handling_obj.py:721
 #, python-brace-format
 msgid "Command {!r} doesn't exists."
 msgstr "Command {!r} doesn't exists."
 
-#: src/fb_tools/handling_obj.py:709 src/fb_tools/handling_obj.py:733
+#: src/fb_tools/handling_obj.py:724 src/fb_tools/handling_obj.py:748
 #, python-brace-format
 msgid "Command {!r} is not executable."
 msgstr "Command {!r} is not executable."
 
-#: src/fb_tools/handling_obj.py:723
+#: src/fb_tools/handling_obj.py:738
 #, python-brace-format
 msgid "Searching command in {!r} ..."
 msgstr "Searching command in {!r} …"
 
-#: src/fb_tools/handling_obj.py:736
+#: src/fb_tools/handling_obj.py:751
 #, python-brace-format
 msgid "Command {!r} not found."
 msgstr "Command {!r} not found."
 
-#: src/fb_tools/handling_obj.py:808
+#: src/fb_tools/handling_obj.py:823
 msgid "STDIN and input arguments may not both be used."
 msgstr "STDIN and input arguments may not both be used."
 
-#: src/fb_tools/handling_obj.py:812
+#: src/fb_tools/handling_obj.py:827
 msgid "Executing command args:"
 msgstr "Executing command args:"
 
-#: src/fb_tools/handler/__init__.py:259 src/fb_tools/handling_obj.py:815
+#: src/fb_tools/handler/__init__.py:259 src/fb_tools/handling_obj.py:830
 #, python-brace-format
 msgid "Executing: {}"
 msgstr "Executing: {}"
 
-#: src/fb_tools/handling_obj.py:818
+#: src/fb_tools/handling_obj.py:833
 #, python-brace-format
 msgid "Simulation mode, not executing: {}"
 msgstr "Simulation mode, not executing: {}"
 
-#: src/fb_tools/handling_obj.py:826
+#: src/fb_tools/handling_obj.py:841
 #, python-brace-format
 msgid "PID of process: {}"
 msgstr "PID of process: {}"
 
-#: src/fb_tools/handling_obj.py:832
+#: src/fb_tools/handling_obj.py:847
 #, python-brace-format
 msgid "{c} happened, killing process: {e}"
 msgstr "{c} happened, killing process: {e}"
 
-#: src/fb_tools/handling_obj.py:936
+#: src/fb_tools/handling_obj.py:951
 msgid "Nothing to do on signal."
 msgstr "Nothing to do on signal."
 
-#: src/fb_tools/handling_obj.py:988 src/fb_tools/handling_obj.py:1089
+#: src/fb_tools/handling_obj.py:1008 src/fb_tools/handling_obj.py:1117
 msgid "File doesn't exists."
 msgstr "File doesn't exists."
 
-#: src/fb_tools/handling_obj.py:990
+#: src/fb_tools/handling_obj.py:1010
 msgid "Read permission denied."
 msgstr "Read permission denied."
 
-#: src/fb_tools/handling_obj.py:993
+#: src/fb_tools/handling_obj.py:1013
 #, python-brace-format
 msgid "Reading file content of {!r} ..."
 msgstr "Reading file content of {!r} …"
 
-#: src/fb_tools/handling_obj.py:1029
+#: src/fb_tools/handling_obj.py:1049
 msgid "Removing BOM from read file content ..."
 msgstr "Removing BOM (Byte Order Mark) from read file content …"
 
-#: src/fb_tools/handling_obj.py:1094 src/fb_tools/handling_obj.py:1101
+#: src/fb_tools/handling_obj.py:1122 src/fb_tools/handling_obj.py:1129
 #, python-brace-format
 msgid "Write permission to {!r} denied."
 msgstr "Write permission to {!r} denied."
 
-#: src/fb_tools/handling_obj.py:1096 src/fb_tools/handling_obj.py:1103
+#: src/fb_tools/handling_obj.py:1124 src/fb_tools/handling_obj.py:1131
 msgid "Write permission denied."
 msgstr "Write permission denied."
 
-#: src/fb_tools/handling_obj.py:1107
+#: src/fb_tools/handling_obj.py:1135
 #, python-brace-format
 msgid "Write {what!r} into {to!r}."
 msgstr "Write {what!r} into {to!r}."
 
-#: src/fb_tools/handling_obj.py:1109
+#: src/fb_tools/handling_obj.py:1137
 #, python-brace-format
 msgid "Writing {!r} ..."
 msgstr "Writing {!r} …"
 
-#: src/fb_tools/handling_obj.py:1121
+#: src/fb_tools/handling_obj.py:1149
 #, python-brace-format
 msgid "Simulating write into {!r}."
 msgstr "Simulating write into {!r}."
 
-#: src/fb_tools/handling_obj.py:1129
+#: src/fb_tools/handling_obj.py:1157
 #, python-brace-format
 msgid "Opening {!r} for write unbuffered ..."
 msgstr "Opening {!r} for write unbuffered …"
 
-#: src/fb_tools/handler/lock.py:964 src/fb_tools/handling_obj.py:1133
+#: src/fb_tools/handler/lock.py:964 src/fb_tools/handling_obj.py:1161
 #, python-brace-format
 msgid "Closing {!r} ..."
 msgstr "Closing {!r} …"
 
-#: src/fb_tools/handling_obj.py:1174
+#: src/fb_tools/handling_obj.py:1202
 msgid "Password:"
 msgstr "Password:"
 
-#: src/fb_tools/handling_obj.py:1177
+#: src/fb_tools/handling_obj.py:1205
 msgid "Repeat password:"
 msgstr "Repeat password:"
 
-#: src/fb_tools/handling_obj.py:1193
+#: src/fb_tools/handling_obj.py:1221
 msgid "The entered passwords does not match."
 msgstr "The entered passwords does not match."
 
-#: src/fb_tools/handling_obj.py:1206 src/fb_tools/handling_obj.py:1287
+#: src/fb_tools/handling_obj.py:1234 src/fb_tools/handling_obj.py:1315
 msgid "Interrupted on demand."
 msgstr "Interrupted on demand."
 
-#: src/fb_tools/handling_obj.py:1231 src/fb_tools/handling_obj.py:1239
-#: src/fb_tools/handling_obj.py:1321 src/fb_tools/handling_obj.py:1326
+#: src/fb_tools/handling_obj.py:1259 src/fb_tools/handling_obj.py:1267
+#: src/fb_tools/handling_obj.py:1349 src/fb_tools/handling_obj.py:1354
 #, python-brace-format
 msgid "Got a {}:"
 msgstr "Got a {}:"
 
-#: src/fb_tools/handling_obj.py:1272
+#: src/fb_tools/handling_obj.py:1300
 msgid "Yes/No"
 msgstr "Yes/No"
 
-#: src/fb_tools/handling_obj.py:1280
+#: src/fb_tools/handling_obj.py:1308
 #, python-brace-format
 msgid "Automatic answer: '{}'."
 msgstr "Automatic answer: “{}”."
 
-#: src/fb_tools/handling_obj.py:1389 src/fb_tools/handling_obj.py:1396
+#: src/fb_tools/handling_obj.py:1417 src/fb_tools/handling_obj.py:1424
 #, python-brace-format
 msgid "Parameter {t!r} must be a {e}, {v!r} was given."
 msgstr "Parameter {t!r} must be a {e}, {v!r} was given."
 
-#: src/fb_tools/handling_obj.py:1467
+#: src/fb_tools/handling_obj.py:1495
 msgid "Completed process"
 msgstr "Completed process"
 
@@ -2244,146 +2179,146 @@ msgstr "{m} takes at most {max} arguments ({n} given)."
 msgid "Mail address {} is not in address list."
 msgstr "Mail address {} is not in address list."
 
-#: src/fb_tools/multi_config.py:314 src/fb_tools/multi_config.py:324
+#: src/fb_tools/multi_config.py:297 src/fb_tools/multi_config.py:307
 #, python-brace-format
 msgid "Stem {!r} is not a String type."
 msgstr "Stem {!r} is not a String type."
 
-#: src/fb_tools/multi_config.py:318 src/fb_tools/multi_config.py:328 src/fb_tools/multi_config.py:335
+#: src/fb_tools/multi_config.py:301 src/fb_tools/multi_config.py:311 src/fb_tools/multi_config.py:318
 #, python-brace-format
 msgid "File name stem {!r} is invalid."
 msgstr "File name stem {!r} is invalid."
 
-#: src/fb_tools/multi_config.py:381
+#: src/fb_tools/multi_config.py:364
 #, python-brace-format
 msgid "Invalid configuration type {t!r} - not found in {w!r}."
 msgstr "Invalid configuration type {t!r} - not found in {w!r}."
 
-#: src/fb_tools/multi_config.py:407
+#: src/fb_tools/multi_config.py:390
 #, python-brace-format
 msgid "Reading configuration file {fn!r} of type {t!r} ..."
 msgstr "Reading configuration file {fn!r} of type {t!r} …"
 
-#: src/fb_tools/multi_config.py:415
+#: src/fb_tools/multi_config.py:398
 #, python-brace-format
 msgid "Read config from {fn!r}:"
 msgstr "Read config from {fn!r}:"
 
-#: src/fb_tools/multi_config.py:426
+#: src/fb_tools/multi_config.py:409
 msgid "Read merged config:"
 msgstr "Read merged config:"
 
-#: src/fb_tools/multi_config.py:431
+#: src/fb_tools/multi_config.py:414
 msgid "Collecting all configuration files."
 msgstr "Collecting all configuration files."
 
-#: src/fb_tools/multi_config.py:438
+#: src/fb_tools/multi_config.py:421
 #, python-brace-format
 msgid "Discovering config directory {!r} ..."
 msgstr "Discovering config directory {!r} …"
 
-#: src/fb_tools/multi_config.py:447
+#: src/fb_tools/multi_config.py:430
 msgid "Collected config files:"
 msgstr "Collected config files:"
 
-#: src/fb_tools/multi_config.py:460
+#: src/fb_tools/multi_config.py:443
 msgid "Checking permissions of config files ..."
 msgstr "Checking permissions of config files …"
 
-#: src/fb_tools/multi_config.py:476
+#: src/fb_tools/multi_config.py:459
 #, python-brace-format
 msgid "Checking permissions of {!r} ..."
 msgstr "Checking permissions of {!r} …"
 
-#: src/fb_tools/multi_config.py:480
+#: src/fb_tools/multi_config.py:463
 #, python-brace-format
 msgid "Found file permissions of {fn!r}: {mode:04o}"
 msgstr "Found file permissions of {fn!r}: {mode:04o}"
 
-#: src/fb_tools/multi_config.py:483
+#: src/fb_tools/multi_config.py:466
 #, python-brace-format
 msgid "File {fn!r} is readable by group or by others, found mode {mode:04o}."
 msgstr "File {fn!r} is readable by group or by others, found mode {mode:04o}."
 
-#: src/fb_tools/multi_config.py:508
+#: src/fb_tools/multi_config.py:491
 msgid "Possible usable config directories:"
 msgstr "Possible usable config directories:"
 
-#: src/fb_tools/multi_config.py:510
+#: src/fb_tools/multi_config.py:493
 msgid "File name patterns:"
 msgstr "File name patterns:"
 
-#: src/fb_tools/multi_config.py:520
+#: src/fb_tools/multi_config.py:503
 #, python-brace-format
 msgid "Path {!r} is an unusable directory."
 msgstr "Path {!r} is an unusable directory."
 
-#: src/fb_tools/multi_config.py:526 src/fb_tools/multi_config.py:578 src/fb_tools/multi_config.py:682
+#: src/fb_tools/multi_config.py:509 src/fb_tools/multi_config.py:561 src/fb_tools/multi_config.py:665
 #, python-brace-format
 msgid "Path {!r} is not a regular file."
 msgstr "Path {!r} is not a regular file."
 
-#: src/fb_tools/multi_config.py:538
+#: src/fb_tools/multi_config.py:521
 #, python-brace-format
 msgid "File {!r} is not useable."
 msgstr "File {!r} is not useable."
 
-#: src/fb_tools/multi_config.py:547 src/fb_tools/multi_config.py:609 src/fb_tools/multi_config.py:630
-#: src/fb_tools/multi_config.py:691
+#: src/fb_tools/multi_config.py:530 src/fb_tools/multi_config.py:592 src/fb_tools/multi_config.py:613
+#: src/fb_tools/multi_config.py:674
 #, python-brace-format
 msgid "Got no config type for file {!r}."
 msgstr "Got no config type for file {!r}."
 
-#: src/fb_tools/multi_config.py:551
+#: src/fb_tools/multi_config.py:534
 #, python-brace-format
 msgid "Got config type for {p!r}: {ct!r}"
 msgstr "Got config type for {p!r}: {ct!r}."
 
-#: src/fb_tools/multi_config.py:566
+#: src/fb_tools/multi_config.py:549
 #, python-brace-format
 msgid "Checking, whether {!r} is a possible config file."
 msgstr "Checking, whether {!r} is a possible config file."
 
-#: src/fb_tools/multi_config.py:589
+#: src/fb_tools/multi_config.py:572
 #, python-brace-format
 msgid "Prepending {!r} to config files."
 msgstr "Prepending {!r} to config files."
 
-#: src/fb_tools/multi_config.py:592
+#: src/fb_tools/multi_config.py:575
 #, python-brace-format
 msgid "Appending {!r} to config files."
 msgstr "Appending {!r} to config files."
 
-#: src/fb_tools/multi_config.py:615 src/fb_tools/multi_config.py:661 src/fb_tools/multi_config.py:697
+#: src/fb_tools/multi_config.py:598 src/fb_tools/multi_config.py:644 src/fb_tools/multi_config.py:680
 #, python-brace-format
 msgid "Trying to append file {fn!r} of type {t!r} to the list of config files ..."
 msgstr "Trying to append file {fn!r} of type {t!r} to the list of config files …"
 
-#: src/fb_tools/multi_config.py:636
+#: src/fb_tools/multi_config.py:619
 #, python-brace-format
 msgid "Trying to prepend file {fn!r} of type {t!r} to the list of config files ..."
 msgstr "Trying to prepend file {fn!r} of type {t!r} to the list of config files …"
 
-#: src/fb_tools/multi_config.py:651
+#: src/fb_tools/multi_config.py:634
 #, python-brace-format
 msgid "Config file {!r} is not useable, unknown configuration type."
 msgstr "Config file {!r} is not useable, unknown configuration type."
 
-#: src/fb_tools/multi_config.py:671
+#: src/fb_tools/multi_config.py:654
 #, python-brace-format
 msgid "Checking directory {!r} for all config files ..."
 msgstr "Checking directory {!r} for all config files …"
 
-#: src/fb_tools/multi_config.py:677
+#: src/fb_tools/multi_config.py:660
 #, python-brace-format
 msgid "Checking {!r} as a possible config file."
 msgstr "Checking {!r} as a possible config file."
 
-#: src/fb_tools/multi_config.py:707
+#: src/fb_tools/multi_config.py:690
 msgid "Evaluation of configuration could only be happen after reading it."
 msgstr "Evaluation of configuration could only be happen after reading it."
 
-#: src/fb_tools/multi_config.py:727
+#: src/fb_tools/multi_config.py:710
 #, python-brace-format
 msgid "Invalid value {val!r} in section {sec!r} for console timeout."
 msgstr "Invalid value {val!r} in section {sec!r} for console timeout."
@@ -2526,150 +2461,145 @@ msgstr "Process with PID {} anonymous died."
 msgid "No permission to signal the process {} ..."
 msgstr "No permission to signal the process {} …"
 
-#: src/fb_tools/socket_obj/__init__.py:215
+#: src/fb_tools/socket_obj/__init__.py:210
 msgid "A timeout for a socket operation may not be equal or less then zero."
 msgstr "A timeout for a socket operation may not be equal or less then zero."
 
-#: src/fb_tools/socket_obj/__init__.py:216 src/fb_tools/socket_obj/__init__.py:223
-#: src/fb_tools/socket_obj/__init__.py:269 src/fb_tools/socket_obj/__init__.py:276
-#: src/fb_tools/socket_obj/__init__.py:297 src/fb_tools/socket_obj/__init__.py:304
-#: src/fb_tools/socket_obj/__init__.py:310 src/fb_tools/socket_obj/__init__.py:356
-#: src/fb_tools/socket_obj/__init__.py:364
+#: src/fb_tools/socket_obj/__init__.py:211 src/fb_tools/socket_obj/__init__.py:218
+#: src/fb_tools/socket_obj/__init__.py:264 src/fb_tools/socket_obj/__init__.py:271
+#: src/fb_tools/socket_obj/__init__.py:292 src/fb_tools/socket_obj/__init__.py:299
+#: src/fb_tools/socket_obj/__init__.py:305 src/fb_tools/socket_obj/__init__.py:325
+#: src/fb_tools/socket_obj/__init__.py:333
 #, python-brace-format
 msgid "Given: {!r}"
 msgstr "Given: {!r}"
 
-#: src/fb_tools/socket_obj/__init__.py:220
+#: src/fb_tools/socket_obj/__init__.py:215
 #, python-brace-format
 msgid "The timeout for a socket operation must be less or equal to {}."
 msgstr "The timeout for a socket operation must be less or equal to {}."
 
-#: src/fb_tools/socket_obj/__init__.py:268
+#: src/fb_tools/socket_obj/__init__.py:263
 msgid "The request queue size must be at least a non nagetive value."
 msgstr "The request queue size must be at least a non nagetive value."
 
-#: src/fb_tools/socket_obj/__init__.py:273
+#: src/fb_tools/socket_obj/__init__.py:268
 #, python-brace-format
 msgid "The request queue size must be less or equal to {}."
 msgstr "The request queue size must be less or equal to {}."
 
-#: src/fb_tools/socket_obj/__init__.py:296
+#: src/fb_tools/socket_obj/__init__.py:291
 #, python-brace-format
 msgid "The buffer size must be at least {} bytes."
 msgstr "The buffer size must be at least {} bytes."
 
-#: src/fb_tools/socket_obj/__init__.py:301
+#: src/fb_tools/socket_obj/__init__.py:296
 #, python-brace-format
 msgid "The buffer size must be less or equal to {} bytes."
 msgstr "The buffer size must be less or equal to {} bytes."
 
-#: src/fb_tools/socket_obj/__init__.py:309
+#: src/fb_tools/socket_obj/__init__.py:304
 msgid "The buffer size must be a multiple of 512 bytes."
 msgstr "The buffer size must be a multiple of 512 bytes."
 
-#: src/fb_tools/socket_obj/__init__.py:336
-#, python-brace-format
-msgid "Did not found encoding {!r}."
-msgstr "Did not found encoding {!r}."
-
-#: src/fb_tools/socket_obj/__init__.py:355
+#: src/fb_tools/socket_obj/__init__.py:324
 msgid "An intervall between polling attempts from socket must be greater than zero."
 msgstr "An intervall between polling attempts from socket must be greater than zero."
 
-#: src/fb_tools/socket_obj/__init__.py:361
+#: src/fb_tools/socket_obj/__init__.py:330
 #, python-brace-format
 msgid "The intervall between polling attempts from socket must be less or equal to {}."
 msgstr "The intervall between polling attempts from socket must be less or equal to {}."
 
-#: src/fb_tools/socket_obj/__init__.py:430
+#: src/fb_tools/socket_obj/__init__.py:398
 msgid "Closing socket ..."
 msgstr "Closing socket …"
 
-#: src/fb_tools/socket_obj/__init__.py:451
+#: src/fb_tools/socket_obj/__init__.py:419
 msgid "Resetting socket connection ..."
 msgstr "Resetting socket connection …"
 
-#: src/fb_tools/socket_obj/__init__.py:469
+#: src/fb_tools/socket_obj/__init__.py:437
 msgid "Cannot send message to the receipient, because the socket connection is interrupted."
 msgstr "Cannot send message to the receipient, because the socket connection is interrupted."
 
-#: src/fb_tools/socket_obj/__init__.py:482
+#: src/fb_tools/socket_obj/__init__.py:450
 msgid "Cannot send message to the receipient, because the socket connection is closed."
 msgstr "Cannot send message to the receipient, because the socket connection is closed."
 
-#: src/fb_tools/socket_obj/__init__.py:489
+#: src/fb_tools/socket_obj/__init__.py:457
 #, python-brace-format
 msgid "Sending {!r} to socket."
 msgstr "Sending {!r} to socket."
 
-#: src/fb_tools/socket_obj/__init__.py:503
+#: src/fb_tools/socket_obj/__init__.py:471
 msgid "Cannot accept connection, socket is not bonded."
 msgstr "Cannot accept connection, socket is not bonded."
 
-#: src/fb_tools/socket_obj/__init__.py:507
+#: src/fb_tools/socket_obj/__init__.py:475
 msgid "Accept a connection ..."
 msgstr "Accept a connection …"
 
-#: src/fb_tools/socket_obj/__init__.py:514
+#: src/fb_tools/socket_obj/__init__.py:482
 #, python-brace-format
 msgid "Got a request from {!r}."
 msgstr "Got a request from {!r}."
 
-#: src/fb_tools/socket_obj/__init__.py:516
+#: src/fb_tools/socket_obj/__init__.py:484
 msgid "Got a request from somewhere on the system."
 msgstr "Got a request from somewhere on the system."
 
-#: src/fb_tools/socket_obj/__init__.py:536
+#: src/fb_tools/socket_obj/__init__.py:504
 msgid "Trying to get data ..."
 msgstr "Trying to get data …"
 
-#: src/fb_tools/socket_obj/__init__.py:545
+#: src/fb_tools/socket_obj/__init__.py:513
 #, python-brace-format
 msgid "Got data: {!r}."
 msgstr "Got data: {!r}."
 
-#: src/fb_tools/socket_obj/__init__.py:550
+#: src/fb_tools/socket_obj/__init__.py:518
 msgid "Got EOF, counterpart has interrupted ..."
 msgstr "Got EOF, counterpart has interrupted …"
 
-#: src/fb_tools/socket_obj/__init__.py:580
+#: src/fb_tools/socket_obj/__init__.py:548
 msgid "Socket has data."
 msgstr "Socket has data."
 
-#: src/fb_tools/socket_obj/__init__.py:592
+#: src/fb_tools/socket_obj/__init__.py:560
 msgid "Socket has no data."
 msgstr "Socket has no data."
 
-#: src/fb_tools/socket_obj/__init__.py:598
+#: src/fb_tools/socket_obj/__init__.py:566
 msgid "Get input buffer ..."
 msgstr "Get input buffer …"
 
-#: src/fb_tools/socket_obj/__init__.py:602
+#: src/fb_tools/socket_obj/__init__.py:570
 #, python-brace-format
 msgid "Current input buffer: {!r}"
 msgstr "Current input buffer: {!r}"
 
-#: src/fb_tools/socket_obj/__init__.py:643
+#: src/fb_tools/socket_obj/__init__.py:611
 #, python-brace-format
 msgid "Performing input buffer {!r}"
 msgstr "Performing input buffer {!r}"
 
-#: src/fb_tools/socket_obj/__init__.py:653
+#: src/fb_tools/socket_obj/__init__.py:621
 #, python-brace-format
 msgid "Got a line: {!r}"
 msgstr "Got a line: {!r}"
 
-#: src/fb_tools/socket_obj/__init__.py:655
+#: src/fb_tools/socket_obj/__init__.py:623
 #, python-brace-format
 msgid "Current input buffer after read_line(): {!r}"
 msgstr "Current input buffer after read_line(): {!r}"
 
-#: src/fb_tools/socket_obj/__init__.py:692
+#: src/fb_tools/socket_obj/__init__.py:660
 #, python-brace-format
 msgid "Opened the {cls} {name} ..."
 msgstr "Opened the {cls} {name} …"
 
-#: src/fb_tools/socket_obj/__init__.py:701
+#: src/fb_tools/socket_obj/__init__.py:669
 #, python-brace-format
 msgid "Closing the {cls} {name} ..."
 msgstr "Closing the {cls} {name} …"
