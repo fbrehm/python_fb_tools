@@ -233,8 +233,8 @@ class IntegerDescriptor(BaseDescriptor):
                         a=self.public_name, bs=self.blocksize
                     )
                 else:
-                    msg = _("The attribute  must be a multiple of {bs}.").format(bs=self.blocksize)
-                msg += _("Given: {!r}").format(int_val)
+                    msg = _("The attribute must be a multiple of {bs}.").format(bs=self.blocksize)
+                msg += " " + _("Given: {!r}").format(int_val)
                 raise ValueError(msg)
 
         return int_val

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fb_tools 3.3.1\n"
 "Report-Msgid-Bugs-To: frank@brehm-online.com\n"
-"POT-Creation-Date: 2026-12-08 14:37+0100\n"
-"PO-Revision-Date: 2026-12-08 15:00+0100\n"
+"POT-Creation-Date: 2026-12-08 17:43+0100\n"
+"PO-Revision-Date: 2026-12-08 18:00+0100\n"
 "Last-Translator: Frank Brehm <frank@brehm-online.com>\n"
 "Language: de\n"
 "Language-Team: de <frank@brehm-online.com>\n"
@@ -155,11 +155,11 @@ msgstr "Die Datei »{}« existiert bereits und wird überschrieben."
 msgid "File '{fo}' is already existing. Do you want to override it [{y}|{n}]"
 msgstr "Die Datei »{fo}« existiert bereits. Möchtest Du sie überschreiben [{y}|{n}]"
 
-#: src/fb_tools/any_config.py:646 src/fb_tools/handling_obj.py:426
+#: src/fb_tools/any_config.py:646 src/fb_tools/handling_obj.py:427
 msgid "yes"
 msgstr "ja"
 
-#: src/fb_tools/any_config.py:647 src/fb_tools/app.py:681 src/fb_tools/handling_obj.py:1305
+#: src/fb_tools/any_config.py:647 src/fb_tools/app.py:681 src/fb_tools/handling_obj.py:1306
 msgid "No"
 msgstr "Nein"
 
@@ -287,7 +287,7 @@ msgstr "Simulations-Modus, es wird nichts wirklich verändert."
 msgid "Automatically answer '{}' for all questions."
 msgstr "Automatisch alle Fragen mit »{}« beantworten."
 
-#: src/fb_tools/app.py:671 src/fb_tools/handling_obj.py:1307
+#: src/fb_tools/app.py:671 src/fb_tools/handling_obj.py:1308
 msgid "Yes"
 msgstr "Ja"
 
@@ -918,7 +918,7 @@ msgstr "Der angegebene Pfad {!r} existiert, ist aber kein Verzeichnis."
 msgid "File {!r} is not a regular file."
 msgstr "Die Datei {!r} ist keine reguläre Datei."
 
-#: src/fb_tools/argparse_actions.py:259 src/fb_tools/descriptors.py:464
+#: src/fb_tools/argparse_actions.py:259 src/fb_tools/descriptors.py:489
 #, python-brace-format
 msgid "File {!r} is not writeable."
 msgstr "Die Datei {!r} ist nicht schreibbar."
@@ -1190,7 +1190,7 @@ msgstr "Nicht behandeleter Parameter-Typ {!r}."
 msgid "Invalid parameter {p!r}: {v!r}."
 msgstr "Ungültiger Parameter {p!r}: {v!r}."
 
-#: src/fb_tools/colcts.py:807 src/fb_tools/collections.py:807 src/fb_tools/descriptors.py:571
+#: src/fb_tools/colcts.py:807 src/fb_tools/collections.py:807 src/fb_tools/descriptors.py:596
 #, python-brace-format
 msgid "Invalid coding error handler {hdlr!r} given on init of a {cls} object."
 msgstr ""
@@ -1319,215 +1319,234 @@ msgstr "Fehler beim Parsen der Konfiguration"
 msgid "Checking config section {!r} ..."
 msgstr "Überprüfe Konfigurationsabschnitt {!r} …"
 
-#: src/fb_tools/descriptors.py:109
+#: src/fb_tools/descriptors.py:112
 #, python-brace-format
 msgid "The default value of attribute {a!r} must not be None."
 msgstr "Der Vorgabewert des Attributs {a!r} darf nicht None sein."
 
-#: src/fb_tools/descriptors.py:113 src/fb_tools/descriptors.py:134
+#: src/fb_tools/descriptors.py:116 src/fb_tools/descriptors.py:137
 #, python-brace-format
 msgid "The attribute {a!r} must not be None."
 msgstr "Das Attribut {a!r} darf nicht None sein."
 
-#: src/fb_tools/descriptors.py:127
+#: src/fb_tools/descriptors.py:130
 #, python-brace-format
 msgid "The attribute {!r} is set to readonly."
 msgstr "Das Attribut {!r} is readonly."
 
-#: src/fb_tools/descriptors.py:175 src/fb_tools/descriptors.py:267
+#: src/fb_tools/descriptors.py:168
+msgid "A block size must be a positive integer greater than zero."
+msgstr "iEine Blockgröße muss positive Ganzzahl größer als Null sein."
+
+#: src/fb_tools/descriptors.py:188 src/fb_tools/descriptors.py:292
 #, python-brace-format
 msgid "The upper limit of an {} must be greater or equal to its lower_limit."
 msgstr "Die obere Grenze eines {} muss größer oder gleich seiner unteren Grenze sein."
 
-#: src/fb_tools/descriptors.py:183 src/fb_tools/descriptors.py:276
+#: src/fb_tools/descriptors.py:196 src/fb_tools/descriptors.py:301
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be greater or equal to {m}."
 msgstr "Ungültiger Wert {{v}} des Attributs {a}, er muss größer oder gleich {m} sein."
 
-#: src/fb_tools/descriptors.py:187 src/fb_tools/descriptors.py:287
+#: src/fb_tools/descriptors.py:200 src/fb_tools/descriptors.py:312
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be less or equal to {m}."
 msgstr "Ungültiger Wert {{v}} des Attributs {a}, er muss kleiner oder gleich {m} sein."
 
-#: src/fb_tools/descriptors.py:280
+#: src/fb_tools/descriptors.py:232
+#, python-brace-format
+msgid "The attribute {a!r} must be a multiple of {bs}."
+msgstr "Das Attribut {a!r} muss ein Vielfaches von {bs} sein."
+
+#: src/fb_tools/descriptors.py:236
+#, python-brace-format
+msgid "The attribute must be a multiple of {bs}."
+msgstr "Das Attribut muss ein Vielfaches von »{bs}« sein."
+
+#: src/fb_tools/descriptors.py:237
+#, python-brace-format
+msgid "Given: {!r}"
+msgstr "Übergeben: {!r}."
+
+#: src/fb_tools/descriptors.py:305
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be greater to {m}."
 msgstr "Ungültiger Wert {{v}} des Attributs {a}, er muss größer als {m} sein."
 
-#: src/fb_tools/descriptors.py:290
+#: src/fb_tools/descriptors.py:315
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be less to {m}."
 msgstr "Ungültiger Wert {{v}} des Attributs {a}, er muss kleiner als {m} sein."
 
 # | msgid "It is not a regular file."
-#: src/fb_tools/descriptors.py:367
+#: src/fb_tools/descriptors.py:392
 msgid "regular file"
 msgstr "reguläre Datei"
 
 # | msgid "Lib directory:"
-#: src/fb_tools/descriptors.py:368
+#: src/fb_tools/descriptors.py:393
 msgid "directory"
 msgstr "Verzeichnis"
 
-#: src/fb_tools/descriptors.py:369
+#: src/fb_tools/descriptors.py:394
 msgid "symbolic link"
 msgstr "symbolische Verknüpfung"
 
-#: src/fb_tools/descriptors.py:370
+#: src/fb_tools/descriptors.py:395
 msgid "Unix socket"
 msgstr "Unix-Socket"
 
-#: src/fb_tools/descriptors.py:371
+#: src/fb_tools/descriptors.py:396
 msgid "FIFO"
 msgstr "FIFO"
 
-#: src/fb_tools/descriptors.py:372
+#: src/fb_tools/descriptors.py:397
 msgid "block device"
 msgstr "blockorientiertes Gerät"
 
-#: src/fb_tools/descriptors.py:373
+#: src/fb_tools/descriptors.py:398
 msgid "character_device"
 msgstr "zeichenorientiertes Gerät"
 
-#: src/fb_tools/descriptors.py:406
+#: src/fb_tools/descriptors.py:431
 #, python-brace-format
 msgid "Invalid file type {!r} given."
 msgstr "Ungültiger Dateityp {!r} übergeben."
 
-#: src/fb_tools/descriptors.py:414
+#: src/fb_tools/descriptors.py:439
 #, python-brace-format
 msgid "Properties {ma!r} and {na!r} of attribute {a!r} must not be {t} at the same time."
 msgstr ""
 "Die Eigenschaften {ma!r} und {na!r} des Attributs {a!r} dürfen nicht zugleich auf {t} gesetzt "
 "werden."
 
-#: src/fb_tools/descriptors.py:429
+#: src/fb_tools/descriptors.py:454
 #, python-brace-format
 msgid "The default value of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
 msgstr "Der Vorgabewert von {a!r} {p!r} ist ein Windows-Pfad, es ist aber ein Posix-Pfad erforderlich."
 
-#: src/fb_tools/descriptors.py:434
+#: src/fb_tools/descriptors.py:459
 #, python-brace-format
 msgid "The given path of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
 msgstr ""
 "Der angegebene Pfad von {a!r} {p!r} ist ein Windows-Pfad, es ist aber ein Posix-Pfad "
 "erforderlich."
 
-#: src/fb_tools/descriptors.py:447
+#: src/fb_tools/descriptors.py:472
 #, python-brace-format
 msgid "Object {!r} is not a concrete path."
 msgstr "Das Objekt {!r} ist kein konkreter Pfad."
 
-#: src/fb_tools/descriptors.py:450
+#: src/fb_tools/descriptors.py:475
 #, python-brace-format
 msgid "Path {!r} does not exists."
 msgstr "Der Pfad {!r} existiert nicht."
 
-#: src/fb_tools/descriptors.py:459
+#: src/fb_tools/descriptors.py:484
 #, python-brace-format
 msgid "File {!r} is not readable."
 msgstr "Die Datei {!r} ist nicht lesbar."
 
-#: src/fb_tools/descriptors.py:478
+#: src/fb_tools/descriptors.py:503
 #, python-brace-format
 msgid "The default value of {a!r} must be an absolute path, given {p!r}."
 msgstr "Der Vorgabewert von {a!r} muss ein absoluter Pfad sein, gegeben wurde {p!r}."
 
-#: src/fb_tools/descriptors.py:481
+#: src/fb_tools/descriptors.py:506
 #, python-brace-format
 msgid "The attribute {a!r} must be an absolute path, given {p!r}."
 msgstr "Das Attribut {a!r} muss ein absoluter Pfad sein, gegeben wurde {p!r}."
 
-#: src/fb_tools/descriptors.py:489
+#: src/fb_tools/descriptors.py:514
 #, python-brace-format
 msgid "The default value of {a!r} must not be an absolute path, given {p!r}."
 msgstr "Der Vorgabewert von {a!r} darf kein absoluter Pfad sein, gegeben wurde {p!r}."
 
-#: src/fb_tools/descriptors.py:493
+#: src/fb_tools/descriptors.py:518
 #, python-brace-format
 msgid "The attribute {a!r} must not be an absolute path, given {p!r}."
 msgstr "Das Attribut {a!r} darf kein absoluter Pfad sein, gegeben wurde {p!r}."
 
-#: src/fb_tools/descriptors.py:501 src/fb_tools/descriptors.py:504 src/fb_tools/descriptors.py:507
-#: src/fb_tools/descriptors.py:510 src/fb_tools/descriptors.py:513 src/fb_tools/descriptors.py:516
-#: src/fb_tools/descriptors.py:521
+#: src/fb_tools/descriptors.py:526 src/fb_tools/descriptors.py:529 src/fb_tools/descriptors.py:532
+#: src/fb_tools/descriptors.py:535 src/fb_tools/descriptors.py:538 src/fb_tools/descriptors.py:541
+#: src/fb_tools/descriptors.py:546
 #, python-brace-format
 msgid "Path {p!r} is not a {t}."
 msgstr "Der Pfad {p!r} ist kein(e) {t}."
 
-#: src/fb_tools/descriptors.py:592
+#: src/fb_tools/descriptors.py:617
 #, python-brace-format
 msgid "The properties {lc!r} and {uc!r} of attribute {a!r} must not be set to {w} at the same time."
 msgstr ""
 "Die Eigenschaften {lc!r} und {uc!r} des Attributs {a!r} dürfen nicht zugleich auf {w} gesetzt "
 "werden."
 
-#: src/fb_tools/descriptors.py:604
+#: src/fb_tools/descriptors.py:629
 #, python-brace-format
 msgid "Invalid {c} given (not a sequence): {v!r}."
 msgstr "Ungültiges {c}-Objekt gegeben (keine Sequenz): {v!r}."
 
-#: src/fb_tools/descriptors.py:608
+#: src/fb_tools/descriptors.py:633
 #, python-brace-format
 msgid "Invalid {} given - empty sequence."
 msgstr "Ungültiges {}-Objekt gegeben - leere Sequenz."
 
-#: src/fb_tools/descriptors.py:613
+#: src/fb_tools/descriptors.py:638
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} is not a {o} object."
 msgstr "Ungültiges {c}-Objekt übergeben - der Eintrag {i!r} ist kein {o}-Objekt.."
 
-#: src/fb_tools/descriptors.py:621
+#: src/fb_tools/descriptors.py:646
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} has non lowcase characters."
 msgstr "Ungültiges {c}-Objekt übergeben - der Eintrag {i!r} besitzt Kleinbuchstaben."
 
-#: src/fb_tools/descriptors.py:628
+#: src/fb_tools/descriptors.py:653
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} has non upcase characters."
 msgstr "Ungültiges {c}-Objekt übergeben - der Eintrag {i!r} besitzt Großbuchstaben."
 
-#: src/fb_tools/descriptors.py:647
+#: src/fb_tools/descriptors.py:672
 #, python-brace-format
 msgid "Invalid type {typ} of {v!r} as default value for attribute {a!r}."
 msgstr "Ungültiger Typ {typ} von {v!r} für den Vorgabewert des Attributs {a!r}."
 
-#: src/fb_tools/descriptors.py:650
+#: src/fb_tools/descriptors.py:675
 #, python-brace-format
 msgid "Invalid type {typ} of {v!r} given for attribute {a!r}."
 msgstr "Ungültiger Typ {typ} von {v!r} für das Attribut {a!r} angegeben."
 
-#: src/fb_tools/descriptors.py:665
+#: src/fb_tools/descriptors.py:690
 #, python-brace-format
 msgid "The default value of ttribute {a!r} must not be empty."
 msgstr "Der Vorgabewert des Attributs {a!r} darf nicht leer sein."
 
-#: src/fb_tools/descriptors.py:669
+#: src/fb_tools/descriptors.py:694
 #, python-brace-format
 msgid "The attribute {a!r} must not be empty."
 msgstr "Das Attribut {a!r} darf nicht leer sein."
 
-#: src/fb_tools/descriptors.py:674
+#: src/fb_tools/descriptors.py:699
 #, python-brace-format
 msgid "The default value {!r} must be included in choices."
 msgstr "Der Vorgabewert {!r} muss in der Auswahl enthalten sein."
 
-#: src/fb_tools/descriptors.py:676
+#: src/fb_tools/descriptors.py:701
 #, python-brace-format
 msgid "The given value {!r} must be included in choices."
 msgstr "Der angegebene Wert {!r} muss in der Auswahl enthalten sein."
 
-#: src/fb_tools/descriptors.py:681
+#: src/fb_tools/descriptors.py:706
 #, python-brace-format
 msgid "Value {val!r} for attribute {a!r} does not match pattern {p!r}."
 msgstr "Der Wert {val!r} des Attributs {a!r} entspricht nicht dem Muster {p!r}."
 
-#: src/fb_tools/descriptors.py:719
+#: src/fb_tools/descriptors.py:744
 #, python-brace-format
 msgid "Unknown parameter {p!r} givin on init af a {c}."
 msgstr "Unbekannter Parameter {p!r} bei der Initialisierung eines {c}-Objekts angegeben."
 
-#: src/fb_tools/descriptors.py:783
+#: src/fb_tools/descriptors.py:808 src/fb_tools/descriptors.py:836
 #, python-brace-format
 msgid "Value {v!r} of attribute {a!r} must be a {s!r} object, but is a {c!r} object instead."
 msgstr ""
@@ -1665,287 +1684,285 @@ msgstr "Timeout-Fehler beim Lesen vom Sockel"
 msgid "Timeout error on writing to socket"
 msgstr "Timeout-Fehler beim Schreiben auf den Sockel"
 
-#: src/fb_tools/handler/__init__.py:156
+#: src/fb_tools/handler/__init__.py:131
 #, python-brace-format
 msgid "Invalid time zone name {!r}."
 msgstr "Ungültiger Zeitzonenname {!r}."
 
-#: src/fb_tools/handler/__init__.py:158
+#: src/fb_tools/handler/__init__.py:133
 #, python-brace-format
 msgid "Setting time zone to {!r}."
 msgstr "Setze Zeitzone auf {!r}."
 
-#: src/fb_tools/handler/__init__.py:163
+#: src/fb_tools/handler/__init__.py:138
 #, python-brace-format
 msgid "Name of the time zone: {!r}."
 msgstr "Name der Zeitzone: {!r}."
 
-#: src/fb_tools/handler/__init__.py:169
+#: src/fb_tools/handler/__init__.py:144
 #, python-brace-format
 msgid "{}-object not initialized."
 msgstr "Das {}-Objekt ist noch nicht initialisiert."
 
-#: src/fb_tools/handler/__init__.py:172
+#: src/fb_tools/handler/__init__.py:147
 #, python-brace-format
 msgid "Method {} must be overridden in descendant classes."
 msgstr "Die Methode {} muss in abgeleiteten Klassen überschrieben werden."
 
-#: src/fb_tools/handler/__init__.py:262
+#: src/fb_tools/handler/__init__.py:237
 msgid "Quiet execution."
 msgstr "Stillschweigende Ausführung."
 
-#: src/fb_tools/handler/__init__.py:320
+#: src/fb_tools/handler/__init__.py:295
 #, python-brace-format
 msgid "Starting synchronous communication with '{}'."
 msgstr "Starte synchrone Kommunikation mit »{}«."
 
-#: src/fb_tools/handler/__init__.py:324
+#: src/fb_tools/handler/__init__.py:299
 #, python-brace-format
 msgid "Finished communication with '{}'."
 msgstr "Kommunikation mit »{}« beendet."
 
-#: src/fb_tools/handler/__init__.py:344
+#: src/fb_tools/handler/__init__.py:319
 #, python-brace-format
 msgid "Parameter {p!r} is not of type {t!r}."
 msgstr "Der Parameter {p!r} ist nicht vom Typ {t!r}."
 
-#: src/fb_tools/handler/__init__.py:348
+#: src/fb_tools/handler/__init__.py:323
 msgid "Got completed process:"
 msgstr "Vollendeten Prozess erhalten:"
 
-#: src/fb_tools/handler/__init__.py:352 src/fb_tools/handler/__init__.py:363
+#: src/fb_tools/handler/__init__.py:327 src/fb_tools/handler/__init__.py:338
 #, python-brace-format
 msgid "Output on {}:"
 msgstr "Ausgabe an {}:"
 
-#: src/fb_tools/handler/__init__.py:394
+#: src/fb_tools/handler/__init__.py:369
 #, python-brace-format
 msgid "Starting asynchronous communication with '{cmd}', heartbeat interval is {interval:0.1f} seconds."
 msgstr "Starte asynchrone Kommunikation mit »{cmd}«, Herzschlag-Intervall ist {interval:0.1f} Sekunden."
 
-#: src/fb_tools/handler/__init__.py:409
+#: src/fb_tools/handler/__init__.py:384
 msgid "Checking for the end of the communication ..."
 msgstr "Überprüfe das Ende der Kummunikation …"
 
-#: src/fb_tools/handler/__init__.py:419
+#: src/fb_tools/handler/__init__.py:394
 msgid "Time to execute the heartbeat handler."
 msgstr "Es ist an der Zeit, den Herzschlag-Handler auszuführen."
 
-#: src/fb_tools/handler/__init__.py:423
+#: src/fb_tools/handler/__init__.py:398
 #, python-brace-format
 msgid "Sleeping {:0.2f} seconds ..."
 msgstr "Schlafe für {:0.2f} Sekunden …"
 
-#: src/fb_tools/handler/__init__.py:431 src/fb_tools/handler/__init__.py:440
+#: src/fb_tools/handler/__init__.py:406 src/fb_tools/handler/__init__.py:415
 #, python-brace-format
 msgid "   {w} is now: {o!r}"
 msgstr "   {w} ist jetzt: {o!r}"
 
-#: src/fb_tools/handler/lock.py:109
+#: src/fb_tools/handler/lock.py:115
 #, python-brace-format
 msgid "Locking directory {!r} doesn't exists or is not a directory."
 msgstr "Das Lockverzeichnis {!r} existiert entweder nicht oder ist kein Verzeichnis."
 
-#: src/fb_tools/handler/lock.py:137 src/fb_tools/handler/lock.py:837
+#: src/fb_tools/handler/lock.py:143 src/fb_tools/handler/lock.py:680
 #, python-brace-format
 msgid "Locking directory {!r} isn't writeable."
 msgstr "Kein Schreibzugriff auf das Lockverzeichnis {!r}."
 
-#: src/fb_tools/handler/lock.py:208
+#: src/fb_tools/handler/lock.py:225
 msgid "No lockfile given on init of a LockObject object."
 msgstr "Keine Lockdatei bei der Initialisierung des LockObject-Ojektes angegeben."
 
-#: src/fb_tools/handler/lock.py:216
+#: src/fb_tools/handler/lock.py:233
 #, python-brace-format
 msgid "Lockfile {!r} doesn't exists, but don't worry, it's simulation mode."
 msgstr "Die Lockdatei {!r} existiert nicht, aber keine Sorge, wir sind im Simulationsmodus."
 
-#: src/fb_tools/handler/lock.py:220 src/fb_tools/handler/lock.py:1106
+#: src/fb_tools/handler/lock.py:237 src/fb_tools/handler/lock.py:949
 #, python-brace-format
 msgid "Lockfile {!r} doesn't exists."
 msgstr "Die Lockdatei {!r} existiert nicht."
 
-#: src/fb_tools/handler/lock.py:224
+#: src/fb_tools/handler/lock.py:241
 #, python-brace-format
 msgid "Lockfile {!r} is not a regular file."
 msgstr "Die Lockdatei {!r} ist keine reguläre Datei."
 
-#: src/fb_tools/handler/lock.py:378
+#: src/fb_tools/handler/lock.py:336
 #, python-brace-format
 msgid "Closing file descriptor {} ..."
 msgstr "Schließe Datei-Deskriptor {} …"
 
-#: src/fb_tools/handler/lock.py:389
+#: src/fb_tools/handler/lock.py:347
 #, python-brace-format
 msgid "Automatic removing of {!r} ..."
 msgstr "Automatisches Löschen von {!r} …"
 
-#: src/fb_tools/handler/lock.py:417
+#: src/fb_tools/handler/lock.py:375
 #, python-brace-format
 msgid "Refreshing atime and mtime of {!r} to the current timestamp."
 msgstr "Setze atime und mtime von {!r} auf den aktuellen Zeitstempel."
 
-#: src/fb_tools/handler/lock.py:547 src/fb_tools/handler/lock.py:569 src/fb_tools/handler/lock.py:591
-#: src/fb_tools/handler/lock.py:617 src/fb_tools/handler/lock.py:714 src/fb_tools/handler/lock.py:1093
+#: src/fb_tools/handler/lock.py:557 src/fb_tools/handler/lock.py:936
 #, python-brace-format
 msgid "Value {val!r} for {what} is not a Number."
 msgstr "Der Wert {val!r} für {what} ist keine Zahl."
 
-#: src/fb_tools/handler/lock.py:553 src/fb_tools/handler/lock.py:575 src/fb_tools/handler/lock.py:597
-#: src/fb_tools/handler/lock.py:623 src/fb_tools/handler/lock.py:718 src/fb_tools/handler/lock.py:1098
+#: src/fb_tools/handler/lock.py:561 src/fb_tools/handler/lock.py:941
 #, python-brace-format
 msgid "The value for {what} must be greater than zero (is {val!r})."
 msgstr "Der Wert für {what} muss größer als Null sein (ist {val!r})."
 
-#: src/fb_tools/handler/lock.py:725
+#: src/fb_tools/handler/lock.py:568
 #, python-brace-format
 msgid "The value for {what} must be greater than or equal to zero (is {val!r})."
 msgstr "Der Wert für {what} muss größer als oder gleich Null sein (ist {val!r})."
 
-#: src/fb_tools/handler/lock.py:817
+#: src/fb_tools/handler/lock.py:660
 #, python-brace-format
 msgid "Invalid PID {} given on calling create_lockfile()."
 msgstr "Ungültige PID {} beim Aufruf von create_lockfile() übergeben."
 
-#: src/fb_tools/handler/lock.py:826
+#: src/fb_tools/handler/lock.py:669
 #, python-brace-format
 msgid "Using lock directory {!r} ..."
 msgstr "Verwende Lock-Verzeichnis {!r} …"
 
-#: src/fb_tools/handler/lock.py:834
+#: src/fb_tools/handler/lock.py:677
 #, python-brace-format
 msgid "Trying to lock lockfile {!r} ..."
 msgstr "Versuche Lockdatei {!r} zu okkupieren …"
 
-#: src/fb_tools/handler/lock.py:891
+#: src/fb_tools/handler/lock.py:734
 #, python-brace-format
 msgid "Current time difference: {:0.3f} seconds."
 msgstr "Aktuelle Zeitdifferenz: {:0.3f} Sekunden."
 
-#: src/fb_tools/handler/lock.py:897
+#: src/fb_tools/handler/lock.py:740
 #, python-brace-format
 msgid "Try {try_nr} on creating lockfile {lfile!r} ..."
 msgstr "Versuch Nummer {try_nr} zum Erstellen der Lockdatei {lfile!r} …"
 
-#: src/fb_tools/handler/lock.py:910 src/fb_tools/handler/lock.py:1038
+#: src/fb_tools/handler/lock.py:753 src/fb_tools/handler/lock.py:881
 #, python-brace-format
 msgid "Removing lockfile {!r} ..."
 msgstr "Lösche Lockdatei {!r} …"
 
-#: src/fb_tools/handler/lock.py:915 src/fb_tools/handler/lock.py:1047
+#: src/fb_tools/handler/lock.py:758 src/fb_tools/handler/lock.py:890
 #, python-brace-format
 msgid "Error on removing lockfile {lfile!r}: {err}"
 msgstr "Fehler beim Löschen der Lockdatei {lfile!r): {err}"
 
-#: src/fb_tools/handler/lock.py:929
+#: src/fb_tools/handler/lock.py:772
 #, python-brace-format
 msgid "Sleeping for {:0.1f} seconds."
 msgstr "Schlafe für {:0.1f} Sekunden."
 
-#: src/fb_tools/handler/lock.py:944
+#: src/fb_tools/handler/lock.py:787
 #, python-brace-format
 msgid "Got a lock for lockfile {!r}."
 msgstr "Habe einen Lock für die Lockdatei {!r} erhalten."
 
-#: src/fb_tools/handler/lock.py:951
+#: src/fb_tools/handler/lock.py:794
 #, python-brace-format
 msgid "Write {what!r} in lockfile {lfile!r} ..."
 msgstr "Schreibe {what!r} in Lockdatei {lfile!r} …"
 
-#: src/fb_tools/handler/lock.py:960
+#: src/fb_tools/handler/lock.py:803
 #, python-brace-format
 msgid "Seeking and syncing {!r} ..."
 msgstr "Seeken und synchronisieren von {!r} …"
 
-#: src/fb_tools/handler/lock.py:995
+#: src/fb_tools/handler/lock.py:838
 #, python-brace-format
 msgid "Trying to open {!r} exclusive ..."
 msgstr "Versuche {!r} exklusiv zu öffnen …"
 
-#: src/fb_tools/handler/lock.py:997
+#: src/fb_tools/handler/lock.py:840
 msgid "Simulation mode, no real creation of a lockfile."
 msgstr "Simulationsmodus, Lockdatei wird in Wirklichkeit nicht erstellt."
 
-#: src/fb_tools/handler/lock.py:1005
+#: src/fb_tools/handler/lock.py:848
 #, python-brace-format
 msgid "Error on creating lockfile {lfile!r}: {err}"
 msgstr "Fehler beim Erstellen der Lockdatei {lfile!r}: {err}"
 
-#: src/fb_tools/handler/lock.py:1035
+#: src/fb_tools/handler/lock.py:878
 #, python-brace-format
 msgid "Lockfile {!r} to remove doesn't exists."
 msgstr "Die zu löschende Lockdatei {!r} existiert nicht."
 
-#: src/fb_tools/handler/lock.py:1040
+#: src/fb_tools/handler/lock.py:883
 msgid "Simulation mode - lockfile won't removed."
 msgstr "Simulationsmodus - die Lockdatei wird nicht gelöscht."
 
-#: src/fb_tools/handler/lock.py:1103
+#: src/fb_tools/handler/lock.py:946
 #, python-brace-format
 msgid "Checking lockfile {!r} ..."
 msgstr "Überprüfe Lockdatei {!r} …"
 
-#: src/fb_tools/handler/lock.py:1110
+#: src/fb_tools/handler/lock.py:953
 #, python-brace-format
 msgid "No read access for lockfile {!r}."
 msgstr "Kein Lesezugriff auf Lockdatei {!r}."
 
-#: src/fb_tools/handler/lock.py:1114
+#: src/fb_tools/handler/lock.py:957
 #, python-brace-format
 msgid "No write access for lockfile {!r}."
 msgstr "Kein Schreibzugriff auf Lockdatei {!r}."
 
-#: src/fb_tools/handler/lock.py:1120
+#: src/fb_tools/handler/lock.py:963
 #, python-brace-format
 msgid "Unusable lockfile {!r}."
 msgstr "Nicht verwendungsfähige Lockdatei {!r}."
 
-#: src/fb_tools/handler/lock.py:1123
+#: src/fb_tools/handler/lock.py:966
 #, python-brace-format
 msgid "Process with PID {} is unfortunately dead."
 msgstr "Der Prozess mit der PID {} ist unglücklicherweise verstorben."
 
-#: src/fb_tools/handler/lock.py:1126
+#: src/fb_tools/handler/lock.py:969
 #, python-brace-format
 msgid "Process with PID {} is still running."
 msgstr "Der Prozess mit der PID {} läuft aktuell noch."
 
-#: src/fb_tools/handler/lock.py:1135
+#: src/fb_tools/handler/lock.py:978
 #, python-brace-format
 msgid "Could not stat for file {lfile!r}: {err}"
 msgstr "Konnte Stat-Daten für Datei {lfile!r} nicht ermitteln: {err}"
 
-#: src/fb_tools/handler/lock.py:1145
+#: src/fb_tools/handler/lock.py:988
 #, python-brace-format
 msgid "Lockfile {lfile!r} is older than {max} seconds ({age} seconds)."
 msgstr "Die Lockdatei {lfile!r} ist älter als {max} Sekunden ({age} Sekunden)."
 
-#: src/fb_tools/handler/lock.py:1151
+#: src/fb_tools/handler/lock.py:994
 #, python-brace-format
 msgid "Lockfile {lfile!r} is {age} seconds old, but not old enough ({max} seconds)."
 msgstr "Die Lockdatei {lfile!r} ist {age} Sekunden alt, aber nicht alte genug ({max} Sekunden)."
 
-#: src/fb_tools/handler/lock.py:1177
+#: src/fb_tools/handler/lock.py:1020
 #, python-brace-format
 msgid "Trying to open pidfile {!r} ..."
 msgstr "Versuche PID-Datei {!r} zu öffnen …"
 
-#: src/fb_tools/handler/lock.py:1181
+#: src/fb_tools/handler/lock.py:1024
 #, python-brace-format
 msgid "Could not open pidfile {!r} for reading:"
 msgstr "Konnte PID-Datei {!r} nicht zum Lesen öffnen:"
 
-#: src/fb_tools/handler/lock.py:1194
+#: src/fb_tools/handler/lock.py:1037
 #, python-brace-format
 msgid "First line of pidfile {!r} was empty."
 msgstr "Die erste Zeile der PID-Datei {!r} war leer."
 
-#: src/fb_tools/handler/lock.py:1205
+#: src/fb_tools/handler/lock.py:1048
 #, python-brace-format
 msgid "Could not interprete {cont!r} as a PID from {file!r}: {err}"
 msgstr "Konnte {cont!r} nicht als PID (in {file!r}) interpretieren: {err}"
 
-#: src/fb_tools/handler/lock.py:1215
+#: src/fb_tools/handler/lock.py:1058
 #, python-brace-format
 msgid "Invalid PID {pid} in {file!r} found."
 msgstr "Ungültige PID {pid} in Datei {file!r} gefunden."
@@ -1966,164 +1983,164 @@ msgid_plural "Command {c!r} timed out after {s} seconds."
 msgstr[0] "Das Kommando {c!r} timte nach einer Sekunde aus."
 msgstr[1] "Das Kommando {c!r} timte nach {s} Sekunden aus."
 
-#: src/fb_tools/handling_obj.py:407 src/fb_tools/handling_obj.py:589
+#: src/fb_tools/handling_obj.py:408 src/fb_tools/handling_obj.py:590
 #, python-brace-format
 msgid "Wrong address family {!r} given. Valid values are:"
 msgstr "Ungültige Adressfamilie {!r} übergeben. Gültige Werte sind:"
 
-#: src/fb_tools/handling_obj.py:433
+#: src/fb_tools/handling_obj.py:434
 msgid "no"
 msgstr "nein"
 
-#: src/fb_tools/handling_obj.py:648
+#: src/fb_tools/handling_obj.py:649
 msgid "No hostname or IP address given on calling get_address()."
 msgstr "Kein Hostname oder IP-Adresse beim Aufruf von get_address() übergeben."
 
-#: src/fb_tools/handling_obj.py:716
+#: src/fb_tools/handling_obj.py:717
 #, python-brace-format
 msgid "Searching for command {!r} ..."
 msgstr "Suche nach Befehl {!r} …"
 
-#: src/fb_tools/handling_obj.py:721
+#: src/fb_tools/handling_obj.py:722
 #, python-brace-format
 msgid "Command {!r} doesn't exists."
 msgstr "Das Befehl {!r} existiert nicht."
 
-#: src/fb_tools/handling_obj.py:724 src/fb_tools/handling_obj.py:748
+#: src/fb_tools/handling_obj.py:725 src/fb_tools/handling_obj.py:749
 #, python-brace-format
 msgid "Command {!r} is not executable."
 msgstr "Das Befehl {!r} ist nicht ausführbar."
 
-#: src/fb_tools/handling_obj.py:738
+#: src/fb_tools/handling_obj.py:739
 #, python-brace-format
 msgid "Searching command in {!r} ..."
 msgstr "Suche Befehl in {!r} …"
 
-#: src/fb_tools/handling_obj.py:751
+#: src/fb_tools/handling_obj.py:752
 #, python-brace-format
 msgid "Command {!r} not found."
 msgstr "Das Kommando {!r} wurde nicht gefunden."
 
-#: src/fb_tools/handling_obj.py:823
+#: src/fb_tools/handling_obj.py:824
 msgid "STDIN and input arguments may not both be used."
 msgstr "STDIN und Eingabe-Argumente dürfen nicht zusammen verwendet werden."
 
-#: src/fb_tools/handling_obj.py:827
+#: src/fb_tools/handling_obj.py:828
 msgid "Executing command args:"
 msgstr "Auszuführende Befehlsargumente:"
 
-#: src/fb_tools/handler/__init__.py:259 src/fb_tools/handling_obj.py:830
+#: src/fb_tools/handler/__init__.py:234 src/fb_tools/handling_obj.py:831
 #, python-brace-format
 msgid "Executing: {}"
 msgstr "Ausführung: {}"
 
-#: src/fb_tools/handling_obj.py:833
+#: src/fb_tools/handling_obj.py:834
 #, python-brace-format
 msgid "Simulation mode, not executing: {}"
 msgstr "Simulations-Modus, führe nicht aus: {}"
 
-#: src/fb_tools/handling_obj.py:841
+#: src/fb_tools/handling_obj.py:842
 #, python-brace-format
 msgid "PID of process: {}"
 msgstr "PID des Prozesses: {}"
 
-#: src/fb_tools/handling_obj.py:847
+#: src/fb_tools/handling_obj.py:848
 #, python-brace-format
 msgid "{c} happened, killing process: {e}"
 msgstr "{} aufgetreten, töte Prozess: {e}"
 
-#: src/fb_tools/handling_obj.py:951
+#: src/fb_tools/handling_obj.py:952
 msgid "Nothing to do on signal."
 msgstr "Aud das Signal gibt es nichts zu tun."
 
-#: src/fb_tools/handling_obj.py:1008 src/fb_tools/handling_obj.py:1117
+#: src/fb_tools/handling_obj.py:1009 src/fb_tools/handling_obj.py:1118
 msgid "File doesn't exists."
 msgstr "Die Datei existiert nicht."
 
-#: src/fb_tools/handling_obj.py:1010
+#: src/fb_tools/handling_obj.py:1011
 msgid "Read permission denied."
 msgstr "Lesezugriff verboten."
 
-#: src/fb_tools/handling_obj.py:1013
+#: src/fb_tools/handling_obj.py:1014
 #, python-brace-format
 msgid "Reading file content of {!r} ..."
 msgstr "Lese Inhalt der Datei {!r} …"
 
-#: src/fb_tools/handling_obj.py:1049
+#: src/fb_tools/handling_obj.py:1050
 msgid "Removing BOM from read file content ..."
 msgstr "Lösche BOM (Byte Order Mark) vom gelesenen Dateiinhalt …"
 
-#: src/fb_tools/handling_obj.py:1122 src/fb_tools/handling_obj.py:1129
+#: src/fb_tools/handling_obj.py:1123 src/fb_tools/handling_obj.py:1130
 #, python-brace-format
 msgid "Write permission to {!r} denied."
 msgstr "Schreibzugriff auf {!r} verboten."
 
-#: src/fb_tools/handling_obj.py:1124 src/fb_tools/handling_obj.py:1131
+#: src/fb_tools/handling_obj.py:1125 src/fb_tools/handling_obj.py:1132
 msgid "Write permission denied."
 msgstr "Schreibzugriff verboten."
 
-#: src/fb_tools/handling_obj.py:1135
+#: src/fb_tools/handling_obj.py:1136
 #, python-brace-format
 msgid "Write {what!r} into {to!r}."
 msgstr "Schreibe {what!r} nach {to!r}."
 
-#: src/fb_tools/handling_obj.py:1137
+#: src/fb_tools/handling_obj.py:1138
 #, python-brace-format
 msgid "Writing {!r} ..."
 msgstr "Schreibe {!r} …"
 
-#: src/fb_tools/handling_obj.py:1149
+#: src/fb_tools/handling_obj.py:1150
 #, python-brace-format
 msgid "Simulating write into {!r}."
 msgstr "Simuliere das Schreiben nach {!r}."
 
-#: src/fb_tools/handling_obj.py:1157
+#: src/fb_tools/handling_obj.py:1158
 #, python-brace-format
 msgid "Opening {!r} for write unbuffered ..."
 msgstr "Öffne {!r} zum ungepufferten Schreiben …"
 
-#: src/fb_tools/handler/lock.py:964 src/fb_tools/handling_obj.py:1161
+#: src/fb_tools/handler/lock.py:807 src/fb_tools/handling_obj.py:1162
 #, python-brace-format
 msgid "Closing {!r} ..."
 msgstr "Schließe {!r} …"
 
-#: src/fb_tools/handling_obj.py:1202
+#: src/fb_tools/handling_obj.py:1203
 msgid "Password:"
 msgstr "Passwort:"
 
-#: src/fb_tools/handling_obj.py:1205
+#: src/fb_tools/handling_obj.py:1206
 msgid "Repeat password:"
 msgstr "Passwort Wiederholung:"
 
-#: src/fb_tools/handling_obj.py:1221
+#: src/fb_tools/handling_obj.py:1222
 msgid "The entered passwords does not match."
 msgstr "Die eingegebenen Passwörter stimmen nicht überein."
 
-#: src/fb_tools/handling_obj.py:1234 src/fb_tools/handling_obj.py:1315
+#: src/fb_tools/handling_obj.py:1235 src/fb_tools/handling_obj.py:1316
 msgid "Interrupted on demand."
 msgstr "Abbruch auf Verlangen."
 
-#: src/fb_tools/handling_obj.py:1259 src/fb_tools/handling_obj.py:1267
-#: src/fb_tools/handling_obj.py:1349 src/fb_tools/handling_obj.py:1354
+#: src/fb_tools/handling_obj.py:1260 src/fb_tools/handling_obj.py:1268
+#: src/fb_tools/handling_obj.py:1350 src/fb_tools/handling_obj.py:1355
 #, python-brace-format
 msgid "Got a {}:"
 msgstr "Habe ein {} erhalten:"
 
-#: src/fb_tools/handling_obj.py:1300
+#: src/fb_tools/handling_obj.py:1301
 msgid "Yes/No"
 msgstr "Ja/Nein"
 
-#: src/fb_tools/handling_obj.py:1308
+#: src/fb_tools/handling_obj.py:1309
 #, python-brace-format
 msgid "Automatic answer: '{}'."
 msgstr "Automatische Antwort: »{}«."
 
-#: src/fb_tools/handling_obj.py:1417 src/fb_tools/handling_obj.py:1424
+#: src/fb_tools/handling_obj.py:1418 src/fb_tools/handling_obj.py:1425
 #, python-brace-format
 msgid "Parameter {t!r} must be a {e}, {v!r} was given."
 msgstr "Der Parameter {t!r} muss ein {e} ein, statt dessen wurde {v!r} übergeben."
 
-#: src/fb_tools/handling_obj.py:1495
+#: src/fb_tools/handling_obj.py:1496
 msgid "Completed process"
 msgstr "Fertiggestellter Prozess"
 
@@ -2491,145 +2508,95 @@ msgstr "Der Prozess mit der PID {} ist anonym verstorben."
 msgid "No permission to signal the process {} ..."
 msgstr "Keine Rechte zum Senden von Signalen an Prozess {} …"
 
-#: src/fb_tools/socket_obj/__init__.py:210
-msgid "A timeout for a socket operation may not be equal or less then zero."
-msgstr "Ein Timeout für eine Sockel-Operation darf nicht kleiner oder gleich Null sein."
-
-#: src/fb_tools/socket_obj/__init__.py:211 src/fb_tools/socket_obj/__init__.py:218
-#: src/fb_tools/socket_obj/__init__.py:264 src/fb_tools/socket_obj/__init__.py:271
-#: src/fb_tools/socket_obj/__init__.py:292 src/fb_tools/socket_obj/__init__.py:299
-#: src/fb_tools/socket_obj/__init__.py:305 src/fb_tools/socket_obj/__init__.py:325
-#: src/fb_tools/socket_obj/__init__.py:333
-#, python-brace-format
-msgid "Given: {!r}"
-msgstr "Übergeben: {!r}."
-
-#: src/fb_tools/socket_obj/__init__.py:215
-#, python-brace-format
-msgid "The timeout for a socket operation must be less or equal to {}."
-msgstr "Ein Timeout für eine Sockel-Operation muss kleiner oder gleich {} sein."
-
-#: src/fb_tools/socket_obj/__init__.py:263
-msgid "The request queue size must be at least a non nagetive value."
-msgstr "Die Request-Queue-Größe muss einen nicht-negativen Wert haben."
-
-#: src/fb_tools/socket_obj/__init__.py:268
-#, python-brace-format
-msgid "The request queue size must be less or equal to {}."
-msgstr "Die Request-Queue-Größe muss kleiner oder gleich {} sein."
-
-#: src/fb_tools/socket_obj/__init__.py:291
-#, python-brace-format
-msgid "The buffer size must be at least {} bytes."
-msgstr "Die Puffergröße muss wenigstens {} Bytes sein."
-
-#: src/fb_tools/socket_obj/__init__.py:296
-#, python-brace-format
-msgid "The buffer size must be less or equal to {} bytes."
-msgstr "Die Puffergröße muss kleiner oder gleich {} sein."
-
-#: src/fb_tools/socket_obj/__init__.py:304
-msgid "The buffer size must be a multiple of 512 bytes."
-msgstr "Die Puffergröße muss ein Vielfaches von 512 Bytes sein."
-
-#: src/fb_tools/socket_obj/__init__.py:324
-msgid "An intervall between polling attempts from socket must be greater than zero."
-msgstr "Das Intervall zwischen den Abfrageversuchen vom Sockel muss größer als Null sein."
-
-#: src/fb_tools/socket_obj/__init__.py:330
-#, python-brace-format
-msgid "The intervall between polling attempts from socket must be less or equal to {}."
-msgstr "Das Intervall zwischen den Abfrageversuchen vom Sockel muss kleiner oder gleich {} sein."
-
-#: src/fb_tools/socket_obj/__init__.py:398
+#: src/fb_tools/socket_obj/__init__.py:289
 msgid "Closing socket ..."
 msgstr "Schließe Sockel …"
 
-#: src/fb_tools/socket_obj/__init__.py:419
+#: src/fb_tools/socket_obj/__init__.py:310
 msgid "Resetting socket connection ..."
 msgstr "Setze Sockel-Verbindung zurück …"
 
-#: src/fb_tools/socket_obj/__init__.py:437
+#: src/fb_tools/socket_obj/__init__.py:328
 msgid "Cannot send message to the receipient, because the socket connection is interrupted."
 msgstr "Kann die Nachricht nicht zum Empfänger senden, da die Sockel-Verbindung unterbrochen wurde."
 
-#: src/fb_tools/socket_obj/__init__.py:450
+#: src/fb_tools/socket_obj/__init__.py:341
 msgid "Cannot send message to the receipient, because the socket connection is closed."
 msgstr "Kann die Nachricht nicht zum Empfänger senden, da die Sockel-Verbindung geschlossen wurde."
 
-#: src/fb_tools/socket_obj/__init__.py:457
+#: src/fb_tools/socket_obj/__init__.py:348
 #, python-brace-format
 msgid "Sending {!r} to socket."
 msgstr "Sende {!r} zum Sockel."
 
-#: src/fb_tools/socket_obj/__init__.py:471
+#: src/fb_tools/socket_obj/__init__.py:362
 msgid "Cannot accept connection, socket is not bonded."
 msgstr "Kann die Verbindung nicht accepten, da der Sockel nich gebunden ist."
 
-#: src/fb_tools/socket_obj/__init__.py:475
+#: src/fb_tools/socket_obj/__init__.py:366
 msgid "Accept a connection ..."
 msgstr "Accepte Verbindung …"
 
-#: src/fb_tools/socket_obj/__init__.py:482
+#: src/fb_tools/socket_obj/__init__.py:373
 #, python-brace-format
 msgid "Got a request from {!r}."
 msgstr "Habe einen Request von {!r} erhalten."
 
-#: src/fb_tools/socket_obj/__init__.py:484
+#: src/fb_tools/socket_obj/__init__.py:375
 msgid "Got a request from somewhere on the system."
 msgstr "Habe einen Request von irgendwo aus dem System erhalten."
 
-#: src/fb_tools/socket_obj/__init__.py:504
+#: src/fb_tools/socket_obj/__init__.py:395
 msgid "Trying to get data ..."
 msgstr "Versuche die Daten zu bekommen …"
 
-#: src/fb_tools/socket_obj/__init__.py:513
+#: src/fb_tools/socket_obj/__init__.py:404
 #, python-brace-format
 msgid "Got data: {!r}."
 msgstr "Erhaltene Daten: {!r}"
 
-#: src/fb_tools/socket_obj/__init__.py:518
+#: src/fb_tools/socket_obj/__init__.py:409
 msgid "Got EOF, counterpart has interrupted ..."
 msgstr "Habe EOF erhalten, die Gegnstelle hat unterbrochen …"
 
-#: src/fb_tools/socket_obj/__init__.py:548
+#: src/fb_tools/socket_obj/__init__.py:439
 msgid "Socket has data."
 msgstr "Der Sockel hat Daten."
 
-#: src/fb_tools/socket_obj/__init__.py:560
+#: src/fb_tools/socket_obj/__init__.py:451
 msgid "Socket has no data."
 msgstr "Der Sockel hat keine Daten."
 
-#: src/fb_tools/socket_obj/__init__.py:566
+#: src/fb_tools/socket_obj/__init__.py:457
 msgid "Get input buffer ..."
 msgstr "Eingabepuffer erhalten …"
 
-#: src/fb_tools/socket_obj/__init__.py:570
+#: src/fb_tools/socket_obj/__init__.py:461
 #, python-brace-format
 msgid "Current input buffer: {!r}"
 msgstr "Aktueller Eingabepuffer: {!r}"
 
-#: src/fb_tools/socket_obj/__init__.py:611
+#: src/fb_tools/socket_obj/__init__.py:502
 #, python-brace-format
 msgid "Performing input buffer {!r}"
 msgstr "Verarbeite Eingabepuffer {!r}"
 
-#: src/fb_tools/socket_obj/__init__.py:621
+#: src/fb_tools/socket_obj/__init__.py:512
 #, python-brace-format
 msgid "Got a line: {!r}"
 msgstr "Erhaltene Zeile: {!r}"
 
-#: src/fb_tools/socket_obj/__init__.py:623
+#: src/fb_tools/socket_obj/__init__.py:514
 #, python-brace-format
 msgid "Current input buffer after read_line(): {!r}"
 msgstr "Aktueller Eingabepuffer nach read_line(): {!r}"
 
-#: src/fb_tools/socket_obj/__init__.py:660
+#: src/fb_tools/socket_obj/__init__.py:551
 #, python-brace-format
 msgid "Opened the {cls} {name} ..."
 msgstr "{cls} {name} geöffnet …"
 
-#: src/fb_tools/socket_obj/__init__.py:669
+#: src/fb_tools/socket_obj/__init__.py:560
 #, python-brace-format
 msgid "Closing the {cls} {name} ..."
 msgstr "Schließe {cls} {name} …"
