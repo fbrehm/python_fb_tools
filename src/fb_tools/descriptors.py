@@ -695,20 +695,31 @@ class StringArrayDescriptor(BaseDescriptor):
     # -------------------------------------------------------------------------
     def __init__(
         self,
+        name,
+        default_value=None,
+        maybe_none=False,
+        readonly=False,
         **kwargs,
     ):
         """Initialize the StringDescriptor descriptor."""
+        if default_value is None:
+            default_value = []
         self._array_params = {}
-        parent_params = {}
+        parent_params = {
+            "name": name,
+            "default_value": default_value,
+            "maybe_none": maybe_none,
+            "readonly": readonly,
+        }
         for param in kwargs.keys():
             value = kwargs[param]
             if param in self.class_params:
                 self._array_params[param] = value
             else:
-                parent_params[param] = value
-
-        if "default_value" not in parent_params:
-            parent_params["default_value"] = []
+                msg = _("Unknown parameter {p!r} givin on init af a {c}.").format(
+                    p=param, c=self.__class__.__name__
+                )
+                raise AttributeError(msg)
 
         super(StringArrayDescriptor, self).__init__(**parent_params)
 

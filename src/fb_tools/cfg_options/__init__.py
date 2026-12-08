@@ -19,13 +19,14 @@ from abc import ABCMeta, abstractmethod
 from six import add_metaclass
 
 # Own modules
+from ..descriptors import BaseDescriptor
 from ..obj import FbGenericBaseObject
 from ..xlate import XLATOR
 
 # from ..common import is_sequence, pp, to_bool, to_str
 # from ..xlate import XLATOR, format_list
 
-__version__ = "0.2.2"
+__version__ = "0.2.3"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -96,9 +97,8 @@ class BaseConfigOptions(FbGenericBaseObject):
 
         for attr_name in cls.__dict__:
             attr_class = cls.__dict__[attr_name].__class__.__name__
-            if attr_class != "property":
-                continue
-            props.add(attr_name)
+            if attr_class == "property" or isinstance(cls.__dict__[attr_name], BaseDescriptor):
+                props.add(attr_name)
 
         return props
 
@@ -178,4 +178,4 @@ if __name__ == "__main__":
 
 # =============================================================================
 
-# vim: tabstop=4 expandtab shiftwidth=4 softtabstop=4
+# vim: tabstop=4 expandtab shiftwidth=4 softtabstop=4 list

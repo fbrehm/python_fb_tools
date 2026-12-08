@@ -15,10 +15,11 @@ import logging
 
 # Own modules
 from . import BaseConfigOptions
-from ..common import to_bool
+from ..descriptors import BooleanDescriptor
+from ..descriptors import IntegerDescriptor
 from ..xlate import XLATOR
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -30,15 +31,17 @@ class ConfigOptionsHJson(BaseConfigOptions):
 
     _argparse_prefix = "hjson"
 
+    # Default values for the particular options
     _defaults = {}
     _defaults["ensure_ascii"] = False
     _defaults["indent"] = None
     _defaults["sort_keys"] = False
 
+    # Argparse help texts for the particular options
     _doc = {}
     _doc["ensure_ascii"] = _(
         "Ensure, the {} output is guaranteed to have all non-ASCII characters escaped."
-    ).format("JSON")
+    ).format("HJSON")
     _doc["indent"] = _(
         "The indention of the {} output. If given an positive integer value, these "
         "number of spaces are indented. I given '0', a negative integer or an empty "
@@ -48,44 +51,12 @@ class ConfigOptionsHJson(BaseConfigOptions):
     ).format("HJSON")
     _doc["sort_keys"] = _("Dictionaries will be outputted sorted by key.")
 
-    # -------------------------------------------------------------------------
-    @property
-    def ensure_ascii(self):
-        """Indicate, the JSON output is guaranteed to have all non-ASCII characters escaped."""
-        return self._ensure_ascii
-
-    @ensure_ascii.setter
-    def ensure_ascii(self, value):
-        self._ensure_ascii = to_bool(value)
-
-    # -------------------------------------------------------------------------
-    @property
-    def indent(self):
-        """Return the indention of the JSON output."""
-        return self._indent
-
-    @indent.setter
-    def indent(self, value):
-        if value is None:
-            self._indent = None
-            return
-        try:
-            indent_int = int(value)
-            self._indent = indent_int
-        except ValueError:
-            pass
-
-        self._indent = str(value)
-
-    # -------------------------------------------------------------------------
-    @property
-    def sort_keys(self):
-        """Sort dictionaries by key on generating JSON output."""
-        return self._sort_keys
-
-    @sort_keys.setter
-    def sort_keys(self, value):
-        self._sort_keys = to_bool(value)
+    # Descriptors for the particular options
+    ensure_ascii = BooleanDescriptor(name="ensure_ascii", default_value=_defaults["ensure_ascii"])
+    indent = IntegerDescriptor(
+        name="indent", lower_limit=0, maybe_none=True, default_value=_defaults["indent"]
+    )
+    sort_keys = BooleanDescriptor(name="sort_keys", default_value=_defaults["sort_keys"])
 
     # -------------------------------------------------------------------------
     def __repr__(self):

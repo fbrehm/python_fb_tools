@@ -25,20 +25,20 @@ MAX_TERM_WIDTH = 4000
 # Minimal indention of configuration files
 MIN_INDENT = 2
 # Maximal indention of configuration files
-MAX_INDENT = 12
+MAX_INDENT = 10
 
 PROJECT_NAME = "fb-tools"
 
 VALID_DECODE_ERROR_HANDLERS = (
-    'strict',
-    'ignore',
-    'replace',
-    'backslashreplace',
-    'surrogateescape'
+    "strict",
+    "ignore",
+    "replace",
+    "backslashreplace",
+    "surrogateescape",
 )
 
-VALID_ENCODE_ERROR_HANDLERS = VALID_DECODE_ERROR_HANDLERS[:] + ('xmlcharrefreplace', 'namereplace')
-DEFAULT_CODING_ERROR_HANDLER = 'strict'
+VALID_ENCODE_ERROR_HANDLERS = VALID_DECODE_ERROR_HANDLERS[:] + ("xmlcharrefreplace", "namereplace")
+DEFAULT_CODING_ERROR_HANDLER = "strict"
 
 # Own modules
 

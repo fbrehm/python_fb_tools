@@ -15,9 +15,10 @@ import logging
 
 # Own modules
 from . import BaseConfigOptions
+from ..descriptors import IntegerDescriptor
 from ..xlate import XLATOR
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -29,29 +30,18 @@ class ConfigOptionsToml(BaseConfigOptions):
 
     _argparse_prefix = "toml"
 
+    # Default values for the particular options
     _defaults = {}
     _defaults["indent"] = 4
 
+    # Argparse help texts for the particular options
     _doc = {}
     _doc["indent"] = _("The indention of toml output. It takes a non negative number.")
 
-    # -------------------------------------------------------------------------
-    @property
-    def indent(self):
-        """Return the indention of the toml output."""
-        return self._indent
-
-    @indent.setter
-    def indent(self, value):
-        if value is None:
-            self._indent = self._defaults["indent"]
-            return
-        indent = int(value)
-        if indent < 0:
-            raise ValueError(
-                _("Toml indent takes a non negative number, {} was given.").format(indent)
-            )
-        self._indent = indent
+    # Descriptors for the particular options
+    indent = IntegerDescriptor(
+        name="indent", lower_limit=0, maybe_none=True, default_value=_defaults["indent"]
+    )
 
     # -------------------------------------------------------------------------
     def __repr__(self):
