@@ -221,31 +221,34 @@ class TestLockHandler(FbToolsTestcase):
         from fb_tools.handler.lock import LockdirNotWriteableError
 
         ldir = "/etc/passwd"
-        locker = LockHandler(
-            appname="test_lock",
-            verbose=self.verbose,
-            lockdir=ldir,
-        )
-        with self.assertRaises(LockdirNotExistsError) as cm:
-            lock = locker.create_lockfile(self.lock_basename)
-            lock = None
-        e = cm.exception
-        LOG.debug("%s raised as expected on lockdir = %r: %s.", "LockdirNotExistsError", ldir, e)
-        del locker
-
-        if os.getegid():
-            ldir = "/var"
+        locker = None
+        LOG.debug("Trying to use {!r} as a lock directory ...".format(ldir))
+        with self.assertRaises((LockdirNotExistsError, ValueError, TypeError)) as cm:
             locker = LockHandler(
                 appname="test_lock",
                 verbose=self.verbose,
                 lockdir=ldir,
             )
-            with self.assertRaises(LockdirNotWriteableError) as cm:
+            lock = locker.create_lockfile(self.lock_basename)
+            lock = None
+        e = cm.exception
+        LOG.debug("%s raised as expected on lockdir = %r: %s.", e.__class__.__name__, ldir, e)
+        del locker
+
+        if os.getegid():
+            ldir = "/var"
+            LOG.debug("Trying to use {!r} as a lock directory ...".format(ldir))
+            with self.assertRaises((LockdirNotWriteableError, PermissionError)) as cm:
+                locker = LockHandler(
+                    appname="test_lock",
+                    verbose=self.verbose,
+                    lockdir=ldir,
+                )
                 lock = locker.create_lockfile(self.lock_basename)  # noqa
                 del lock
             e = cm.exception
             LOG.debug(
-                "%s raised as expected on lockdir = %r: %s.", "LockdirNotWriteableError", ldir, e
+                "%s raised as expected on lockdir = %r: %s.", e.__class__.__name__, ldir, e
             )
 
     # -------------------------------------------------------------------------

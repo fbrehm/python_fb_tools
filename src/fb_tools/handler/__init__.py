@@ -37,12 +37,13 @@ import pytz
 import six
 
 # Own modules
-from ..common import to_bool
+from ..descriptors import BooleanDescriptor
+from ..descriptors import PathDescriptor
 from ..errors import HandlerError
 from ..handling_obj import CompletedProcess, HandlingObject
 from ..xlate import XLATOR
 
-__version__ = "2.0.6"
+__version__ = "2.1.0"
 LOG = logging.getLogger(__name__)
 
 CHOWN_CMD = pathlib.Path("/bin/chown")
@@ -72,14 +73,16 @@ class BaseHandler(HandlingObject):
     tz = LOCALTZ
     tz_name = babel.dates.get_timezone_name(tz, width="long", locale=default_locale)
 
+    # Descriptors
+    chown_cmd = PathDescriptor(name="chown_cmd", default_value=CHOWN_CMD)
+    echo_cmd = PathDescriptor(name="echo_cmd", default_value=ECHO_CMD)
+    sudo_cmd = PathDescriptor(name="sudo_cmd", default_value=SUDO_CMD)
+    sudo = BooleanDescriptor(name="sudo", default_value=False)
+
     # -------------------------------------------------------------------------
     def __init__(self, version=__version__, sudo=False, initialized=None, *args, **kwargs):
         """Construct the object."""
-        self._chown_cmd = CHOWN_CMD
-        self._echo_cmd = ECHO_CMD
-        self._sudo_cmd = SUDO_CMD
-
-        self._sudo = False
+        self.sudo = False
 
         super(BaseHandler, self).__init__(
             *args,
@@ -88,42 +91,14 @@ class BaseHandler(HandlingObject):
             **kwargs,
         )
 
-        self._chown_cmd = self.get_command("chown")
-        self._echo_cmd = self.get_command("echo")
-        self._sudo_cmd = self.get_command("sudo")
+        self.chown_cmd = self.get_command("chown")
+        self.echo_cmd = self.get_command("echo")
+        self.sudo_cmd = self.get_command("sudo")
 
         self.sudo = sudo
 
         if initialized:
             self.initialized = True
-
-    # -----------------------------------------------------------
-    @property
-    def chown_cmd(self):
-        """Return the absolute path to the OS command 'chown'."""
-        return self._chown_cmd
-
-    # -----------------------------------------------------------
-    @property
-    def echo_cmd(self):
-        """Set the absolute path to the OS command 'echo'."""
-        return self._echo_cmd
-
-    # -----------------------------------------------------------
-    @property
-    def sudo_cmd(self):
-        """Return the absolute path to the OS command 'sudo'."""
-        return self._sudo_cmd
-
-    # -----------------------------------------------------------
-    @property
-    def sudo(self):
-        """Return, whiether the command should be executed by sudo by default."""
-        return self._sudo
-
-    @sudo.setter
-    def sudo(self, value):
-        self._sudo = to_bool(value)
 
     # -------------------------------------------------------------------------
     def as_dict(self, short=True):

@@ -791,9 +791,10 @@ class EncodingDescriptor(BaseDescriptor):
         encoder = codecs.lookup(val)
         return encoder.name
 
+
 # =============================================================================
 class DatetimeDescriptor(BaseDescriptor):
-    """Descriptor for a datetime attribute,"""
+    """Descriptor for a datetime attribute."""
 
     # -------------------------------------------------------------------------
     def __init__(self, default_value=DEFAULT_DATETIME, **kwargs):
@@ -816,6 +817,7 @@ class DatetimeDescriptor(BaseDescriptor):
             raise TypeError(msg)
 
         return val
+
 
 # =============================================================================
 if __name__ == "__main__":

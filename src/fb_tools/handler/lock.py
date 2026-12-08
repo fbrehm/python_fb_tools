@@ -32,11 +32,17 @@ from six import reraise
 # Own modules
 from . import BaseHandler
 from ..common import to_utf8
+from ..descriptors import BooleanDescriptor
+from ..descriptors import DatetimeDescriptor
+from ..descriptors import FloatDescriptor
+from ..descriptors import IntegerDescriptor
+from ..descriptors import PathDescriptor
+from ..descriptors import StringDescriptor
 from ..errors import CouldntOccupyLockfileError, HandlerError
 from ..obj import FbBaseObject
 from ..xlate import XLATOR
 
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 
 LOG = logging.getLogger(__name__)
 
@@ -149,6 +155,17 @@ class LockObject(FbBaseObject):
 
     """
 
+    # Descriptors
+    lockfile = PathDescriptor(name="lockfile", maybe_none=True, default_value=None)
+    ctime = DatetimeDescriptor(name="ctime", maybe_none=True, default_value=None)
+    mtime = DatetimeDescriptor(name="mtime", maybe_none=True, default_value=None)
+    fcontent = StringDescriptor(name="fcontent", maybe_none=True, default_value=None)
+    fd = IntegerDescriptor(name="fd", maybe_none=True, default_value=None)
+
+    simulate = BooleanDescriptor(name="simulate", default_value=False)
+    autoremove = BooleanDescriptor(name="autoremove", default_value=False)
+    silent = BooleanDescriptor(name="silent", default_value=False)
+
     # -------------------------------------------------------------------------
     def __init__(
         self,
@@ -200,9 +217,9 @@ class LockObject(FbBaseObject):
             **kwargs,
         )
 
-        self._simulate = bool(simulate)
-        self._autoremove = bool(autoremove)
-        self._silent = bool(silent)
+        self.simulate = simulate
+        self.autoremove = autoremove
+        self.silent = silent
 
         if not lockfile:
             raise LockObjectError(_("No lockfile given on init of a LockObject object."))
@@ -225,98 +242,39 @@ class LockObject(FbBaseObject):
                 )
 
         if fd is not None:
-            self._fd = fd
+            self.fd = fd
 
-        self._lockfile = lfile.resolve()
+        self.lockfile = lfile.resolve()
 
-        self._fcontent = None
         if fcontent is not None:
-            self._fcontent = str(fcontent)
+            self.fcontent = fcontent
 
-        self._ctime = ctime
-        self._mtime = mtime
+        self.ctime = ctime
+        self.mtime = mtime
 
-        # Detecting self._ctime and self._mtime from filestat of the lockfile
+        # Detecting self.ctime and self.mtime from filestat of the lockfile
         if not self.ctime or not self.mtime:
             if lfile.exists():
                 fstat = self.stat()
                 if not self.ctime:
-                    self._ctime = utcfromtimestamp(fstat.st_ctime)
+                    self.ctime = utcfromtimestamp(fstat.st_ctime)
                 if not self.mtime:
-                    self._mtime = utcfromtimestamp(fstat.st_mtime)
+                    self.mtime = utcfromtimestamp(fstat.st_mtime)
             else:
                 if not self.ctime:
-                    self._ctime = datetime.datetime.utcnow()
+                    self.ctime = datetime.datetime.utcnow()
                 if not self.mtime:
-                    self._mtime = datetime.datetime.utcnow()
+                    self.mtime = datetime.datetime.utcnow()
 
         self.initialized = True
 
     # -----------------------------------------------------------
     @property
-    def lockfile(self):
-        """Return the file, which represents the lock."""
-        return self._lockfile
-
-    # -----------------------------------------------------------
-    @property
     def lockdir(self):
         """Return the parent directory of the lockfile."""
+        if self.lockfile is None:
+            return None
         return self.lockfile.parent
-
-    # -----------------------------------------------------------
-    @property
-    def ctime(self):
-        """Return the creation time of the lockfile."""
-        return self._ctime
-
-    # -----------------------------------------------------------
-    @property
-    def mtime(self):
-        """Return the last modification time of the lockfile."""
-        return self._mtime
-
-    # -----------------------------------------------------------
-    @property
-    def fcontent(self):
-        """Return the content of the lockfile."""
-        return self._fcontent
-
-    # -----------------------------------------------------------
-    @property
-    def fd(self):
-        """Return the numeric file descriptor of the lockfile."""
-        return self._fd
-
-    # -----------------------------------------------------------
-    @property
-    def simulate(self):
-        """Do not execute actions, only display them."""
-        return self._simulate
-
-    @simulate.setter
-    def simulate(self, value):
-        self._simulate = bool(value)
-
-    # -----------------------------------------------------------
-    @property
-    def autoremove(self):
-        """Remove the lockfile on deleting the current object."""
-        return self._autoremove
-
-    @autoremove.setter
-    def autoremove(self, value):
-        self._autoremove = bool(value)
-
-    # -----------------------------------------------------------
-    @property
-    def silent(self):
-        """Remove silently the lockfile (except on verbose level >= 2)."""
-        return self._silent
-
-    @silent.setter
-    def silent(self, value):
-        self._silent = bool(value)
 
     # -------------------------------------------------------------------------
     def as_dict(self, short=True):
@@ -422,7 +380,7 @@ class LockObject(FbBaseObject):
         if not self.simulate:
             os.utime(str(self.lockfile), None)
 
-        self._mtime = utcfromtimestamp(self.stat().st_mtime)
+        self.mtime = utcfromtimestamp(self.stat().st_mtime)
 
 
 # =============================================================================
@@ -432,6 +390,46 @@ class LockHandler(BaseHandler):
     Handler class with additional properties and methods to create,
     check and remove lock files.
     """
+
+    # Descriptors
+    lockdir = PathDescriptor(
+        name="lockdir",
+        maybe_none=True,
+        must_exists=True,
+        filetype="dir",
+        readable=True,
+        writeable=True,
+        default_value=None,
+    )
+    lockretry_delay_start = FloatDescriptor(
+        name="lockretry_delay_start",
+        lower_limit=0,
+        include_lower_limit=False,
+        default_value=DEFAULT_LOCKRETRY_DELAY_START,
+    )
+    lockretry_delay_increase = FloatDescriptor(
+        name="lockretry_delay_increase",
+        lower_limit=0,
+        include_lower_limit=False,
+        default_value=DEFAULT_LOCKRETRY_DELAY_INCREASE,
+    )
+    lockretry_max_delay = FloatDescriptor(
+        name="lockretry_max_delay",
+        lower_limit=0,
+        include_lower_limit=False,
+        default_value=DEFAULT_LOCKRETRY_MAX_DELAY,
+    )
+    max_lockfile_age = FloatDescriptor(
+        name="max_lockfile_age",
+        lower_limit=0,
+        include_lower_limit=False,
+        default_value=DEFAULT_MAX_LOCKFILE_AGE,
+    )
+    silent = BooleanDescriptor(name="silent", default_value=False)
+    stay_opened = BooleanDescriptor(name="stay_opened", default_value=True)
+    locking_use_pid = BooleanDescriptor(
+        name="locking_use_pid", default_value=DEFAULT_LOCKING_USE_PID
+    )
 
     # -------------------------------------------------------------------------
     def __init__(
@@ -486,8 +484,13 @@ class LockHandler(BaseHandler):
         @return: None
 
         """
-        self._stay_opened = bool(stay_opened)
-        self._silent = bool(silent)
+        self.silent = silent
+        self.stay_opened = stay_opened
+        self.locking_use_pid = locking_use_pid
+        self.lockretry_delay_start = lockretry_delay_start
+        self.lockretry_delay_increase = lockretry_delay_increase
+        self.lockretry_max_delay = lockretry_max_delay
+        self.max_lockfile_age = max_lockfile_age
 
         super(LockHandler, self).__init__(
             *args,
@@ -496,169 +499,9 @@ class LockHandler(BaseHandler):
             **kwargs,
         )
 
-        self._lockdir = None
         if lockdir is not None:
             self.lockdir = lockdir
-
-        self._lockretry_delay_start = DEFAULT_LOCKRETRY_DELAY_START
-        self.lockretry_delay_start = lockretry_delay_start
-
-        self._lockretry_delay_increase = DEFAULT_LOCKRETRY_DELAY_INCREASE
-        self.lockretry_delay_increase = lockretry_delay_increase
-
-        self._lockretry_max_delay = DEFAULT_LOCKRETRY_MAX_DELAY
-        self.lockretry_max_delay = lockretry_max_delay
-
-        self._max_lockfile_age = DEFAULT_MAX_LOCKFILE_AGE
-        self.max_lockfile_age = max_lockfile_age
-
-        self._locking_use_pid = DEFAULT_LOCKING_USE_PID
-        self.locking_use_pid = locking_use_pid
-
-    # -----------------------------------------------------------
-    @property
-    def lockdir(self):
-        """Return the directory for searching and creating the lockfiles."""
-        if self._lockdir:
-            return self._lockdir
-        return self.base_dir
-
-    @lockdir.setter
-    def lockdir(self, value):
-        if not value:
-            self._lockdir = None
-            return
-
-        ldir = Path(value)
-        if not ldir.is_absolute():
-            ldir = self.base_dir / ldir
-
-        self._lockdir = ldir.resolve()
-
-    # -----------------------------------------------------------
-    @property
-    def lockretry_delay_start(self):
-        """Return the first delay in seconds after an unsuccessful lockfile creation."""
-        return self._lockretry_delay_start
-
-    @lockretry_delay_start.setter
-    def lockretry_delay_start(self, value):
-        if not isinstance(value, Number):
-            msg = _("Value {val!r} for {what} is not a Number.").format(
-                val=value, what="lockretry_delay_start"
-            )
-            raise LockHandlerError(msg)
-
-        if value <= 0:
-            msg = _("The value for {what} must be greater than zero (is {val!r}).").format(
-                val=value, what="lockretry_delay_start"
-            )
-            raise LockHandlerError(msg)
-
-        self._lockretry_delay_start = value
-
-    # -----------------------------------------------------------
-    @property
-    def lockretry_delay_increase(self):
-        """Return the seconds to increase the delay in every wait cycle."""
-        return self._lockretry_delay_increase
-
-    @lockretry_delay_increase.setter
-    def lockretry_delay_increase(self, value):
-        if not isinstance(value, Number):
-            msg = _("Value {val!r} for {what} is not a Number.").format(
-                val=value, what="lockretry_delay_increase"
-            )
-            raise LockHandlerError(msg)
-
-        if value < 0:
-            msg = _("The value for {what} must be greater than zero (is {val!r}).").format(
-                val=value, what="lockretry_delay_increase"
-            )
-            raise LockHandlerError(msg)
-
-        self._lockretry_delay_increase = value
-
-    # -----------------------------------------------------------
-    @property
-    def lockretry_max_delay(self):
-        """Return ttotal maximum delay in seconds for trying to create a lockfile."""
-        return self._lockretry_max_delay
-
-    @lockretry_max_delay.setter
-    def lockretry_max_delay(self, value):
-        if not isinstance(value, Number):
-            msg = _("Value {val!r} for {what} is not a Number.").format(
-                val=value, what="lockretry_max_delay"
-            )
-            raise LockHandlerError(msg)
-
-        if value <= 0:
-            msg = _("The value for {what} must be greater than zero (is {val!r}).").format(
-                val=value, what="lockretry_max_delay"
-            )
-            raise LockHandlerError(msg)
-
-        self._lockretry_max_delay = value
-
-    # -----------------------------------------------------------
-    @property
-    def max_lockfile_age(self):
-        """Return the maximum age of the lockfile (in seconds).
-
-        The maximum age of the lockfile (in seconds), for the existing lockfile
-        is valid (if locking_use_pid is False).
-        """
-        return self._max_lockfile_age
-
-    @max_lockfile_age.setter
-    def max_lockfile_age(self, value):
-        if not isinstance(value, Number):
-            msg = _("Value {val!r} for {what} is not a Number.").format(
-                val=value, what="max_lockfile_age"
-            )
-            raise LockHandlerError(msg)
-
-        if value <= 0:
-            msg = _("The value for {what} must be greater than zero (is {val!r}).").format(
-                val=value, what="max_lockfile_age"
-            )
-            raise LockHandlerError(msg)
-
-        self._max_lockfile_age = value
-
-    # -----------------------------------------------------------
-    @property
-    def locking_use_pid(self):
-        """Write the PID of creating process into the fresh created lockfile."""
-        return self._locking_use_pid
-
-    @locking_use_pid.setter
-    def locking_use_pid(self, value):
-        self._locking_use_pid = bool(value)
-
-    # -----------------------------------------------------------
-    @property
-    def stay_opened(self):
-        """Return, whether the the lockfile should stay opened after creation.
-
-        If yes, then it will be closed on deleting the LockObject.
-        """
-        return self._stay_opened
-
-    @stay_opened.setter
-    def stay_opened(self, value):
-        self._stay_opened = bool(value)
-
-    # -----------------------------------------------------------
-    @property
-    def silent(self):
-        """Create and remove silently the lockfile (except on verbose level >= 2)."""
-        return self._silent
-
-    @silent.setter
-    def silent(self, value):
-        self._silent = bool(value)
+            self.lockdir = self.lockdir.resolve()
 
     # -------------------------------------------------------------------------
     def as_dict(self, short=True):
@@ -1291,4 +1134,4 @@ if __name__ == "__main__":
 
 # =============================================================================
 
-# vim: tabstop=4 expandtab shiftwidth=4 softtabstop=4
+# vim: tabstop=4 expandtab shiftwidth=4 softtabstop=4 list
