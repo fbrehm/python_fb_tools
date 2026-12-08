@@ -24,7 +24,7 @@ from ..common import pp
 from ..errors import GenericSocketError
 from ..xlate import XLATOR
 
-__version__ = "0.5.0"
+__version__ = "0.5.1"
 
 LOG = logging.getLogger(__name__)
 
@@ -394,7 +394,7 @@ class TcpSocket(GenericSocket):
             msg = can_not_connect_msg.format(addr=self.address, p=self.port, n=last_err_msg)
             raise CouldNotOpenTcpSocketError(msg)
 
-        self._connected = True
+        self.connected = True
         self.fileno = self.sock.fileno()
         self._used_addr_family = family
         self._used_socket_type = socktype
@@ -495,7 +495,7 @@ class TcpSocket(GenericSocket):
             msg = can_not_bind_msg.format(**msg_args) + " " + str(last_err_msg)
             raise CouldNotOpenTcpSocketError(msg)
 
-        self._bonded = True
+        self.bonded = True
         self.fileno = self.sock.fileno()
         self._used_addr_family = family
         self._used_socket_type = socktype

@@ -27,12 +27,15 @@ from .. import MAX_TIMEOUT
 from ..common import RE_FIRST_LINE
 from ..common import to_bytes
 from ..common import to_str
+from ..descriptors import BooleanDescriptor
+from ..descriptors import FloatDescriptor
+from ..descriptors import IntegerDescriptor
 from ..errors import FunctionNotImplementedError
 from ..errors import GenericSocketError
 from ..handling_obj import HandlingObject
 from ..xlate import XLATOR
 
-__version__ = "0.8.2"
+__version__ = "0.9.0"
 
 LOG = logging.getLogger(__name__)
 
@@ -88,22 +91,58 @@ class GenericSocket(HandlingObject):
     """
 
     default_timeout = DEFAULT_SOCKET_TIMEOUT
+    max_timeout = MAX_TIMEOUT
     default_request_queue_size = DEFAULT_REQUEST_QUEUE_SIZE
     max_request_queue_size = MAX_REQUEST_QUEUE_SIZE
     default_buffer_size = DEFAULT_BUFFER_SIZE
     min_buffer_size = MIN_BUFFER_SIZE
     max_buffer_size = MAX_BUFFER_SIZE
     default_polling_interval = DEFAULT_POLLING_INTERVAL
+    max_polling_interval = MAX_POLLING_INTERVAL
+
+    # Descriptors
+    timeout = FloatDescriptor(
+        name="timeout",
+        lower_limit=0,
+        include_lower_limit=False,
+        upper_limit=max_timeout,
+        include_upper_limit=True,
+        default_value=DEFAULT_SOCKET_TIMEOUT,
+    )
+    request_queue_size = IntegerDescriptor(
+        name="request_queue_size",
+        lower_limit=0,
+        upper_limit=max_request_queue_size,
+        default_value=default_request_queue_size,
+    )
+    buffer_size = IntegerDescriptor(
+        name="buffer_size",
+        lower_limit=min_buffer_size,
+        upper_limit=max_buffer_size,
+        blocksize=512,
+        default_value=default_buffer_size,
+    )
+    polling_interval = FloatDescriptor(
+        name="polling_interval",
+        lower_limit=0,
+        include_lower_limit=False,
+        upper_limit=max_polling_interval,
+        include_upper_limit=True,
+        default_value=default_polling_interval,
+    )
+    fileno = IntegerDescriptor(name="fileno", maybe_none=True, default_value=None)
+    connected = BooleanDescriptor(name="connected", default_value=False)
+    bonded = BooleanDescriptor(name="bonded", default_value=False)
 
     # -------------------------------------------------------------------------
     @abstractmethod
     def __init__(
         self,
         version=__version__,
-        timeout=None,
-        request_queue_size=None,
-        buffer_size=None,
-        polling_interval=None,
+        timeout=DEFAULT_SOCKET_TIMEOUT,
+        request_queue_size=DEFAULT_REQUEST_QUEUE_SIZE,
+        buffer_size=DEFAULT_BUFFER_SIZE,
+        polling_interval=DEFAULT_POLLING_INTERVAL,
         *args,
         **kwargs,
     ):
@@ -146,13 +185,14 @@ class GenericSocket(HandlingObject):
 
         @return: None
         """
-        self._timeout = self.default_timeout
-        self._request_queue_size = self.default_request_queue_size
-        self._buffer_size = self.default_buffer_size
-        self._bonded = False
-        self._connected = False
-        self._fileno = None
-        self._polling_interval = self.default_polling_interval
+        self.timeout = timeout
+        self.request_queue_size = request_queue_size
+        self.buffer_size = buffer_size
+        self.polling_interval = polling_interval
+
+        self.fileno = None
+        self.connected = False
+        self.bonded = False
 
         self._input_buffer = ""
         """
@@ -184,156 +224,7 @@ class GenericSocket(HandlingObject):
             **kwargs,
         )
 
-        if timeout:
-            self.timeout = timeout
-
-        self.request_queue_size = request_queue_size
-        self.buffer_size = buffer_size
-        self.polling_interval = polling_interval
-
         self._input_buffer = bytes("", self.encoding)
-
-    # -----------------------------------------------------------
-    @property
-    def timeout(self):
-        """Return the timeout in seconds for all opening and IO operations."""
-        return self._timeout
-
-    @timeout.setter
-    def timeout(self, value):
-        if value is None:
-            self._timeout = self.default_timeout
-            return
-
-        v = float(value)
-        if v <= 0:
-            msg = _("A timeout for a socket operation may not be equal or less then zero.")
-            msg += " " + _("Given: {!r}").format(value)
-            raise ValueError(msg)
-
-        if v > MAX_TIMEOUT:
-            msg = _("The timeout for a socket operation must be less or equal to {}.").format(
-                MAX_TIMEOUT
-            )
-            msg += " " + _("Given: {!r}").format(value)
-            raise ValueError(msg)
-
-        self._timeout = v
-
-    # -----------------------------------------------------------
-    @property
-    def fileno(self):
-        """Return the file number of the socket after binding or connecting."""
-        return self._fileno
-
-    @fileno.setter
-    def fileno(self, value):
-        if value is None:
-            self._fileno = None
-        else:
-            self._fileno = int(value)
-
-    # -----------------------------------------------------------
-    @property
-    def connected(self):
-        """Get a flag indicating, that the application is connected to the UNIX socket."""
-        return self._connected
-
-    # -----------------------------------------------------------
-    @property
-    def bonded(self):
-        """Get a flag indicating, that the socket is bonded for listening."""
-        return self._bonded
-
-    # -----------------------------------------------------------
-    @property
-    def request_queue_size(self):
-        """Return the maximum number of queued connections."""
-        return self._request_queue_size
-
-    @request_queue_size.setter
-    def request_queue_size(self, value):
-        if value is None:
-            self._request_queue_size = self.default_request_queue_size
-            return
-
-        v = int(value)
-
-        if v < 0:
-            msg = _("The request queue size must be at least a non nagetive value.")
-            msg += " " + _("Given: {!r}").format(value)
-            raise ValueError(msg)
-
-        if v > self.max_request_queue_size:
-            msg = _("The request queue size must be less or equal to {}.").format(
-                self.max_request_queue_size
-            )
-            msg += " " + _("Given: {!r}").format(value)
-            raise ValueError(msg)
-
-        self._request_queue_size = v
-
-    # -----------------------------------------------------------
-    @property
-    def buffer_size(self):
-        """Return the size of the buffer for receiving data from sockets."""
-        return self._buffer_size
-
-    @buffer_size.setter
-    def buffer_size(self, value):
-        if value is None:
-            self._buffer_size = self.default_buffer_size
-            return
-
-        v = int(value)
-
-        if v < self.min_buffer_size:
-            msg = _("The buffer size must be at least {} bytes.").format(self.min_buffer_size)
-            msg += " " + _("Given: {!r}").format(value)
-            raise ValueError(msg)
-
-        if v > self.max_buffer_size:
-            msg = _("The buffer size must be less or equal to {} bytes.").format(
-                self.max_buffer_size
-            )
-            msg += " " + _("Given: {!r}").format(value)
-            raise ValueError(msg)
-
-        mod = v % 512
-        if mod:
-            msg = _("The buffer size must be a multiple of 512 bytes.")
-            msg += " " + _("Given: {!r}").format(value)
-            raise ValueError(msg)
-
-        self._buffer_size = v
-
-    # -----------------------------------------------------------
-    @property
-    def polling_interval(self):
-        """Return the interval in seconds between polling attempts from socket."""
-        return self._polling_interval
-
-    @polling_interval.setter
-    def polling_interval(self, value):
-        if value is None:
-            self._polling_interval = self.default_polling_interval
-            return
-
-        v = float(value)
-        if v <= 0:
-            msg = _("An intervall between polling attempts from socket must be greater than zero.")
-            msg += " " + _("Given: {!r}").format(value)
-            raise ValueError(msg)
-
-        if v > MAX_POLLING_INTERVAL:
-            msg = _(
-                "The intervall between polling attempts from socket must be less "
-                "or equal to {}."
-            ).format(MAX_POLLING_INTERVAL)
-            msg += " " + _("Given: {!r}").format(value)
-            raise ValueError(msg)
-
-        self._polling_interval = v
 
     # -----------------------------------------------------------
     @property
@@ -399,8 +290,8 @@ class GenericSocket(HandlingObject):
                 sock.close()
             self.sock = None
 
-        self._connected = False
-        self._bonded = False
+        self.connected = False
+        self.bonded = False
 
     # -------------------------------------------------------------------------
     def __del__(self):

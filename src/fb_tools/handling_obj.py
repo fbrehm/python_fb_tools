@@ -235,6 +235,7 @@ class HandlingObject(FbBaseObject):
 
     re_project_name = re.compile(r"^[a-z0-9]([a-z0-9+\-_\.]*[a-z0-9])?$", re.IGNORECASE)
 
+    # Descriptors
     simulate = BooleanDescriptor(name="simulate", default_value=False)
     force = BooleanDescriptor(name="force", default_value=False)
     quiet = BooleanDescriptor(name="quiet", default_value=False)

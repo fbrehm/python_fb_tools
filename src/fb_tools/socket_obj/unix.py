@@ -29,7 +29,7 @@ from . import GenericSocket
 from ..errors import GenericSocketError
 from ..xlate import XLATOR
 
-__version__ = "0.6.1"
+__version__ = "0.6.2"
 
 LOG = logging.getLogger(__name__)
 
@@ -465,7 +465,7 @@ class UnixSocket(GenericSocket):
             )
             reraise(UnixSocketError, msg, error_tuple[2])
 
-        self._connected = True
+        self.connected = True
         self.fileno = self.sock.fileno()
 
         return self
@@ -528,7 +528,7 @@ class UnixSocket(GenericSocket):
         if not self.filename.exists():
             raise NoSocketFileError(self.filename)
 
-        self._bonded = True
+        self.bonded = True
         self._was_bonded = True
         self.fileno = self.sock.fileno()
 
