@@ -14,6 +14,7 @@ from __future__ import absolute_import
 
 # Standard modules
 import codecs
+import datetime
 import logging
 import os
 from abc import ABCMeta, abstractmethod
@@ -41,8 +42,10 @@ from .common import is_sequence
 from .common import to_bool
 from .xlate import XLATOR
 
-__version__ = "0.13.2"
+__version__ = "0.14.0"
 LOG = logging.getLogger(__name__)
+
+DEFAULT_DATETIME = datetime.datetime.utcfromtimestamp(0)
 
 _ = XLATOR.gettext
 
@@ -788,6 +791,31 @@ class EncodingDescriptor(BaseDescriptor):
         encoder = codecs.lookup(val)
         return encoder.name
 
+# =============================================================================
+class DatetimeDescriptor(BaseDescriptor):
+    """Descriptor for a datetime attribute,"""
+
+    # -------------------------------------------------------------------------
+    def __init__(self, default_value=DEFAULT_DATETIME, **kwargs):
+        """Initialize the DatetimeDescriptor."""
+        kwargs["default_value"] = default_value
+        super(DatetimeDescriptor, self).__init__(**kwargs)
+
+    # -------------------------------------------------------------------------
+    def check_value(self, value, for_default=False):
+        """Check the given value."""
+        val = super(DatetimeDescriptor, self).check_value(value, for_default=for_default)
+        if val is None:
+            return None
+
+        if not isinstance(val, datetime.datetime):
+            msg = _(
+                "Value {v!r} of attribute {a!r} must be a {s!r} object, "
+                "but is a {c!r} object instead."
+            ).format(v=val, s="datetime", a=self.public_name, c=value.__class__.__name__)
+            raise TypeError(msg)
+
+        return val
 
 # =============================================================================
 if __name__ == "__main__":
