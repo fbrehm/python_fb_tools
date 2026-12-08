@@ -42,7 +42,7 @@ from .common import is_sequence
 from .common import to_bool
 from .xlate import XLATOR
 
-__version__ = "0.14.0"
+__version__ = "0.14.1"
 LOG = logging.getLogger(__name__)
 
 DEFAULT_DATETIME = datetime.datetime.utcfromtimestamp(0)
@@ -152,12 +152,22 @@ class IntegerDescriptor(BaseDescriptor):
     """Descriptor for an integer attribute."""
 
     # -------------------------------------------------------------------------
-    def __init__(self, default_value=0, lower_limit=None, upper_limit=None, **kwargs):
+    def __init__(
+        self, default_value=0, lower_limit=None, upper_limit=None, blocksize=None, **kwargs
+    ):
         """Initialize the IntegerDescriptor descriptor."""
         kwargs["default_value"] = default_value
 
         self.lower_limit_msg = "Invalid value {v}, must be greater or equal than the lower limit."
         self.upper_limit_msg = "Invalid value {v}, must be less or equal than the upper limit."
+
+        self.blocksize = None
+        if blocksize is not None:
+            bs = int(blocksize)
+            if bs <= 0:
+                msg = _("A block size must be a positive integer greater than zero.")
+                raise ValueError(msg)
+            self.blocksize = bs
 
         if lower_limit is None:
             self.lower_limit = None
@@ -214,6 +224,18 @@ class IntegerDescriptor(BaseDescriptor):
         ):
             msg = self.upper_limit_msg.format(v=int_val)
             raise ValueError(msg)
+
+        if self.blocksize is not None:
+            mod = int_val % self.blocksize
+            if mod:
+                if hasattr(self, "public_name"):
+                    msg = _("The attribute {a!r} must be a multiple of {bs}.").format(
+                        a=self.public_name, bs=self.blocksize
+                    )
+                else:
+                    msg = _("The attribute  must be a multiple of {bs}.").format(bs=self.blocksize)
+                msg += _("Given: {!r}").format(int_val)
+                raise ValueError(msg)
 
         return int_val
 

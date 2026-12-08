@@ -293,6 +293,37 @@ class TestDescriptors(FbToolsTestcase):
             e = cm.exception
             LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
 
+        if self.verbose > 1:
+            print()
+        LOG.debug("Testing an IntegerDescriptor with a block size.")
+
+        class TestClass6:
+
+            test_int = IntegerDescriptor(
+                name="test_int",
+                maybe_none=True,
+                blocksize=1024,
+                default_value=None,
+            )
+
+            def __init__(myself):
+                """Init TestClass2."""
+                myself.test_int = None
+
+        test_obj = TestClass6()
+        LOG.debug(f"test_obj.test_int: {test_obj.test_int}")
+
+        LOG.debug("Test setting test_obj.test_int to 5120 ...")
+        test_obj.test_int = 5120
+        LOG.debug(f"test_obj.test_int: {test_obj.test_int}")
+        self.assertEqual(test_obj.test_int, 5120)
+
+        LOG.debug("Test setting test_obj.test_int to 5000 ...")
+        with self.assertRaises((TypeError, ValueError)) as cm:
+            test_obj.test_int = 5000
+        e = cm.exception
+        LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
+
     # -------------------------------------------------------------------------
     def test_float_descriptor(self):
         """Test object with a FloatDescriptor."""
