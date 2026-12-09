@@ -1002,8 +1002,6 @@ class TestDescriptors(FbToolsTestcase):
         LOG.debug(f"test_obj.test_datetime default: {test_obj.test_datetime!r}")
         self.assertIsNone(test_obj.test_datetime)
 
-        now = datetime.now()
-
         good_values = (
             datetime.now(),
             datetime.utcfromtimestamp(0),
@@ -1033,10 +1031,10 @@ class TestDescriptors(FbToolsTestcase):
         if self.verbose > 1:
             print()
         bad_values = (
-            'Bla',
+            "Bla",
             (2011, 11),
             (2011, 31, 4, 0, 5, 23),
-            ip_address('0.0.0.0'),
+            ip_address("0.0.0.0"),
         )
 
         for val in bad_values:
@@ -1149,7 +1147,9 @@ class TestDescriptors(FbToolsTestcase):
             val = pair[0]
             expected = pair[1]
 
-            LOG.debug(f"Testing IpNetworkDescriptor with value {val!r}, expecting {expected!r} ...")
+            LOG.debug(
+                f"Testing IpNetworkDescriptor with value {val!r}, expecting {expected!r} ..."
+            )
             test_obj.test_network = val
             LOG.debug(f"test_obj.test_network: {test_obj.test_network!r}")
             self.assertEqual(test_obj.test_network, expected)

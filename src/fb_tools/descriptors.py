@@ -897,9 +897,7 @@ class AddressDescriptor(BaseDescriptor):
     default_coding_error_handler = DEFAULT_CODING_ERROR_HANDLER
 
     # -------------------------------------------------------------------------
-    def __init__(
-        self, encoding=None, error_handler=None, default_value="localhost", **kwargs
-    ):
+    def __init__(self, encoding=None, error_handler=None, default_value="localhost", **kwargs):
         """Initialize the AddressDescriptor descriptor."""
         kwargs["default_value"] = default_value
 
@@ -978,9 +976,7 @@ class IpNetworkDescriptor(BaseDescriptor):
     default_coding_error_handler = DEFAULT_CODING_ERROR_HANDLER
 
     # -------------------------------------------------------------------------
-    def __init__(
-        self, encoding=None, error_handler=None, default_value="0.0.0.0/0", **kwargs
-    ):
+    def __init__(self, encoding=None, error_handler=None, default_value="0.0.0.0/0", **kwargs):
         """Initialize the IpNetworkDescriptor descriptor."""
         kwargs["default_value"] = default_value
 
