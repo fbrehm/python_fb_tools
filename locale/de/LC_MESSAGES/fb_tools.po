@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fb_tools 3.3.1\n"
 "Report-Msgid-Bugs-To: frank@brehm-online.com\n"
-"POT-Creation-Date: 2026-12-08 17:43+0100\n"
-"PO-Revision-Date: 2026-12-08 18:00+0100\n"
+"POT-Creation-Date: 2026-12-09 16:36+0100\n"
+"PO-Revision-Date: 2026-12-09 16:45+0100\n"
 "Last-Translator: Frank Brehm <frank@brehm-online.com>\n"
 "Language: de\n"
 "Language-Team: de <frank@brehm-online.com>\n"
@@ -918,7 +918,7 @@ msgstr "Der angegebene Pfad {!r} existiert, ist aber kein Verzeichnis."
 msgid "File {!r} is not a regular file."
 msgstr "Die Datei {!r} ist keine reguläre Datei."
 
-#: src/fb_tools/argparse_actions.py:259 src/fb_tools/descriptors.py:489
+#: src/fb_tools/argparse_actions.py:259 src/fb_tools/descriptors.py:494
 #, python-brace-format
 msgid "File {!r} is not writeable."
 msgstr "Die Datei {!r} ist nicht schreibbar."
@@ -1190,7 +1190,8 @@ msgstr "Nicht behandeleter Parameter-Typ {!r}."
 msgid "Invalid parameter {p!r}: {v!r}."
 msgstr "Ungültiger Parameter {p!r}: {v!r}."
 
-#: src/fb_tools/colcts.py:807 src/fb_tools/collections.py:807 src/fb_tools/descriptors.py:596
+#: src/fb_tools/colcts.py:807 src/fb_tools/collections.py:807 src/fb_tools/descriptors.py:601
+#: src/fb_tools/descriptors.py:849 src/fb_tools/descriptors.py:917 src/fb_tools/descriptors.py:996
 #, python-brace-format
 msgid "Invalid coding error handler {hdlr!r} given on init of a {cls} object."
 msgstr ""
@@ -1319,239 +1320,254 @@ msgstr "Fehler beim Parsen der Konfiguration"
 msgid "Checking config section {!r} ..."
 msgstr "Überprüfe Konfigurationsabschnitt {!r} …"
 
-#: src/fb_tools/descriptors.py:112
+#: src/fb_tools/descriptors.py:117
 #, python-brace-format
 msgid "The default value of attribute {a!r} must not be None."
 msgstr "Der Vorgabewert des Attributs {a!r} darf nicht None sein."
 
-#: src/fb_tools/descriptors.py:116 src/fb_tools/descriptors.py:137
+#: src/fb_tools/descriptors.py:121 src/fb_tools/descriptors.py:142
 #, python-brace-format
 msgid "The attribute {a!r} must not be None."
 msgstr "Das Attribut {a!r} darf nicht None sein."
 
-#: src/fb_tools/descriptors.py:130
+#: src/fb_tools/descriptors.py:135
 #, python-brace-format
 msgid "The attribute {!r} is set to readonly."
 msgstr "Das Attribut {!r} is readonly."
 
-#: src/fb_tools/descriptors.py:168
+#: src/fb_tools/descriptors.py:173
 msgid "A block size must be a positive integer greater than zero."
 msgstr "iEine Blockgröße muss positive Ganzzahl größer als Null sein."
 
-#: src/fb_tools/descriptors.py:188 src/fb_tools/descriptors.py:292
+#: src/fb_tools/descriptors.py:193 src/fb_tools/descriptors.py:297
 #, python-brace-format
 msgid "The upper limit of an {} must be greater or equal to its lower_limit."
 msgstr "Die obere Grenze eines {} muss größer oder gleich seiner unteren Grenze sein."
 
-#: src/fb_tools/descriptors.py:196 src/fb_tools/descriptors.py:301
+#: src/fb_tools/descriptors.py:201 src/fb_tools/descriptors.py:306
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be greater or equal to {m}."
 msgstr "Ungültiger Wert {{v}} des Attributs {a}, er muss größer oder gleich {m} sein."
 
-#: src/fb_tools/descriptors.py:200 src/fb_tools/descriptors.py:312
+#: src/fb_tools/descriptors.py:205 src/fb_tools/descriptors.py:317
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be less or equal to {m}."
 msgstr "Ungültiger Wert {{v}} des Attributs {a}, er muss kleiner oder gleich {m} sein."
 
-#: src/fb_tools/descriptors.py:232
+#: src/fb_tools/descriptors.py:237
 #, python-brace-format
 msgid "The attribute {a!r} must be a multiple of {bs}."
 msgstr "Das Attribut {a!r} muss ein Vielfaches von {bs} sein."
 
-#: src/fb_tools/descriptors.py:236
+#: src/fb_tools/descriptors.py:241
 #, python-brace-format
 msgid "The attribute must be a multiple of {bs}."
 msgstr "Das Attribut muss ein Vielfaches von »{bs}« sein."
 
-#: src/fb_tools/descriptors.py:237
+#: src/fb_tools/descriptors.py:242
 #, python-brace-format
 msgid "Given: {!r}"
 msgstr "Übergeben: {!r}."
 
-#: src/fb_tools/descriptors.py:305
+#: src/fb_tools/descriptors.py:310
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be greater to {m}."
 msgstr "Ungültiger Wert {{v}} des Attributs {a}, er muss größer als {m} sein."
 
-#: src/fb_tools/descriptors.py:315
+#: src/fb_tools/descriptors.py:320
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be less to {m}."
 msgstr "Ungültiger Wert {{v}} des Attributs {a}, er muss kleiner als {m} sein."
 
 # | msgid "It is not a regular file."
-#: src/fb_tools/descriptors.py:392
+#: src/fb_tools/descriptors.py:397
 msgid "regular file"
 msgstr "reguläre Datei"
 
 # | msgid "Lib directory:"
-#: src/fb_tools/descriptors.py:393
+#: src/fb_tools/descriptors.py:398
 msgid "directory"
 msgstr "Verzeichnis"
 
-#: src/fb_tools/descriptors.py:394
+#: src/fb_tools/descriptors.py:399
 msgid "symbolic link"
 msgstr "symbolische Verknüpfung"
 
-#: src/fb_tools/descriptors.py:395
+#: src/fb_tools/descriptors.py:400
 msgid "Unix socket"
 msgstr "Unix-Socket"
 
-#: src/fb_tools/descriptors.py:396
+#: src/fb_tools/descriptors.py:401
 msgid "FIFO"
 msgstr "FIFO"
 
-#: src/fb_tools/descriptors.py:397
+#: src/fb_tools/descriptors.py:402
 msgid "block device"
 msgstr "blockorientiertes Gerät"
 
-#: src/fb_tools/descriptors.py:398
+#: src/fb_tools/descriptors.py:403
 msgid "character_device"
 msgstr "zeichenorientiertes Gerät"
 
-#: src/fb_tools/descriptors.py:431
+#: src/fb_tools/descriptors.py:436
 #, python-brace-format
 msgid "Invalid file type {!r} given."
 msgstr "Ungültiger Dateityp {!r} übergeben."
 
-#: src/fb_tools/descriptors.py:439
+#: src/fb_tools/descriptors.py:444
 #, python-brace-format
 msgid "Properties {ma!r} and {na!r} of attribute {a!r} must not be {t} at the same time."
 msgstr ""
 "Die Eigenschaften {ma!r} und {na!r} des Attributs {a!r} dürfen nicht zugleich auf {t} gesetzt "
 "werden."
 
-#: src/fb_tools/descriptors.py:454
+#: src/fb_tools/descriptors.py:459
 #, python-brace-format
 msgid "The default value of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
 msgstr "Der Vorgabewert von {a!r} {p!r} ist ein Windows-Pfad, es ist aber ein Posix-Pfad erforderlich."
 
-#: src/fb_tools/descriptors.py:459
+#: src/fb_tools/descriptors.py:464
 #, python-brace-format
 msgid "The given path of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
 msgstr ""
 "Der angegebene Pfad von {a!r} {p!r} ist ein Windows-Pfad, es ist aber ein Posix-Pfad "
 "erforderlich."
 
-#: src/fb_tools/descriptors.py:472
+#: src/fb_tools/descriptors.py:477
 #, python-brace-format
 msgid "Object {!r} is not a concrete path."
 msgstr "Das Objekt {!r} ist kein konkreter Pfad."
 
-#: src/fb_tools/descriptors.py:475
+#: src/fb_tools/descriptors.py:480
 #, python-brace-format
 msgid "Path {!r} does not exists."
 msgstr "Der Pfad {!r} existiert nicht."
 
-#: src/fb_tools/descriptors.py:484
+#: src/fb_tools/descriptors.py:489
 #, python-brace-format
 msgid "File {!r} is not readable."
 msgstr "Die Datei {!r} ist nicht lesbar."
 
-#: src/fb_tools/descriptors.py:503
+#: src/fb_tools/descriptors.py:508
 #, python-brace-format
 msgid "The default value of {a!r} must be an absolute path, given {p!r}."
 msgstr "Der Vorgabewert von {a!r} muss ein absoluter Pfad sein, gegeben wurde {p!r}."
 
-#: src/fb_tools/descriptors.py:506
+#: src/fb_tools/descriptors.py:511
 #, python-brace-format
 msgid "The attribute {a!r} must be an absolute path, given {p!r}."
 msgstr "Das Attribut {a!r} muss ein absoluter Pfad sein, gegeben wurde {p!r}."
 
-#: src/fb_tools/descriptors.py:514
+#: src/fb_tools/descriptors.py:519
 #, python-brace-format
 msgid "The default value of {a!r} must not be an absolute path, given {p!r}."
 msgstr "Der Vorgabewert von {a!r} darf kein absoluter Pfad sein, gegeben wurde {p!r}."
 
-#: src/fb_tools/descriptors.py:518
+#: src/fb_tools/descriptors.py:523
 #, python-brace-format
 msgid "The attribute {a!r} must not be an absolute path, given {p!r}."
 msgstr "Das Attribut {a!r} darf kein absoluter Pfad sein, gegeben wurde {p!r}."
 
-#: src/fb_tools/descriptors.py:526 src/fb_tools/descriptors.py:529 src/fb_tools/descriptors.py:532
-#: src/fb_tools/descriptors.py:535 src/fb_tools/descriptors.py:538 src/fb_tools/descriptors.py:541
-#: src/fb_tools/descriptors.py:546
+#: src/fb_tools/descriptors.py:531 src/fb_tools/descriptors.py:534 src/fb_tools/descriptors.py:537
+#: src/fb_tools/descriptors.py:540 src/fb_tools/descriptors.py:543 src/fb_tools/descriptors.py:546
+#: src/fb_tools/descriptors.py:551
 #, python-brace-format
 msgid "Path {p!r} is not a {t}."
 msgstr "Der Pfad {p!r} ist kein(e) {t}."
 
-#: src/fb_tools/descriptors.py:617
+#: src/fb_tools/descriptors.py:622
 #, python-brace-format
 msgid "The properties {lc!r} and {uc!r} of attribute {a!r} must not be set to {w} at the same time."
 msgstr ""
 "Die Eigenschaften {lc!r} und {uc!r} des Attributs {a!r} dürfen nicht zugleich auf {w} gesetzt "
 "werden."
 
-#: src/fb_tools/descriptors.py:629
+#: src/fb_tools/descriptors.py:634
 #, python-brace-format
 msgid "Invalid {c} given (not a sequence): {v!r}."
 msgstr "Ungültiges {c}-Objekt gegeben (keine Sequenz): {v!r}."
 
-#: src/fb_tools/descriptors.py:633
+#: src/fb_tools/descriptors.py:638
 #, python-brace-format
 msgid "Invalid {} given - empty sequence."
 msgstr "Ungültiges {}-Objekt gegeben - leere Sequenz."
 
-#: src/fb_tools/descriptors.py:638
+#: src/fb_tools/descriptors.py:643
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} is not a {o} object."
 msgstr "Ungültiges {c}-Objekt übergeben - der Eintrag {i!r} ist kein {o}-Objekt.."
 
-#: src/fb_tools/descriptors.py:646
+#: src/fb_tools/descriptors.py:651
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} has non lowcase characters."
 msgstr "Ungültiges {c}-Objekt übergeben - der Eintrag {i!r} besitzt Kleinbuchstaben."
 
-#: src/fb_tools/descriptors.py:653
+#: src/fb_tools/descriptors.py:658
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} has non upcase characters."
 msgstr "Ungültiges {c}-Objekt übergeben - der Eintrag {i!r} besitzt Großbuchstaben."
 
-#: src/fb_tools/descriptors.py:672
+#: src/fb_tools/descriptors.py:677 src/fb_tools/descriptors.py:941 src/fb_tools/descriptors.py:1020
 #, python-brace-format
 msgid "Invalid type {typ} of {v!r} as default value for attribute {a!r}."
 msgstr "Ungültiger Typ {typ} von {v!r} für den Vorgabewert des Attributs {a!r}."
 
-#: src/fb_tools/descriptors.py:675
+#: src/fb_tools/descriptors.py:680 src/fb_tools/descriptors.py:944 src/fb_tools/descriptors.py:1023
 #, python-brace-format
 msgid "Invalid type {typ} of {v!r} given for attribute {a!r}."
 msgstr "Ungültiger Typ {typ} von {v!r} für das Attribut {a!r} angegeben."
 
-#: src/fb_tools/descriptors.py:690
+#: src/fb_tools/descriptors.py:695
 #, python-brace-format
 msgid "The default value of ttribute {a!r} must not be empty."
 msgstr "Der Vorgabewert des Attributs {a!r} darf nicht leer sein."
 
-#: src/fb_tools/descriptors.py:694
+#: src/fb_tools/descriptors.py:699 src/fb_tools/descriptors.py:956 src/fb_tools/descriptors.py:1035
 #, python-brace-format
 msgid "The attribute {a!r} must not be empty."
 msgstr "Das Attribut {a!r} darf nicht leer sein."
 
-#: src/fb_tools/descriptors.py:699
+#: src/fb_tools/descriptors.py:704
 #, python-brace-format
 msgid "The default value {!r} must be included in choices."
 msgstr "Der Vorgabewert {!r} muss in der Auswahl enthalten sein."
 
-#: src/fb_tools/descriptors.py:701
+#: src/fb_tools/descriptors.py:706
 #, python-brace-format
 msgid "The given value {!r} must be included in choices."
 msgstr "Der angegebene Wert {!r} muss in der Auswahl enthalten sein."
 
-#: src/fb_tools/descriptors.py:706
+#: src/fb_tools/descriptors.py:711
 #, python-brace-format
 msgid "Value {val!r} for attribute {a!r} does not match pattern {p!r}."
 msgstr "Der Wert {val!r} des Attributs {a!r} entspricht nicht dem Muster {p!r}."
 
-#: src/fb_tools/descriptors.py:744
+#: src/fb_tools/descriptors.py:749
 #, python-brace-format
 msgid "Unknown parameter {p!r} givin on init af a {c}."
 msgstr "Unbekannter Parameter {p!r} bei der Initialisierung eines {c}-Objekts angegeben."
 
-#: src/fb_tools/descriptors.py:808 src/fb_tools/descriptors.py:836
+#: src/fb_tools/descriptors.py:813
 #, python-brace-format
 msgid "Value {v!r} of attribute {a!r} must be a {s!r} object, but is a {c!r} object instead."
 msgstr ""
 "Der Wert {v!r} des Attributs {a!r} muss ein {s!r}-Objekt sein, ist aber statt dessen ein "
 "{c!r}-Objekt."
+
+#: src/fb_tools/descriptors.py:880
+#, python-brace-format
+msgid "Invalid default value {v!r} for attribute{a}."
+msgstr "Ungültiger Vorgabewert {v!r} für das Attribut{a}."
+
+#: src/fb_tools/descriptors.py:882
+#, python-brace-format
+msgid "Invalid value {v!r} for attribute{a}."
+msgstr "Ungültiger Wert {v!r} for attribute{a}."
+
+#: src/fb_tools/descriptors.py:952 src/fb_tools/descriptors.py:1031
+#, python-brace-format
+msgid "The default value of attribute {a!r} must not be empty."
+msgstr "Der Vorgabewert des Attributs {a!r} darf nicht leer sein."
 
 #: src/fb_tools/errors.py:70
 #, python-brace-format
