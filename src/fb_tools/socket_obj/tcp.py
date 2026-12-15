@@ -19,12 +19,17 @@ import socket
 
 # Own modules
 from . import GenericSocket
+from .. import DEFAULT_CODING_ERROR_HANDLER
 from .. import MAX_PORT_NUMBER
 from ..common import pp
+from ..descriptors import AddressDescriptor
+from ..descriptors import IntegerDescriptor
+from ..descriptors import IpAddressDescriptor
 from ..errors import GenericSocketError
+from ..handling_obj import HandlingObject
 from ..xlate import XLATOR
 
-__version__ = "0.5.1"
+__version__ = "0.6.0"
 
 LOG = logging.getLogger(__name__)
 
@@ -95,6 +100,40 @@ class TcpSocket(GenericSocket):
     port_err_msg_min = _("The TCP port number must be a positive integer value, not {!r}.")
     port_err_msg_max = _("The TCP port number must be less than or equal to {max}, not {cur!r}.")
 
+    address = AddressDescriptor(
+        name="address",
+        maybe_none=True,
+        encoding=HandlingObject.default_encoding,
+        error_handler=DEFAULT_CODING_ERROR_HANDLER,
+        default_value=None,
+    )
+    port = IntegerDescriptor(
+        name="port",
+        lower_limit=1,
+        upper_limit=MAX_PORT_NUMBER,
+        maybe_none=True,
+        default_value=None,
+    )
+    address_family = IntegerDescriptor(
+        name="address_family",
+        lower_limit=0,
+        maybe_none=True,
+        choices=(socket.AF_INET, socket.AF_INET6),
+        default_value=None,
+    )
+    address_info_flags = IntegerDescriptor(
+        name="address_info_flags",
+        lower_limit=0,
+        default_value=0,
+    )
+    resolved_address = IpAddressDescriptor(
+        name="resolved_address",
+        maybe_none=True,
+        encoding=HandlingObject.default_encoding,
+        error_handler=DEFAULT_CODING_ERROR_HANDLER,
+        default_value=None,
+    )
+
     # -------------------------------------------------------------------------
     def __init__(
         self,
@@ -162,27 +201,10 @@ class TcpSocket(GenericSocket):
 
         @return: None
         """
-        self._address = None
-        self._address_info_flags = None
-        self._port = None
-
-        super(TcpSocket, self).__init__(
-            *args,
-            version=version,
-            **kwargs,
-        )
-
-        self._address = address
-        self._address_info_flags = int(address_info_flags)
-
-        self._resolved_address = None
-        """
-        @ivar: The resolved IP address, where to connect to or on which listening to.
-               If self.address is '*', the self.resolved_address stays to None.
-        @type: ipaddress.IPv4Address or ipaddress.IPv6Address or None
-        """
-
+        self.address = address
         self.port = port
+        self.address_family = address_family
+        self.address_info_flags = address_info_flags
 
         self._used_addr_family = None
         self._used_socket_type = None
@@ -191,44 +213,13 @@ class TcpSocket(GenericSocket):
         self._used_socket_addr = None
         self._own_address = None
 
-        if address_family is not None:
-            self.address_family = address_family
+        super(TcpSocket, self).__init__(
+            *args,
+            version=version,
+            **kwargs,
+        )
 
         self.initialized = True
-
-    # -----------------------------------------------------------
-    @property
-    def address(self):
-        """Return the hostname or IP address, where to connect to or on which listening to."""
-        return self._address
-
-    # -----------------------------------------------------------
-    @property
-    def address_info_flags(self):
-        """Return additional address information flags, used by socket.getaddrinfo()."""
-        return self._address_info_flags
-
-    # -----------------------------------------------------------
-    @property
-    def resolved_address(self):
-        """Return the resolved IP address, where to connect to or on which listening to."""
-        return self._resolved_address
-
-    # -----------------------------------------------------------
-    @property
-    def port(self):
-        """Return the TCP port number, where to connect to or on which should be listened."""
-        return self._port
-
-    @port.setter
-    def port(self, value):
-        v = int(value)
-        if v < 1:
-            raise TcpSocketError(self.port_err_msg_min.format(value))
-        if v > MAX_PORT_NUMBER:
-            msg = self.port_err_msg_max.format(max=MAX_PORT_NUMBER, cur=value)
-            raise TcpSocketError(msg)
-        self._port = v
 
     # -----------------------------------------------------------
     @property
@@ -338,7 +329,7 @@ class TcpSocket(GenericSocket):
         self._used_socket_type = None
         self._used_protocol = None
         self._used_socket_addr = None
-        self._resolved_address = None
+        self.resolved_address = None
         self._own_address = None
         ip_addr = None
         family = None
@@ -400,7 +391,7 @@ class TcpSocket(GenericSocket):
         self._used_socket_type = socktype
         self._used_protocol = proto
         self._used_socket_addr = socketaddr
-        self._resolved_address = ip_addr
+        self.resolved_address = ip_addr
         self._own_address = self.sock.getsockname()
 
         return self
@@ -430,7 +421,7 @@ class TcpSocket(GenericSocket):
         self._used_socket_type = None
         self._used_protocol = None
         self._used_socket_addr = None
-        self._resolved_address = None
+        self.resolved_address = None
         self._own_address = None
         family = None
         socktype = socket.SOCK_STREAM
@@ -501,7 +492,7 @@ class TcpSocket(GenericSocket):
         self._used_socket_type = socktype
         self._used_protocol = proto
         self._used_socket_addr = socketaddr
-        self._resolved_address = socketaddr[0]
+        self.resolved_address = socketaddr[0]
         self._own_address = self.sock.getsockname()
 
         return self

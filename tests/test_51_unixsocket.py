@@ -129,8 +129,8 @@ class TestUnixSocketHandler(FbToolsTestcase):
         sock = UnixSocket(
             na_sockfile, must_be_absolute=False, appname=APPNAME, verbose=self.verbose
         )
-        LOG.debug("UnixSocket with socket file: {!r}.".format(sock.filename))
-        self.assertEqual(Path(na_sockfile), sock.filename)
+        LOG.debug("UnixSocket with socket file: {!r}.".format(sock.socket_file))
+        self.assertEqual(Path(na_sockfile), sock.socket_file)
 
     # -------------------------------------------------------------------------
     def test_readwrite(self):

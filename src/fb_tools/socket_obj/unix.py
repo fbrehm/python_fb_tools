@@ -19,17 +19,20 @@ import pwd
 import socket
 import stat
 import sys
-from pathlib import Path
 
 # Third party modules
 from six import reraise
 
 # Own modules
 from . import GenericSocket
+from ..descriptors import BooleanDescriptor
+from ..descriptors import IntegerDescriptor
+from ..descriptors import PathDescriptor
+from ..descriptors import StringDescriptor
 from ..errors import GenericSocketError
 from ..xlate import XLATOR
 
-__version__ = "0.6.2"
+__version__ = "0.7.0"
 
 LOG = logging.getLogger(__name__)
 
@@ -126,6 +129,25 @@ class UnixSocket(GenericSocket):
 
     default_mode = DEFAULT_SOCKET_MODE
 
+    socket_file = PathDescriptor(
+        name="socket_file",
+        filetype="socket",
+        maybe_none=True,
+        default_value=None,
+    )
+    mode = IntegerDescriptor(name="mode", lower_limit=0, default_value=default_mode)
+    owner_id = IntegerDescriptor(name="owner_id", lower_limit=0, default_value=os.geteuid())
+    owner_name = StringDescriptor(
+        name="owner_name", not_empty=True, maybe_none=True, default_value=None
+    )
+    group_id = IntegerDescriptor(name="group_id", lower_limit=0, default_value=os.getegid())
+    group_name = StringDescriptor(
+        name="group_name", not_empty=True, maybe_none=True, default_value=None
+    )
+    auto_remove = BooleanDescriptor(name="auto_remove", default_value=True)
+    must_be_absolute = BooleanDescriptor(name="must_be_absolute", default_value=True)
+    was_bonded = BooleanDescriptor(name="was_bonded", default_value=False)
+
     # -------------------------------------------------------------------------
     def __init__(
         self,
@@ -190,14 +212,8 @@ class UnixSocket(GenericSocket):
 
         @return: None
         """
-        self._filename = None
-        self._mode = self.default_mode
-        self._owner_id = os.geteuid()
-        self._owner_name = None
-        self._group_id = os.getegid()
-        self._group_name = None
-        self._auto_remove = bool(auto_remove)
-        self._must_be_absolute = bool(must_be_absolute)
+        self.auto_remove = auto_remove
+        self.must_be_absolute = must_be_absolute
 
         super(UnixSocket, self).__init__(
             *args,
@@ -205,198 +221,124 @@ class UnixSocket(GenericSocket):
             **kwargs,
         )
 
-        self.filename = filename
-        self.mode = mode
+        if filename is None:
+            msg = _("A UNIX socket filename may not be None.")
+            raise UnixSocketError(msg)
 
-        if owner is None:
-            self.owner_id = os.geteuid()
-        else:
-            self.owner_id = owner
+        try:
+            self.socket_file = filename
+            self._set_mode(mode)
+        except (TypeError, ValueError) as e:
+            raise UnixSocketError(str(e))
 
-        if group is None:
-            self.group_id = os.getegid()
-        else:
-            self.group_id = group
+        if self.must_be_absolute and not self.socket_file.is_absolute():
+            msg = _("The UNIX socket filename {!r} must be an absolute filename.")
+            raise UnixSocketError(msg.format(str(self.socket_file)))
 
-        self._was_bonded = False
+        self._get_ownership(owner, group)
+
+        self.was_bonded = False
 
         # Create an UDS socket
         self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
 
-    # -----------------------------------------------------------
-    @property
-    def filename(self):
-        """Return the filename of the socket, that should be used."""
-        return self._filename
-
-    @filename.setter
-    def filename(self, value):
-        if value is None:
-            msg = _("A UNIX socket filename may not be None.")
-            raise UnixSocketError(msg)
-
-        path = Path(value)
-        if self.must_be_absolute and not path.is_absolute():
-            msg = _("The UNIX socket filename {!r} must be an absolute filename.")
-            raise UnixSocketError(msg.format(str(path)))
-
-        self._filename = path
-
-    # -----------------------------------------------------------
-    @property
-    def mode(self):
-        """Return the creation mode of the UNIX socket file as an integer."""
-        return self._mode
-
-    @mode.setter
-    def mode(self, value):
-        if value is None:
-            self._mode = self.default_mode
-            return
+    # -------------------------------------------------------------------------
+    def _set_mode(self, mode):
 
         try:
-            mode = int(value)
+            if mode is None:
+                self.mode = self.default_mode
+            else:
+                self.mode = mode
         except (TypeError, ValueError) as e:
-            msg = _("Wrong socket mode {!r}:") + format(value)
+            msg = _("Wrong socket mode {!r}:") + format(mode)
             msg += " " + str(e)
             raise UnixSocketError(msg)
 
         mask = stat.S_IFSOCK | stat.S_IRWXU | stat.S_IRWXG | stat.S_IRWXO
-        self._mode = (mode | stat.S_IFSOCK) & mask
+        self.mode = (self.mode | stat.S_IFSOCK) & mask
+
+    # -------------------------------------------------------------------------
+    def _get_ownership(self, owner, group):
+
+        self._get_owner(owner)
+        self._get_group(group)
+
+    # -------------------------------------------------------------------------
+    def _get_owner(self, owner):
+
+        self.owner_id = os.geteuid()
+        self.owner_name = str(self.owner_id)
+        try:
+            entry = pwd.getpwuid(self.owner_id)
+            self.owner_name = entry.pw_name
+        except KeyError:
+            pass
+
+        if owner is None:
+            return
+
+        if isinstance(owner, int):
+            self.owner_id = owner
+            self.owner_name = str(self.owner_id)
+            try:
+                entry = pwd.getpwuid(self.owner_id)
+                self.owner_name = entry.pw_name
+            except KeyError:
+                pass
+            return
+
+        self.owner_name = str(owner)
+        uid = None
+        try:
+            entry = pwd.getpwnam(self.owner_name)
+            uid = entry.pw_uid
+        except KeyError:
+            msg = _("Username {!r} as the owner for the UNIX socket file not found.")
+            raise UnixSocketError(msg.format(self.owner_name))
+
+        self.owner_id = uid
+
+    # -------------------------------------------------------------------------
+    def _get_group(self, group):
+
+        self.group_id = os.getegid()
+        self.group_name = str(self.group_id)
+        try:
+            entry = grp.getgrgid(self.group_id)
+            self.group_name = entry.gr_name
+        except KeyError:
+            pass
+
+        if group is None:
+            return
+
+        if isinstance(group, int):
+            self.group_id = group
+            self.group_name = str(self.group_id)
+            try:
+                entry = grp.getgrgid(self.group_id)
+                self.group_name = entry.gr_name
+            except KeyError:
+                pass
+            return
+
+        self.group_name = str(group)
+        gid = None
+        try:
+            entry = grp.getgrnam(self.group_name)
+            gid = entry.gr_gid
+        except KeyError:
+            msg = _("Groupname {!r} as the group for the UNIX socket file not found.")
+            raise UnixSocketError(msg.format(self.group_name))
+
+        self.group_id = gid
 
     # -----------------------------------------------------------
     @property
     def mode_oct(self):
         """Return the creation mode of the socket file as stringified octal number."""
         return "{:6o}".format(self.mode)
-
-    # -----------------------------------------------------------
-    @property
-    def owner_id(self):
-        """Return the numeric UID of the owning user of the UNIX socket file."""
-        return self._owner_id
-
-    @owner_id.setter
-    def owner_id(self, value):
-        uid = os.geteuid()
-        owner = uid
-        try:
-            entry = pwd.getpwuid(uid)
-            owner = entry.pw_name
-        except KeyError:
-            pass
-
-        if value is None:
-            self._owner_id = uid
-            self._owner_name = owner
-            return
-
-        if isinstance(value, int):
-            if value < 0:
-                msg = _("Invalid UID {!r} for socket owner given.").format(value)
-                raise UnixSocketError(msg)
-            self._owner_id = value
-            owner = value
-            try:
-                entry = pwd.getpwuid(value)
-                owner = entry.pw_name
-            except KeyError:
-                pass
-            self._owner_name = owner
-            return
-
-        owner = str(value)
-        uid = None
-        try:
-            entry = pwd.getpwnam(owner)
-            uid = entry.pw_uid
-        except KeyError:
-            msg = _("Username {!r} as the owner for the UNIX socket file not found.")
-            raise UnixSocketError(msg.format(owner))
-
-        self._owner_id = uid
-        self._owner_name = owner
-
-    # -----------------------------------------------------------
-    @property
-    def owner_name(self):
-        """Return the textual user name of the owning user of the UNIX ocket file."""
-        return self._owner_name
-
-    # -----------------------------------------------------------
-    @property
-    def group_id(self):
-        """Return the numeric GID of the group of the UNIX socket file."""
-        return self._group_id
-
-    @group_id.setter
-    def group_id(self, value):
-        gid = os.getegid()
-        group = gid
-        try:
-            entry = grp.getgrgid(gid)
-            group = entry.gr_name
-        except KeyError:
-            pass
-
-        if value is None:
-            self._group_id = gid
-            self._group_name = group
-            return
-
-        if isinstance(value, int):
-            if value < 0:
-                msg = _("Invalid GID {!r} for socket file group given.").format(value)
-                raise UnixSocketError(msg)
-            self._group_id = value
-            group = value
-            try:
-                entry = grp.getgrgid(gid)
-                group = entry.gr_name
-            except KeyError:
-                pass
-            self._group_name = group
-            return
-
-        group = str(value)
-        gid = None
-        try:
-            entry = grp.getgrnam(group)
-            gid = entry.gr_name
-        except KeyError:
-            msg = _("Groupname {!r} as the group for the UNIX socket file not found.")
-            raise UnixSocketError(msg.format(value))
-
-        self._group_id = gid
-        self._group_name = group
-
-    # -----------------------------------------------------------
-    @property
-    def group_name(self):
-        """Return the textual groupname of the owning groupof the UNIX ocket file."""
-        return self._group_name
-
-    # -----------------------------------------------------------
-    @property
-    def auto_remove(self):
-        """Remove the self created socket file on destroying the current object."""
-        return self._auto_remove
-
-    @auto_remove.setter
-    def auto_remove(self, value):
-        self._auto_remove = bool(value)
-
-    # -----------------------------------------------------------
-    @property
-    def must_be_absolute(self):
-        """Return, whether the socket file name must be an absolute file name."""
-        return getattr(self, "_must_be_absolute", True)
-
-    # -----------------------------------------------------------
-    @property
-    def was_bonded(self):
-        """Flag, that the socket was bonded by the current object."""
-        return getattr(self, "_was_bonded", False)
 
     # -------------------------------------------------------------------------
     def as_dict(self, short=False):
@@ -409,7 +351,7 @@ class UnixSocket(GenericSocket):
         res = super(UnixSocket, self).as_dict(short=short)
 
         res["auto_remove"] = self.auto_remove
-        res["filename"] = self.filename
+        res["socket_file"] = self.socket_file
         res["group_id"] = self.group_id
         res["group_name"] = self.group_name
         res["mode"] = self.mode
@@ -424,17 +366,17 @@ class UnixSocket(GenericSocket):
     # -------------------------------------------------------------------------
     def socket_desc(self):
         """Return a textual description of the used socket."""
-        return "file://{}".format(self.filename)
+        return "file://{}".format(self.socket_file)
 
     # -------------------------------------------------------------------------
     def close(self):
         """Close the current socket."""
         super(UnixSocket, self).close()
 
-        if self.was_bonded and self.filename.exists() and self.auto_remove:
+        if self.was_bonded and self.socket_file.exists() and self.auto_remove:
             if self.verbose > 1:
-                LOG.debug(_("Removing socket file {!r} ...").format(str(self.filename)))
-            self.filename.unlink()
+                LOG.debug(_("Removing socket file {!r} ...").format(str(self.socket_file)))
+            self.socket_file.unlink()
 
         self.fileno = None
 
@@ -442,26 +384,26 @@ class UnixSocket(GenericSocket):
     def connect(self):
         """Connect to the saved socket as a client."""
         if self.verbose > 1:
-            LOG.debug(_("Connecting to Unix Domain Socket {!r} ...").format(str(self.filename)))
+            LOG.debug(_("Connecting to Unix Domain Socket {!r} ...").format(str(self.socket_file)))
 
         if self.connected:
-            msg = _("The socket is already connected to {!r} ...").format(str(self.filename))
+            msg = _("The socket is already connected to {!r} ...").format(str(self.socket_file))
             raise UnixSocketError(msg)
 
         if self.bonded:
-            msg = _("The application is already bonded to {!r} ...").format(str(self.filename))
+            msg = _("The application is already bonded to {!r} ...").format(str(self.socket_file))
             raise UnixSocketError(msg)
 
         try:
-            self.sock.connect(str(self.filename))
+            self.sock.connect(str(self.socket_file))
         except socket.error as e:
             error_tuple = sys.exc_info()
             if e.errno == errno.ENOENT:
-                raise NoSocketFileError(self.filename)
+                raise NoSocketFileError(self.socket_file)
             if e.errno == errno.EACCES:
-                raise NoPermissionsToSocketError(self.filename)
+                raise NoPermissionsToSocketError(self.socket_file)
             msg = _("Error connecting to Unix Socket {sock!r}: {e}").format(
-                sock=str(self.filename), e=e
+                sock=str(self.socket_file), e=e
             )
             reraise(UnixSocketError, msg, error_tuple[2])
 
@@ -473,16 +415,16 @@ class UnixSocket(GenericSocket):
     # -------------------------------------------------------------------------
     def _set_socket_permissions(self):
         """Set file mode, owner and group to the socket file."""
-        sock_stat = self.filename.stat()
+        sock_stat = self.socket_file.stat()
 
         if self.mode is not None and sock_stat.st_mode != self.mode:
             if self.verbose > 1:
                 LOG.debug(
                     _("Setting permissions of {sock!r} to 0o{mode} ...").format(
-                        sock=str(self.filename), mode=self.mode_oct
+                        sock=str(self.socket_file), mode=self.mode_oct
                     )
                 )
-            self.filename.chmod(self.mode)
+            self.socket_file.chmod(self.mode)
 
         do_chown = False
 
@@ -500,36 +442,36 @@ class UnixSocket(GenericSocket):
                 msg = _(
                     "Setting owner and group of {sock!r} to {uid}:{gid} " "({owner}:{group}) ..."
                 ).format(
-                    sock=str(self.filename),
+                    sock=str(self.socket_file),
                     uid=self.self.owner_id,
                     gid=self.group_id,
                     owner=self.owner_name,
                     group=self.group_name,
                 )
                 LOG.debug(msg)
-            os.chown(self.filename, self.owner_id, self.group_id)
+            os.chown(self.socket_file, self.owner_id, self.group_id)
 
     # -------------------------------------------------------------------------
     def bind(self):
         """Create the socket and listen on it."""
         if self.verbose > 1:
-            LOG.debug(_("Creating and bind to Unix Socket {!r} ...").format(str(self.filename)))
+            LOG.debug(_("Creating and bind to Unix Socket {!r} ...").format(str(self.socket_file)))
 
         if self.connected:
-            msg = _("The socket is already connected to {!r} ...").format(str(self.filename))
+            msg = _("The socket is already connected to {!r} ...").format(str(self.socket_file))
             raise UnixSocketError(msg)
 
         if self.bonded:
-            msg = _("The application is already bonded to {!r} ...").format(str(self.filename))
+            msg = _("The application is already bonded to {!r} ...").format(str(self.socket_file))
             raise UnixSocketError(msg)
 
-        self.sock.bind(str(self.filename))
+        self.sock.bind(str(self.socket_file))
 
-        if not self.filename.exists():
-            raise NoSocketFileError(self.filename)
+        if not self.socket_file.exists():
+            raise NoSocketFileError(self.socket_file)
 
         self.bonded = True
-        self._was_bonded = True
+        self.was_bonded = True
         self.fileno = self.sock.fileno()
 
         self._set_socket_permissions()
@@ -547,7 +489,7 @@ class UnixSocket(GenericSocket):
     # -------------------------------------------------------------------------
     def _name(self):
         """Return a descriptive name of this socket."""
-        return str(self.filename)
+        return str(self.socket_file)
 
 
 # =============================================================================
