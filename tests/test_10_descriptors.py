@@ -1112,6 +1112,72 @@ class TestDescriptors(FbToolsTestcase):
             LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
 
     # -------------------------------------------------------------------------
+    def test_ip_address_descriptors(self):
+        """Test object with an IpAddressDescriptor."""
+        LOG.info(self.get_method_doc())
+
+        from fb_tools.descriptors import IpAddressDescriptor
+        from datetime import datetime
+
+        LOG.debug("Testing an IpAddressDescriptor.")
+
+        class TestClass01:
+
+            test_address = IpAddressDescriptor(
+                name="test_address", maybe_none=True, default_value=None
+            )
+
+            def __init__(myself):
+                """Init IpAddressDescriptor."""
+                pass
+
+        test_obj = TestClass01()
+
+        LOG.debug(f"test_obj.test_address default: {test_obj.test_address!r}")
+        self.assertIsNone(test_obj.test_address)
+
+        good_values = (
+            ("127.0.0.1", ip_address("127.0.0.1")),
+            ("1.2.3.4", ip_address("1.2.3.4")),
+            (ip_address("5.6.7.8"), ip_address("5.6.7.8")),
+            ("fddc:d30b:7e5:0:4a2e:c:c565:a92b", ip_address("fddc:d30b:7e5:0:4a2e:c:c565:a92b")),
+        )
+
+        for pair in good_values:
+            val = pair[0]
+            expected = pair[1]
+
+            LOG.debug(f"Testing AddressDescriptor with value {val!r}, expecting {expected!r} ...")
+            test_obj.test_address = val
+            LOG.debug(f"test_obj.test_address: {test_obj.test_address!r}")
+            self.assertEqual(test_obj.test_address, expected)
+
+        if self.verbose > 1:
+            print()
+        bad_values = (
+            0,
+            1.1,
+            datetime.now(),
+            "",
+            "  ",
+            "localhost",
+            "www.uhu-banane.de",
+            b"www.uhu-banane.de",
+            "1.2.3.0/24",
+            ip_network("1.2.3.0/24"),
+            "fe80::/64",
+            ip_network("fe80::/64"),
+        )
+
+        for val in bad_values:
+            LOG.debug(f"Testing IpAddressDescriptor with value {val!r} ...")
+            with self.assertRaises((ValueError, TypeError)) as cm:
+                test_obj.test_address = val
+                LOG.debug(f"test_obj.test_address: {test_obj.test_address!r}")
+            e = cm.exception
+            LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
+
+    # -------------------------------------------------------------------------
     def test_network_descriptors(self):
         """Test object with a IpNetworkDescriptor."""
         LOG.info(self.get_method_doc())
@@ -1196,6 +1262,7 @@ if __name__ == "__main__":
     suite.addTest(TestDescriptors("test_encoding_descriptors", verbose))
     suite.addTest(TestDescriptors("test_datetime_descriptors", verbose))
     suite.addTest(TestDescriptors("test_address_descriptors", verbose))
+    suite.addTest(TestDescriptors("test_ip_address_descriptors", verbose))
     suite.addTest(TestDescriptors("test_network_descriptors", verbose))
 
     runner = unittest.TextTestRunner(verbosity=verbose)

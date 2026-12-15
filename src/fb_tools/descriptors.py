@@ -47,7 +47,7 @@ from .common import is_sequence
 from .common import to_bool
 from .xlate import XLATOR
 
-__version__ = "0.15.0"
+__version__ = "0.15.1"
 LOG = logging.getLogger(__name__)
 
 DEFAULT_DATETIME = datetime.datetime.utcfromtimestamp(0)
@@ -961,6 +961,81 @@ class AddressDescriptor(BaseDescriptor):
         except ValueError:
             return val_str
 
+        return addr
+
+
+# =============================================================================
+class IpAddressDescriptor(BaseDescriptor):
+    """
+    Descriptor for an IP address.
+
+    The provided value is either an IPv4Address or an IPv6Address.
+    """
+
+    default_encoding = DEFAULT_ENCODING
+    default_coding_error_handler = DEFAULT_CODING_ERROR_HANDLER
+
+    # -------------------------------------------------------------------------
+    def __init__(self, encoding=None, error_handler=None, default_value="localhost", **kwargs):
+        """Initialize the IpAddressDescriptor descriptor."""
+        kwargs["default_value"] = default_value
+
+        if encoding is None:
+            encoding = self.default_encoding
+        codec_info = codecs.lookup(str(encoding))
+        self.encoding = codec_info.name
+
+        given_error_handler = error_handler
+        if error_handler is None:
+            given_error_handler = self.default_coding_error_handler
+        given_error_handler = str(given_error_handler).strip().lower()
+        if given_error_handler in VALID_DECODE_ERROR_HANDLERS:
+            self.error_handler = given_error_handler
+        else:
+            msg = _(
+                "Invalid coding error handler {hdlr!r} given on init of a {cls} object."
+            ).format(hdlr=error_handler, cls=self.__class__.__name__)
+            raise LookupError(msg)
+
+        super(IpAddressDescriptor, self).__init__(**kwargs)
+
+    # -------------------------------------------------------------------------
+    def check_value(self, value, for_default=False):
+        """Check the given value."""
+        val = super(IpAddressDescriptor, self).check_value(value, for_default=for_default)
+        if val is None:
+            return None
+
+        if isinstance(val, _BaseAddress):
+            return val
+
+        val_str = None
+        if isinstance(value, str):
+            val_str = val
+        elif isinstance(value, (bytes, bytearray)):
+            val_str = val.decode(encoding=self.encoding, errors=self.error_handler)
+        else:
+            if for_default:
+                msg = _(
+                    "Invalid type {typ} of {v!r} as default value for attribute {a!r}."
+                ).format(typ=value.__class__.__name__, v=value, a=self.public_name)
+            else:
+                msg = _("Invalid type {typ} of {v!r} given for attribute {a!r}.").format(
+                    typ=value.__class__.__name__, v=value, a=self.public_name
+                )
+            raise TypeError(msg)
+
+        val_str = val_str.strip().lower()
+        if val_str == "":
+            if for_default:
+                msg = _("The default value of attribute {a!r} must not be empty.").format(
+                    a=self.public_name
+                )
+            else:
+                msg = _("The attribute {a!r} must not be empty.").format(a=self.public_name)
+            raise ValueError(msg)
+
+        addr = ip_address(val_str)
         return addr
 
 
