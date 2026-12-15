@@ -982,9 +982,10 @@ class TestDescriptors(FbToolsTestcase):
         """Test object with a DatetimeDescriptor."""
         LOG.info(self.get_method_doc())
 
+        import datetime
         from fb_tools.descriptors import DatetimeDescriptor
-        from datetime import UTC
-        from datetime import datetime
+        # from datetime import UTC
+        # from datetime import datetime
 
         LOG.debug("Testing a DatetimeDescriptor.")
 
@@ -1004,8 +1005,8 @@ class TestDescriptors(FbToolsTestcase):
         self.assertIsNone(test_obj.test_datetime)
 
         good_values = [
-            datetime.now(),
-            datetime.fromtimestamp(0, UTC),
+            datetime.datetime.now(),
+            datetime.datetime.fromtimestamp(0, datetime.timezone.utc),
             0,
             0.0,
             1796810594,
