@@ -27,7 +27,7 @@ cd "${BASE_DIR}"
 BASE_DIR=$( readlink -f . )
 MAN_PARENT_DIR="data/share/man"
 
-declare -a VALID_PY_VERSIONS=("3.13" "3.12" "3.11" "3.10" "3.9")
+declare -a VALID_PY_VERSIONS=("3.15" "3.14" "3.13" "3.12" "3.10" "3.9")
 VENV='.venv'
 
 PIP_OPTIONS=

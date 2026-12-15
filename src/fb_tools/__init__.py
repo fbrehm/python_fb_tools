@@ -48,10 +48,14 @@ from .colcts import FrozenCIDict  # noqa: F401
 from .colcts import FrozenCIStringSet  # noqa: F401
 from .colcts import FrozenStringArray  # noqa: F401
 from .colcts import StringArray  # noqa: F401
+from .descriptors import AddressDescriptor  # noqa: F401
 from .descriptors import BooleanDescriptor  # noqa: F401
+from .descriptors import DatetimeDescriptor  # noqa: F401
 from .descriptors import EncodingDescriptor  # noqa: F401
 from .descriptors import FloatDescriptor  # noqa: F401
 from .descriptors import IntegerDescriptor  # noqa: F401
+from .descriptors import IpAddressDescriptor  # noqa: F401
+from .descriptors import IpNetworkDescriptor  # noqa: F401
 from .descriptors import PathDescriptor  # noqa: F401
 from .descriptors import StringArrayDescriptor  # noqa: F401
 from .descriptors import StringDescriptor  # noqa: F401
