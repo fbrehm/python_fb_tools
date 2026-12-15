@@ -983,6 +983,7 @@ class TestDescriptors(FbToolsTestcase):
         LOG.info(self.get_method_doc())
 
         from fb_tools.descriptors import DatetimeDescriptor
+        from datetime import UTC
         from datetime import datetime
 
         LOG.debug("Testing a DatetimeDescriptor.")
@@ -1004,7 +1005,7 @@ class TestDescriptors(FbToolsTestcase):
 
         good_values = [
             datetime.now(),
-            datetime.utcfromtimestamp(0),
+            datetime.fromtimestamp(0, UTC),
             0,
             0.0,
             1796810594,

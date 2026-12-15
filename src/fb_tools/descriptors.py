@@ -50,7 +50,7 @@ from .xlate import XLATOR
 __version__ = "0.15.2"
 LOG = logging.getLogger(__name__)
 
-DEFAULT_DATETIME = datetime.datetime.utcfromtimestamp(0)
+DEFAULT_DATETIME = datetime.datetime.fromtimestamp(0, datetime.UTC)
 
 _ = XLATOR.gettext
 
@@ -900,7 +900,7 @@ class DatetimeDescriptor(BaseDescriptor):
             return val
 
         if isinstance(val, Number):
-            return datetime.datetime.utcfromtimestamp(val)
+            return datetime.datetime.fromtimestamp(val, datetime.UTC)
 
         val_str = None
         if isinstance(value, str):
