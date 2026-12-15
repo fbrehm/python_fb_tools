@@ -1002,7 +1002,7 @@ class TestDescriptors(FbToolsTestcase):
         LOG.debug(f"test_obj.test_datetime default: {test_obj.test_datetime!r}")
         self.assertIsNone(test_obj.test_datetime)
 
-        good_values = (
+        good_values = [
             datetime.now(),
             datetime.utcfromtimestamp(0),
             0,
@@ -1011,7 +1011,6 @@ class TestDescriptors(FbToolsTestcase):
             1796810594.123456,
             -1700000000,
             "2011-11-04",
-            "20111104",
             "2011-11-04T00:05:23",
             "2011-11-04T00:05:23Z",
             "20111104T000523",
@@ -1021,7 +1020,9 @@ class TestDescriptors(FbToolsTestcase):
             (2011, 11, 4),
             (2011, 11, 4, 0, 5, 23),
             (2011, 11, 4, 0, 5, 23, 283000),
-        )
+        ]
+        if sys.version_info[0] > 3 or (sys.version_info[0] == 3 and sys.version_info[1] >= 10):
+            good_values.insert(8, "20111104")
 
         for dt in good_values:
             LOG.debug(f"Testing DatetimeDescriptor with value {dt!r} ...")

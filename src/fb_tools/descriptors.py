@@ -47,7 +47,7 @@ from .common import is_sequence
 from .common import to_bool
 from .xlate import XLATOR
 
-__version__ = "0.15.1"
+__version__ = "0.15.2"
 LOG = logging.getLogger(__name__)
 
 DEFAULT_DATETIME = datetime.datetime.utcfromtimestamp(0)
@@ -158,7 +158,13 @@ class IntegerDescriptor(BaseDescriptor):
 
     # -------------------------------------------------------------------------
     def __init__(
-        self, default_value=0, lower_limit=None, upper_limit=None, blocksize=None, **kwargs
+        self,
+        default_value=0,
+        lower_limit=None,
+        upper_limit=None,
+        blocksize=None,
+        choices=None,
+        **kwargs,
     ):
         """Initialize the IntegerDescriptor descriptor."""
         kwargs["default_value"] = default_value
@@ -194,6 +200,9 @@ class IntegerDescriptor(BaseDescriptor):
             ).format(self.__class__.__name__)
             raise ValueError(msg)
 
+        self._check_choices(choices)
+        self.choices = choices
+
         # LOG.debug("kwargs: " + pp(kwargs))
         super(IntegerDescriptor, self).__init__(**kwargs)
 
@@ -204,6 +213,27 @@ class IntegerDescriptor(BaseDescriptor):
         self.upper_limit_msg = _(
             "Invalid value {{v}} of attribute {a}, must be less or equal to {m}."
         ).format(a=self.public_name, m=self.upper_limit)
+
+    # -------------------------------------------------------------------------
+    def _check_choices(self, choices):
+        """Check the choices attribute for validity."""
+        if choices is None:
+            return
+
+        if not is_sequence(choices):
+            msg = _("Invalid {c} given (not a sequence): {v!r}.").format(c="choices", v=choices)
+            raise TypeError(msg)
+
+        if not choices:
+            msg = _("Invalid {} given - empty sequence.").format("choices")
+            raise ValueError(msg)
+
+        for item in choices:
+            if not isinstance(item, int):
+                msg = _("Invalid {c} given - item {i!r} is not a {o} object.").format(
+                    c="choices", i=item, o="int"
+                )
+                raise TypeError(msg)
 
     # -------------------------------------------------------------------------
     def check_value(self, value, for_default=False):
@@ -241,6 +271,13 @@ class IntegerDescriptor(BaseDescriptor):
                     msg = _("The attribute must be a multiple of {bs}.").format(bs=self.blocksize)
                 msg += " " + _("Given: {!r}").format(int_val)
                 raise ValueError(msg)
+
+        if self.choices and int_val not in self.choices:
+            if for_default:
+                msg = _("The default value {!r} must be included in choices.").format(int_val)
+            else:
+                msg = _("The given value {!r} must be included in choices.").format(int_val)
+            raise ValueError(msg)
 
         return int_val
 
