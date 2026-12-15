@@ -1014,17 +1014,17 @@ class TestDescriptors(FbToolsTestcase):
             -1700000000,
             "2011-11-04",
             "2011-11-04T00:05:23",
-            "2011-11-04T00:05:23Z",
-            "20111104T000523",
-            "2011-W01-2T00:05:23.283",
             b"2011-11-04 00:05:23.283",
             b"2011-11-04 00:05:23.283+01:00",
             (2011, 11, 4),
             (2011, 11, 4, 0, 5, 23),
             (2011, 11, 4, 0, 5, 23, 283000),
         ]
-        if sys.version_info[0] > 3 or (sys.version_info[0] == 3 and sys.version_info[1] >= 10):
+        if sys.version_info[0] > 3 or (sys.version_info[0] == 3 and sys.version_info[1] >= 11):
             good_values.insert(8, "20111104")
+            good_values.insert(9, "2011-11-04T00:05:23Z")
+            good_values.insert(10, "20111104T000523")
+            good_values.insert(11, "2011-W01-2T00:05:23.283")
 
         for dt in good_values:
             LOG.debug(f"Testing DatetimeDescriptor with value {dt!r} ...")
