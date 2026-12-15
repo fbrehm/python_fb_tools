@@ -202,6 +202,10 @@ class TcpSocket(GenericSocket):
         @return: None
         """
         self.address = address
+        if port is None:
+            msg = _("The port of a {} object may not be None.").format(
+                self.__class__.__name__)
+            raise TypeError(msg)
         self.port = port
         self.address_family = address_family
         self.address_info_flags = address_info_flags

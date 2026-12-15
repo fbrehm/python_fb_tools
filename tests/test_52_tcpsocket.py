@@ -84,7 +84,8 @@ class TestTcpSocketHandler(FbToolsTestcase):
         if self.verbose >= 1:
             print()
         for port in (None, -100, MAX_PORT_NUMBER + 1000):
-            with self.assertRaises((TypeError, TcpSocketError)) as cm:
+            LOG.debug(f"Testing wrong port number {port!r} ...")
+            with self.assertRaises((TypeError, TcpSocketError, ValueError)) as cm:
                 sock = TcpSocket("*", port, appname=APPNAME, verbose=self.verbose)
                 LOG.debug("TcpSocket %%r: {!r}".format(sock))
             e = cm.exception
