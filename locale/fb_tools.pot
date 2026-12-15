@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fb_tools 3.3.1\n"
 "Report-Msgid-Bugs-To: frank@brehm-online.com\n"
-"POT-Creation-Date: 2026-12-09 16:36+0100\n"
+"POT-Creation-Date: 2026-12-15 17:29+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <frank@brehm-online.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -876,7 +876,7 @@ msgstr ""
 msgid "File {!r} is not a regular file."
 msgstr ""
 
-#: src/fb_tools/argparse_actions.py:259 src/fb_tools/descriptors.py:494
+#: src/fb_tools/argparse_actions.py:259 src/fb_tools/descriptors.py:531
 #, python-brace-format
 msgid "File {!r} is not writeable."
 msgstr ""
@@ -1139,8 +1139,9 @@ msgstr ""
 msgid "Invalid parameter {p!r}: {v!r}."
 msgstr ""
 
-#: src/fb_tools/colcts.py:807 src/fb_tools/collections.py:807 src/fb_tools/descriptors.py:601
-#: src/fb_tools/descriptors.py:849 src/fb_tools/descriptors.py:917 src/fb_tools/descriptors.py:996
+#: src/fb_tools/colcts.py:807 src/fb_tools/collections.py:807 src/fb_tools/descriptors.py:638
+#: src/fb_tools/descriptors.py:886 src/fb_tools/descriptors.py:954 src/fb_tools/descriptors.py:1033
+#: src/fb_tools/descriptors.py:1108
 #, python-brace-format
 msgid "Invalid coding error handler {hdlr!r} given on init of a {cls} object."
 msgstr ""
@@ -1282,226 +1283,229 @@ msgstr ""
 msgid "The attribute {!r} is set to readonly."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:173
+#: src/fb_tools/descriptors.py:179
 msgid "A block size must be a positive integer greater than zero."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:193 src/fb_tools/descriptors.py:297
+#: src/fb_tools/descriptors.py:199 src/fb_tools/descriptors.py:334
 #, python-brace-format
 msgid "The upper limit of an {} must be greater or equal to its lower_limit."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:201 src/fb_tools/descriptors.py:306
+#: src/fb_tools/descriptors.py:210 src/fb_tools/descriptors.py:343
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be greater or equal to {m}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:205 src/fb_tools/descriptors.py:317
+#: src/fb_tools/descriptors.py:214 src/fb_tools/descriptors.py:354
 #, python-brace-format
 msgid "Invalid value {{v}} of attribute {a}, must be less or equal to {m}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:237
-#, python-brace-format
-msgid "The attribute {a!r} must be a multiple of {bs}."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:241
-#, python-brace-format
-msgid "The attribute must be a multiple of {bs}."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:242
-#, python-brace-format
-msgid "Given: {!r}"
-msgstr ""
-
-#: src/fb_tools/descriptors.py:310
-#, python-brace-format
-msgid "Invalid value {{v}} of attribute {a}, must be greater to {m}."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:320
-#, python-brace-format
-msgid "Invalid value {{v}} of attribute {a}, must be less to {m}."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:397
-msgid "regular file"
-msgstr ""
-
-#: src/fb_tools/descriptors.py:398
-msgid "directory"
-msgstr ""
-
-#: src/fb_tools/descriptors.py:399
-msgid "symbolic link"
-msgstr ""
-
-#: src/fb_tools/descriptors.py:400
-msgid "Unix socket"
-msgstr ""
-
-#: src/fb_tools/descriptors.py:401
-msgid "FIFO"
-msgstr ""
-
-#: src/fb_tools/descriptors.py:402
-msgid "block device"
-msgstr ""
-
-#: src/fb_tools/descriptors.py:403
-msgid "character_device"
-msgstr ""
-
-#: src/fb_tools/descriptors.py:436
-#, python-brace-format
-msgid "Invalid file type {!r} given."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:444
-#, python-brace-format
-msgid "Properties {ma!r} and {na!r} of attribute {a!r} must not be {t} at the same time."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:459
-#, python-brace-format
-msgid "The default value of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:464
-#, python-brace-format
-msgid "The given path of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:477
-#, python-brace-format
-msgid "Object {!r} is not a concrete path."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:480
-#, python-brace-format
-msgid "Path {!r} does not exists."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:489
-#, python-brace-format
-msgid "File {!r} is not readable."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:508
-#, python-brace-format
-msgid "The default value of {a!r} must be an absolute path, given {p!r}."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:511
-#, python-brace-format
-msgid "The attribute {a!r} must be an absolute path, given {p!r}."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:519
-#, python-brace-format
-msgid "The default value of {a!r} must not be an absolute path, given {p!r}."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:523
-#, python-brace-format
-msgid "The attribute {a!r} must not be an absolute path, given {p!r}."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:531 src/fb_tools/descriptors.py:534 src/fb_tools/descriptors.py:537
-#: src/fb_tools/descriptors.py:540 src/fb_tools/descriptors.py:543 src/fb_tools/descriptors.py:546
-#: src/fb_tools/descriptors.py:551
-#, python-brace-format
-msgid "Path {p!r} is not a {t}."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:622
-#, python-brace-format
-msgid "The properties {lc!r} and {uc!r} of attribute {a!r} must not be set to {w} at the same time."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:634
+#: src/fb_tools/descriptors.py:224 src/fb_tools/descriptors.py:671
 #, python-brace-format
 msgid "Invalid {c} given (not a sequence): {v!r}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:638
+#: src/fb_tools/descriptors.py:228 src/fb_tools/descriptors.py:675
 #, python-brace-format
 msgid "Invalid {} given - empty sequence."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:643
+#: src/fb_tools/descriptors.py:233 src/fb_tools/descriptors.py:680
 #, python-brace-format
 msgid "Invalid {c} given - item {i!r} is not a {o} object."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:651
+#: src/fb_tools/descriptors.py:267
 #, python-brace-format
-msgid "Invalid {c} given - item {i!r} has non lowcase characters."
+msgid "The attribute {a!r} must be a multiple of {bs}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:658
+#: src/fb_tools/descriptors.py:271
 #, python-brace-format
-msgid "Invalid {c} given - item {i!r} has non upcase characters."
+msgid "The attribute must be a multiple of {bs}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:677 src/fb_tools/descriptors.py:941 src/fb_tools/descriptors.py:1020
+#: src/fb_tools/descriptors.py:272
 #, python-brace-format
-msgid "Invalid type {typ} of {v!r} as default value for attribute {a!r}."
+msgid "Given: {!r}"
 msgstr ""
 
-#: src/fb_tools/descriptors.py:680 src/fb_tools/descriptors.py:944 src/fb_tools/descriptors.py:1023
-#, python-brace-format
-msgid "Invalid type {typ} of {v!r} given for attribute {a!r}."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:695
-#, python-brace-format
-msgid "The default value of ttribute {a!r} must not be empty."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:699 src/fb_tools/descriptors.py:956 src/fb_tools/descriptors.py:1035
-#, python-brace-format
-msgid "The attribute {a!r} must not be empty."
-msgstr ""
-
-#: src/fb_tools/descriptors.py:704
+#: src/fb_tools/descriptors.py:277 src/fb_tools/descriptors.py:741
 #, python-brace-format
 msgid "The default value {!r} must be included in choices."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:706
+#: src/fb_tools/descriptors.py:279 src/fb_tools/descriptors.py:743
 #, python-brace-format
 msgid "The given value {!r} must be included in choices."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:711
+#: src/fb_tools/descriptors.py:347
+#, python-brace-format
+msgid "Invalid value {{v}} of attribute {a}, must be greater to {m}."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:357
+#, python-brace-format
+msgid "Invalid value {{v}} of attribute {a}, must be less to {m}."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:434
+msgid "regular file"
+msgstr ""
+
+#: src/fb_tools/descriptors.py:435
+msgid "directory"
+msgstr ""
+
+#: src/fb_tools/descriptors.py:436
+msgid "symbolic link"
+msgstr ""
+
+#: src/fb_tools/descriptors.py:437
+msgid "Unix socket"
+msgstr ""
+
+#: src/fb_tools/descriptors.py:438
+msgid "FIFO"
+msgstr ""
+
+#: src/fb_tools/descriptors.py:439
+msgid "block device"
+msgstr ""
+
+#: src/fb_tools/descriptors.py:440
+msgid "character_device"
+msgstr ""
+
+#: src/fb_tools/descriptors.py:473
+#, python-brace-format
+msgid "Invalid file type {!r} given."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:481
+#, python-brace-format
+msgid "Properties {ma!r} and {na!r} of attribute {a!r} must not be {t} at the same time."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:496
+#, python-brace-format
+msgid "The default value of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:501
+#, python-brace-format
+msgid "The given path of {a!r} {p!r} is a WindowsPath, but a PosixPath is required."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:514
+#, python-brace-format
+msgid "Object {!r} is not a concrete path."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:517
+#, python-brace-format
+msgid "Path {!r} does not exists."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:526
+#, python-brace-format
+msgid "File {!r} is not readable."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:545
+#, python-brace-format
+msgid "The default value of {a!r} must be an absolute path, given {p!r}."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:548
+#, python-brace-format
+msgid "The attribute {a!r} must be an absolute path, given {p!r}."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:556
+#, python-brace-format
+msgid "The default value of {a!r} must not be an absolute path, given {p!r}."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:560
+#, python-brace-format
+msgid "The attribute {a!r} must not be an absolute path, given {p!r}."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:568 src/fb_tools/descriptors.py:571 src/fb_tools/descriptors.py:574
+#: src/fb_tools/descriptors.py:577 src/fb_tools/descriptors.py:580 src/fb_tools/descriptors.py:583
+#: src/fb_tools/descriptors.py:588
+#, python-brace-format
+msgid "Path {p!r} is not a {t}."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:659
+#, python-brace-format
+msgid "The properties {lc!r} and {uc!r} of attribute {a!r} must not be set to {w} at the same time."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:688
+#, python-brace-format
+msgid "Invalid {c} given - item {i!r} has non lowcase characters."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:695
+#, python-brace-format
+msgid "Invalid {c} given - item {i!r} has non upcase characters."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:714 src/fb_tools/descriptors.py:978 src/fb_tools/descriptors.py:1057
+#: src/fb_tools/descriptors.py:1132
+#, python-brace-format
+msgid "Invalid type {typ} of {v!r} as default value for attribute {a!r}."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:717 src/fb_tools/descriptors.py:981 src/fb_tools/descriptors.py:1060
+#: src/fb_tools/descriptors.py:1135
+#, python-brace-format
+msgid "Invalid type {typ} of {v!r} given for attribute {a!r}."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:732
+#, python-brace-format
+msgid "The default value of ttribute {a!r} must not be empty."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:736 src/fb_tools/descriptors.py:993 src/fb_tools/descriptors.py:1072
+#: src/fb_tools/descriptors.py:1147
+#, python-brace-format
+msgid "The attribute {a!r} must not be empty."
+msgstr ""
+
+#: src/fb_tools/descriptors.py:748
 #, python-brace-format
 msgid "Value {val!r} for attribute {a!r} does not match pattern {p!r}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:749
+#: src/fb_tools/descriptors.py:786
 #, python-brace-format
 msgid "Unknown parameter {p!r} givin on init af a {c}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:813
+#: src/fb_tools/descriptors.py:850
 #, python-brace-format
 msgid "Value {v!r} of attribute {a!r} must be a {s!r} object, but is a {c!r} object instead."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:880
+#: src/fb_tools/descriptors.py:917
 #, python-brace-format
 msgid "Invalid default value {v!r} for attribute{a}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:882
+#: src/fb_tools/descriptors.py:919
 #, python-brace-format
 msgid "Invalid value {v!r} for attribute{a}."
 msgstr ""
 
-#: src/fb_tools/descriptors.py:952 src/fb_tools/descriptors.py:1031
+#: src/fb_tools/descriptors.py:989 src/fb_tools/descriptors.py:1068 src/fb_tools/descriptors.py:1143
 #, python-brace-format
 msgid "The default value of attribute {a!r} must not be empty."
 msgstr ""
@@ -2552,148 +2556,143 @@ msgstr ""
 msgid "Closing the {cls} {name} ..."
 msgstr ""
 
-#: src/fb_tools/socket_obj/tcp.py:95
+#: src/fb_tools/socket_obj/tcp.py:100
 #, python-brace-format
 msgid "The TCP port number must be a positive integer value, not {!r}."
 msgstr ""
 
-#: src/fb_tools/socket_obj/tcp.py:96
+#: src/fb_tools/socket_obj/tcp.py:101
 #, python-brace-format
 msgid "The TCP port number must be less than or equal to {max}, not {cur!r}."
 msgstr ""
 
-#: src/fb_tools/socket_obj/tcp.py:314
+#: src/fb_tools/socket_obj/tcp.py:206
+#, python-brace-format
+msgid "The port of a {} object may not be None."
+msgstr ""
+
+#: src/fb_tools/socket_obj/tcp.py:309
 msgid "Cannot connect to an undefined IP address or hostname."
 msgstr ""
 
-#: src/fb_tools/socket_obj/tcp.py:319
+#: src/fb_tools/socket_obj/tcp.py:314
 #, python-brace-format
 msgid "Connecting to address {addr!r}, port {port} by TCP ..."
 msgstr ""
 
-#: src/fb_tools/socket_obj/tcp.py:325
+#: src/fb_tools/socket_obj/tcp.py:320
 #, python-brace-format
 msgid "The socket is already connected to {addr!r}, port {port}."
 msgstr ""
 
-#: src/fb_tools/socket_obj/tcp.py:331 src/fb_tools/socket_obj/tcp.py:424
+#: src/fb_tools/socket_obj/tcp.py:326 src/fb_tools/socket_obj/tcp.py:419
 #, python-brace-format
 msgid "The application is already bonded to address {addr!r}, port {port}."
 msgstr ""
 
-#: src/fb_tools/socket_obj/tcp.py:359 src/fb_tools/socket_obj/tcp.py:452
+#: src/fb_tools/socket_obj/tcp.py:354 src/fb_tools/socket_obj/tcp.py:447
 #, python-brace-format
 msgid "No valid address for host {!r} found."
 msgstr ""
 
-#: src/fb_tools/socket_obj/tcp.py:416
+#: src/fb_tools/socket_obj/tcp.py:411
 #, python-brace-format
 msgid "Creating a listening TCP socket on address {addr!r}, port {port} ..."
 msgstr ""
 
-#: src/fb_tools/socket_obj/tcp.py:420
+#: src/fb_tools/socket_obj/tcp.py:415
 #, python-brace-format
 msgid "The socket is already connected to address {addr!r}, port {port}."
 msgstr ""
 
-#: src/fb_tools/socket_obj/tcp.py:449
+#: src/fb_tools/socket_obj/tcp.py:444
 msgid "Got socket addresses:"
 msgstr ""
 
-#: src/fb_tools/socket_obj/tcp.py:466
+#: src/fb_tools/socket_obj/tcp.py:461
 #, python-brace-format
 msgid "Binding to socket address {!r}."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:61
+#: src/fb_tools/socket_obj/unix.py:64
 #, python-brace-format
 msgid "The Unix socket file {!r} was not found."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:77
+#: src/fb_tools/socket_obj/unix.py:80
 #, python-brace-format
 msgid "Invalid permissions to connect to Unix socket {!r}."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:235
+#: src/fb_tools/socket_obj/unix.py:225
 msgid "A UNIX socket filename may not be None."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:240
+#: src/fb_tools/socket_obj/unix.py:235
 #, python-brace-format
 msgid "The UNIX socket filename {!r} must be an absolute filename."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:260
+#: src/fb_tools/socket_obj/unix.py:254
 #, python-brace-format
 msgid "Wrong socket mode {!r}:"
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:296
-#, python-brace-format
-msgid "Invalid UID {!r} for socket owner given."
-msgstr ""
-
-#: src/fb_tools/socket_obj/unix.py:314
+#: src/fb_tools/socket_obj/unix.py:297
 #, python-brace-format
 msgid "Username {!r} as the owner for the UNIX socket file not found."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:349
-#, python-brace-format
-msgid "Invalid GID {!r} for socket file group given."
-msgstr ""
-
-#: src/fb_tools/socket_obj/unix.py:367
+#: src/fb_tools/socket_obj/unix.py:332
 #, python-brace-format
 msgid "Groupname {!r} as the group for the UNIX socket file not found."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:436
+#: src/fb_tools/socket_obj/unix.py:378
 #, python-brace-format
 msgid "Removing socket file {!r} ..."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:445
+#: src/fb_tools/socket_obj/unix.py:387
 #, python-brace-format
 msgid "Connecting to Unix Domain Socket {!r} ..."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:448 src/fb_tools/socket_obj/unix.py:519
+#: src/fb_tools/socket_obj/unix.py:390 src/fb_tools/socket_obj/unix.py:461
 #, python-brace-format
 msgid "The socket is already connected to {!r} ..."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:452 src/fb_tools/socket_obj/unix.py:523
+#: src/fb_tools/socket_obj/unix.py:394 src/fb_tools/socket_obj/unix.py:465
 #, python-brace-format
 msgid "The application is already bonded to {!r} ..."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:463
+#: src/fb_tools/socket_obj/unix.py:405
 #, python-brace-format
 msgid "Error connecting to Unix Socket {sock!r}: {e}"
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:481
+#: src/fb_tools/socket_obj/unix.py:423
 #, python-brace-format
 msgid "Setting permissions of {sock!r} to 0o{mode} ..."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:497
+#: src/fb_tools/socket_obj/unix.py:439
 msgid "Only root may change the ownership of a socket."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:501
+#: src/fb_tools/socket_obj/unix.py:443
 #, python-brace-format
 msgid "Setting owner and group of {sock!r} to {uid}:{gid} ({owner}:{group}) ..."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:516
+#: src/fb_tools/socket_obj/unix.py:458
 #, python-brace-format
 msgid "Creating and bind to Unix Socket {!r} ..."
 msgstr ""
 
-#: src/fb_tools/socket_obj/unix.py:539
+#: src/fb_tools/socket_obj/unix.py:481
 #, python-brace-format
 msgid "Start listening on socket with a queue size of {}."
 msgstr ""
