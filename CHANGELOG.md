@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0] - 2026-12-16
+
+### Added
+
+* Adding claases `FrozenStringArray` and `StringArray` to module `fb_tools.colcts`
+  providing a redonly and a red/write list of strings with some predefined
+  properties, like `lowcase`, `upcase`, `stripped`, `not_empty` and `raise_on_non_str`.
+  Those properties are garantied for all items of those lists.
+* Adding module `fb_tools.descriptors` for providing the descriptors `BaseDescriptor`,
+  `AddressDescriptor`, `BooleanDescriptor`, `DatetimeDescriptor`, `EncodingDescriptor`,
+  `FloatDescriptor`, `IntegerDescriptor`, `IpAddressDescriptor`, `IpNetworkDescriptor`,
+  `PathDescriptor`, `StringArrayDescriptor`, `StringDescriptor` and
+  `VersionDescriptor`.
+* Adding attribute `encoding` to class `HandlingObject` in module `fb_tools.handling_obj`.
+
 ## [3.3.1] - 2026-10-22
 
 ### Fixed
@@ -1025,6 +1040,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Initial commit.
 
 
+[4.0.0]: https://github.com/fbrehm/python_fb_tools/compare/3.3.1...4.0.0
 [3.3.1]: https://github.com/fbrehm/python_fb_tools/compare/3.3.0...3.3.1
 [3.3.0]: https://github.com/fbrehm/python_fb_tools/compare/3.2.1...3.3.0
 [3.2.1]: https://github.com/fbrehm/python_fb_tools/compare/3.2.0...3.2.1

@@ -5,6 +5,9 @@
 
 These descriptors may be used for data properties in classes.
 
+Descriptors let objects customize attribute lookup, storage, and deletion.
+(See https://docs.python.org/3/howto/descriptor.html#descriptorhowto)
+
 @author: Frank Brehm
 @contact: frank@brehm-online.com
 @copyright: © 2019 - 2026 Frank Brehm, Berlin
@@ -47,7 +50,7 @@ from .common import is_sequence
 from .common import to_bool
 from .xlate import XLATOR
 
-__version__ = "0.15.2"
+__version__ = "1.0.0"
 LOG = logging.getLogger(__name__)
 
 DEFAULT_DATETIME = datetime.datetime.fromtimestamp(0, datetime.timezone.utc)
@@ -60,9 +63,6 @@ _ = XLATOR.gettext
 class BaseDescriptor:
     """
     Base descriptor as the parent of all following descriptors in this module.
-
-    Descriptors let objects customize attribute lookup, storage, and deletion.
-    (See https://docs.python.org/3/howto/descriptor.html#descriptorhowto)
 
     It provides the following properties:
 
@@ -154,7 +154,21 @@ class BaseDescriptor:
 
 # =============================================================================
 class IntegerDescriptor(BaseDescriptor):
-    """Descriptor for an integer attribute."""
+    """
+    Descriptor for an integer attribute.
+
+    It provides the following attributes additional to them of the BaseDescriptor:
+
+    * lower_limit - if set (to an integer value), then the value of the descriptor
+                    must be equal to or greater than this limit.
+    * upper_limit - if set (to an integer value), then the value of the descriptor
+                    must be equal to or less than this limit.
+    * blocksize   - if set to a positive integer value greater than zero, than the
+                    value of the descriptor must be a multiple of this blocksize.
+    * choices     - if set to an iterable (list or tuple or similar object) containing
+                    only integer values, than the value of the descriptor must be one
+                    of the itms of the iterable.
+    """
 
     # -------------------------------------------------------------------------
     def __init__(
@@ -284,7 +298,22 @@ class IntegerDescriptor(BaseDescriptor):
 
 # =============================================================================
 class FloatDescriptor(BaseDescriptor):
-    """Descriptor for an float field."""
+    """
+    Descriptor for an float attribute.
+
+    It provides the following attributes additional to them of the BaseDescriptor:
+
+    * lower_limit         - if set (to a float value), then the value of the descriptor
+                            must be greater than this level, or, if include_lower_limit was
+                            set to True, it may be equal to this level.
+    * include_lower_limit - flag, whether the value of the descriptor may be equal to the
+                            lower_limit or not (if this one was set).
+    * upper_limit         - if set (to a float value), then the value of the descriptor
+                            must be less than this level, or, if include_upper_limit was set
+                            to True, it may be equal to this level.
+    * include_upper_limit - flag, whether the value of the descriptor may be equal to the
+                            upper_limit or not (if this one was set).
+    """
 
     # -------------------------------------------------------------------------
     def __init__(
@@ -388,7 +417,16 @@ class FloatDescriptor(BaseDescriptor):
 
 # =============================================================================
 class BooleanDescriptor(BaseDescriptor):
-    """Descriptor for a boolean attribute."""
+    """
+    Descriptor for a boolean attribute.
+
+    This descriptor has no additional attributes to them of the BaseDescriptor.
+
+    The value of this attribute may be set to a boolean valuue or to a arbirary value,
+    which can easily be interpreted as a boolean value, like the numbers 0 and 1, or the strings
+    "true", "false", "yes", "no" and so on. In the latter case it will be converted
+    to a boolean value.
+    """
 
     # -------------------------------------------------------------------------
     def __init__(self, default_value=False, **kwargs):
@@ -408,7 +446,33 @@ class BooleanDescriptor(BaseDescriptor):
 
 # =============================================================================
 class PathDescriptor(BaseDescriptor):
-    """Descriptor for a field containing a common file path."""
+    """
+    Descriptor for a field containing a common file path.
+
+    It provides the following attributes additional to them of the BaseDescriptor:
+
+    * must_absolute - flag, that the value of the descriptor must be an absolute path.
+                      It is mutually exclusive to 'not_absolute',
+    * not_absolute  - flag, that the value of the descriptor must not be an absolute path.
+                      It is mutually exclusive to 'must_absolute'.
+    * posix         - flag, that the given Path like object as the value of the descriptor
+                      must be a PosixPath or PurePosixPath object, and not a WindowsPath.
+                      Caution: this check does not work, if the value is given as a string
+                      object, and not a Path like object. So the value 'C:\User\uhu.txt'
+                      given in a Linux environment will be accepted as a valid value.
+    * pure_path     - flag to handle the value as a PurePath and not as a concrete path.
+                      That means, that all methods like stat(), exists() a.s.o. cannot be
+                      executed with this path.
+    * must_exists   - the given value must be an existing path in the filesystem.
+    * filetype      - if given as one of "file", "dir", "symlink", "socket", "fifo",
+                      "block_device" or "character_device", and the value is an existing
+                      path in the file system, than the file type of this path will be checked
+                      against this attribute.
+    * readable      - if set and the value is an existing path in the file system, this path
+                      must be readable for the effective user.
+    * writeable     - if set and the value is an existing path in the file system, this path
+                      must be writeable for the effective user.
+    """
 
     valid_types = {
         "f": "file",
@@ -521,13 +585,17 @@ class PathDescriptor(BaseDescriptor):
             if self.filetype is not None and path.exists():
                 self._check_filetype(path)
 
+            eids = False
+            if os.supports_effective_ids:
+                eids = True
+
             if path.exists() and self.readable:
-                if not os.access(path, os.R_OK):
+                if not os.access(path, os.R_OK, effective_ids=eids):
                     msg = _("File {!r} is not readable.").format(str(path))
                     raise PermissionError(msg)
 
             if path.exists() and self.writeable:
-                if not os.access(path, os.W_OK):
+                if not os.access(path, os.W_OK, effective_ids=eids):
                     msg = _("File {!r} is not writeable.").format(str(path))
                     raise PermissionError(msg)
 

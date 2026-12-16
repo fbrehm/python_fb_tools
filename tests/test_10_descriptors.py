@@ -15,6 +15,7 @@ import re
 import sys
 from ipaddress import ip_address
 from ipaddress import ip_network
+from pathlib import Path
 from pathlib import PurePath
 from pathlib import PureWindowsPath
 
@@ -692,6 +693,49 @@ class TestDescriptors(FbToolsTestcase):
             test_obj_file.test_path = test_file
         e = cm.exception
         LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
+
+        etc_passwd = Path("/etc/passwd")
+        etc_shadow = Path("/etc/shadow")
+        if self.verbose > 1:
+            print()
+        if os.geteuid():
+            LOG.debug("Testing a PathDescriptor on unreadable and unwriteable paths...")
+
+            class TestClassReadable:
+
+                test_path = PathDescriptor(
+                    name="test_path", maybe_none=True, readable=True, default_value=None
+                )
+
+                def __init__(myself):
+                    """Init TestClassReadable."""
+                    myself.test_path = None
+
+            class TestClassWriteable:
+
+                test_path = PathDescriptor(
+                    name="test_path", maybe_none=True, writeable=True, default_value=None
+                )
+
+                def __init__(myself):
+                    """Init TestClassWriteable."""
+                    myself.test_path = None
+
+            if etc_shadow.exists():
+                test_obj = TestClassReadable()
+                with self.assertRaises(PermissionError) as cm:
+                    test_obj.test_path = etc_shadow
+                e = cm.exception
+                LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
+
+            if etc_passwd.exists():
+                test_obj = TestClassWriteable()
+                with self.assertRaises(PermissionError) as cm:
+                    test_obj.test_path = etc_passwd
+                e = cm.exception
+                LOG.debug("{cls} raised: {e}".format(cls=e.__class__.__name__, e=e))
+        else:
+            LOG.debug("Cannot test readable/writeable path tests as root.")
 
     # -------------------------------------------------------------------------
     def test_string_descriptor(self):
