@@ -35,7 +35,7 @@ from .common import to_bool
 from .errors import FbError
 from .xlate import XLATOR
 
-__version__ = "2.2.0"
+__version__ = "2.2.1"
 LOG = logging.getLogger(__name__)
 
 _ = XLATOR.gettext
@@ -701,7 +701,29 @@ class CIStringSet(MutableSet, FrozenCIStringSet):
 
 # =============================================================================
 class FrozenStringArray(Sequence, FbGenericBaseObject):
-    """A readonly list, where all items are strings."""
+    """
+    A readonly list, where all items are guaranteed to be native Python str objects.
+
+    The following attributes are provided:
+
+    * lowcase          - Convert all characters of the items into lowcase.
+                         It is mutually exclusive to 'upcase'.
+    * upcase           - Convert all characters of the items into upcase.
+                         It is mutually exclusive to 'downcase'.
+    * stripped         - Strip the items (on both ends).
+    * not_empty        - The items must not be empty strings.
+                         If 'stripped' is False, and a string of at least one whitespace is
+                         assigned, then the item will be considered as not empty.
+    * raise_on_non_str - handles assignments of a value to an item, which is neither a str, byte
+                         nor a bytearray. If it is True, a TypeError is raised, otherwise
+                         the item will by typecasted into a str object.
+    * choices          - if set to an iterable (list or tuple or similar object) containing
+                         only str values, than the items must be one of the items of the iterable.
+    * encoding         - The encoding used for decoding, if a byte or bytearray will be assigned.
+    * error_handler    - The error handler used for decoding, if a byte or bytearray will
+                         be assigned. For valid arror handlers see:
+                         https://docs.python.org/3/library/codecs.html#error-handlers
+    """
 
     default_encoding = DEFAULT_ENCODING
     default_coding_error_handler = DEFAULT_CODING_ERROR_HANDLER
@@ -987,7 +1009,11 @@ class FrozenStringArray(Sequence, FbGenericBaseObject):
 
 # =============================================================================
 class StringArray(MutableSequence, FrozenStringArray):
-    """A list, where all items are strings."""
+    """
+    A list, where all items are guaranteed to be native Python str objects.
+
+    It provides exactly the same attributes than the FrozenStringArray.
+    """
 
     # -------------------------------------------------------------------------
     def __setitem__(self, index, item):

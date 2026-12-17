@@ -868,21 +868,21 @@ class StringArrayDescriptor(BaseDescriptor):
 
     It provides the following attributes additional to them of the BaseDescriptor:
 
-    * lowcase          - Convert all characters of the values of the  into lowcase on assigning.
+    * lowcase          - Convert all characters of the values into lowcase on assigning.
                          It is mutually exclusive to 'upcase'.
-    * upcase           - Convert all characters of the value into upcase on assigning.
+    * upcase           - Convert all characters of the values into upcase on assigning.
                          It is mutually exclusive to 'downcase'.
-    * stripped         - Strip the value (on both ends) on assigning.
-    * not_empty        - The assigned value must not be an empty string. A None value is
+    * stripped         - Strip the values (on both ends) on assigning.
+    * not_empty        - The assigned values must not be an empty string. A None value is
                          a different thing and will be controlled by the 'maybe_none' attribute.
                          If 'stripped' is False, and a string of at least one whitespace is
                          assigned, then the value will be considered as not empty.
-    * raise_on_non_str - handles assignments of a value, which is neither a None, str, byte
+    * raise_on_non_str - handles assignments of aan item, which is neither a None, str, byte
                          nor a bytearray. If it is True, a TypeError is raised, otherwise
-                         the value will by typecasted into a str object.
+                         the item will by typecasted into a str object.
     * choices          - if set to an iterable (list or tuple or similar object) containing
-                         only str values, than the value of the descriptor must be one
-                         of the itms of the iterable.
+                         only str values, than the items of the descriptor must be one
+                         of the items of the iterable.
     * encoding         - The encoding used for decoding, if a byte or bytearray will be assigned.
     * error_handler    - The error handler used for decoding, if a byte or bytearray will
                          be assigned. For valid arror handlers see:
