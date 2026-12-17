@@ -17,6 +17,7 @@ from __future__ import absolute_import
 
 # Standard modules
 import codecs
+import copy
 import datetime
 import logging
 import os
@@ -50,7 +51,7 @@ from .common import is_sequence
 from .common import to_bool
 from .xlate import XLATOR
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 LOG = logging.getLogger(__name__)
 
 DEFAULT_DATETIME = datetime.datetime.fromtimestamp(0, datetime.timezone.utc)
@@ -661,7 +662,39 @@ class PathDescriptor(BaseDescriptor):
 
 # =============================================================================
 class StringDescriptor(BaseDescriptor):
-    """Descriptor for a string field."""
+    """
+    Descriptor for a string attribute.
+
+    The value of this decriptor is always a native Python str object (except the None
+    value is allowed).
+
+    So if a bytes or bytearray object is assigned, it will be decoded to a str object with
+    the encoding and error handler of the init of this descriptor.
+
+    It provides the following attributes additional to them of the BaseDescriptor:
+
+    * lowcase          - Convert all characters of the value into lowcase on assigning.
+                         It is mutually exclusive to 'upcase'.
+    * upcase           - Convert all characters of the value into upcase on assigning.
+                         It is mutually exclusive to 'downcase'.
+    * stripped         - Strip the value (on both ends) on assigning.
+    * not_empty        - The assigned value must not be an empty string. A None value is
+                         a different thing and will be controlled by the 'maybe_none' attribute.
+                         If 'stripped' is False, and a string of at least one whitespace is
+                         assigned, then the value will be considered as not empty.
+    * raise_on_non_str - handles assignments of a value, which is neither a None, str, bytes
+                         nor a bytearray object. If it is True, a TypeError is raised, otherwise
+                         the value will by typecasted into a str object.
+    * choices          - if set to an iterable (list or tuple or similar object) containing
+                         only str values, than the value of the descriptor must be one
+                         of the itms of the iterable.
+    * encoding         - The encoding used for decoding, if a byte or bytearray will be assigned.
+    * error_handler    - The error handler used for decoding, if a byte or bytearray will
+                         be assigned. For valid arror handlers see:
+                         https://docs.python.org/3/library/codecs.html#error-handlers
+    * re_pattern       - If set, it must be a compiled regular expression, which will be used
+                         for checking the value on assigning it.
+    """
 
     default_encoding = DEFAULT_ENCODING
     default_coding_error_handler = DEFAULT_CODING_ERROR_HANDLER
@@ -823,7 +856,38 @@ class StringDescriptor(BaseDescriptor):
 
 # =============================================================================
 class StringArrayDescriptor(BaseDescriptor):
-    """Descriptor for an attribute of an array of strings."""
+    """
+    Descriptor for an attribute of an array of strings.
+
+    Internally a fb_tools.colcts.FrozenStringArray or fb_tools.colcts.StringArray will be
+    used to store the value of this descriptor (which one depends on the attribute
+    'readonly' of this descriptor).
+
+    The value, which should be assigned, must be an iterable, where its items are
+    handled like a StringDescriptor decorator.
+
+    It provides the following attributes additional to them of the BaseDescriptor:
+
+    * lowcase          - Convert all characters of the values of the  into lowcase on assigning.
+                         It is mutually exclusive to 'upcase'.
+    * upcase           - Convert all characters of the value into upcase on assigning.
+                         It is mutually exclusive to 'downcase'.
+    * stripped         - Strip the value (on both ends) on assigning.
+    * not_empty        - The assigned value must not be an empty string. A None value is
+                         a different thing and will be controlled by the 'maybe_none' attribute.
+                         If 'stripped' is False, and a string of at least one whitespace is
+                         assigned, then the value will be considered as not empty.
+    * raise_on_non_str - handles assignments of a value, which is neither a None, str, byte
+                         nor a bytearray. If it is True, a TypeError is raised, otherwise
+                         the value will by typecasted into a str object.
+    * choices          - if set to an iterable (list or tuple or similar object) containing
+                         only str values, than the value of the descriptor must be one
+                         of the itms of the iterable.
+    * encoding         - The encoding used for decoding, if a byte or bytearray will be assigned.
+    * error_handler    - The error handler used for decoding, if a byte or bytearray will
+                         be assigned. For valid arror handlers see:
+                         https://docs.python.org/3/library/codecs.html#error-handlers
+    """
 
     class_params = StringArray.class_param_names
 
@@ -875,7 +939,14 @@ class StringArrayDescriptor(BaseDescriptor):
 
 # =============================================================================
 class VersionDescriptor(BaseDescriptor):
-    """Descriptor for a version attribute."""
+    """
+    Descriptor for a version attribute.
+
+    It provides a semver.Version object as the value.
+    On assigning a str object, this will be typecasted into a semver.Version object.
+
+    This descriptor has no additional attributes to them of the BaseDescriptor.
+    """
 
     # -------------------------------------------------------------------------
     def __init__(self, default_value="0.0.0", **kwargs):
@@ -898,7 +969,16 @@ class VersionDescriptor(BaseDescriptor):
 
 # =============================================================================
 class EncodingDescriptor(BaseDescriptor):
-    """Descriptor for a encoding attribute."""
+    """
+    Descriptor for a encoding attribute.
+
+    This descriptor keeps as value a str object, which can be used for decoding
+    bytes or bytearray objects into str objects.
+
+    On assigning a value to the descriptor the correct caconical name of this encoding
+    by a lookup in the codecs package. So if e.g. 'latin1' should be assigned, the
+    the encoding gets as value 'iso8859-1', which is the canonical name of 'latin1'.
+    """
 
     # -------------------------------------------------------------------------
     def __init__(self, default_value=DEFAULT_ENCODING, **kwargs):
@@ -926,7 +1006,31 @@ class EncodingDescriptor(BaseDescriptor):
 
 # =============================================================================
 class DatetimeDescriptor(BaseDescriptor):
-    """Descriptor for a datetime attribute."""
+    """
+    Descriptor for a datetime attribute.
+
+    This descriptor keeps a datetime.datetime object as its value in the end.
+
+    You may assign different kinds of values to this descriptor.
+    On assigning a datetime.datetime object, this will be taken as the value.
+    On assigning a datetime.date object a datetime.datetime object with this date and a time
+    of 00:00 will be taken.
+    On assigning a str, bytes or bytearray object it will be tries to interprete this
+    as a ISO 8601 formatted date string. Until Python 3.10 only correct ISO 8601 formatted
+    strings are accepted, since Python 3.11 some more formats are accepted.
+    On assigning a numeric value (int or float), this will be interpreted as a
+    UNIX timestamp in the time zone UTC.
+    On assigning a list or tuple this will be used as a argument list for constructing a
+    datetime.datetime object.
+    Assigning a value of another class lead to a TypeError.
+
+    It provides the following attributes additional to them of the BaseDescriptor:
+
+    * encoding      - The encoding used for decoding, if a byte or bytearray will be assigned.
+    * error_handler - The error handler used for decoding, if a byte or bytearray will
+                      be assigned. For valid arror handlers see:
+                      https://docs.python.org/3/library/codecs.html#error-handlers
+    """
 
     default_encoding = DEFAULT_ENCODING
     default_coding_error_handler = DEFAULT_CODING_ERROR_HANDLER
@@ -965,7 +1069,10 @@ class DatetimeDescriptor(BaseDescriptor):
             return None
 
         if isinstance(val, datetime.datetime):
-            return val
+            return copy.copy(val)
+
+        if isinstance(val, datetime.date):
+            return datetime.datetime(val.year, val.month, val.day)
 
         if isinstance(val, Number):
             return datetime.datetime.fromtimestamp(val, datetime.timezone.utc)

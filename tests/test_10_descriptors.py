@@ -1063,6 +1063,7 @@ class TestDescriptors(FbToolsTestcase):
             (2011, 11, 4),
             (2011, 11, 4, 0, 5, 23),
             (2011, 11, 4, 0, 5, 23, 283000),
+            datetime.date.today(),
         ]
         if sys.version_info[0] > 3 or (sys.version_info[0] == 3 and sys.version_info[1] >= 11):
             good_values.insert(8, "20111104")
