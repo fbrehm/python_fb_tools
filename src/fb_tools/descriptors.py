@@ -51,7 +51,7 @@ from .common import is_sequence
 from .common import to_bool
 from .xlate import XLATOR
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 LOG = logging.getLogger(__name__)
 
 DEFAULT_DATETIME = datetime.datetime.fromtimestamp(0, datetime.timezone.utc)
@@ -1102,7 +1102,14 @@ class AddressDescriptor(BaseDescriptor):
     """
     Descriptor for a hostname or IP address.
 
-    The provided value is either an IPv4Address, an IPv6Address or a str (hostname).
+    The provided value is either an IPv4Address, an IPv6Address or a str (as a hostname).
+
+    It provides the following attributes additional to them of the BaseDescriptor:
+
+    * encoding      - The encoding used for decoding, if a byte or bytearray will be assigned.
+    * error_handler - The error handler used for decoding, if a byte or bytearray will
+                      be assigned. For valid arror handlers see:
+                      https://docs.python.org/3/library/codecs.html#error-handlers
     """
 
     default_encoding = DEFAULT_ENCODING
@@ -1182,6 +1189,13 @@ class IpAddressDescriptor(BaseDescriptor):
     Descriptor for an IP address.
 
     The provided value is either an IPv4Address or an IPv6Address.
+
+    It provides the following attributes additional to them of the BaseDescriptor:
+
+    * encoding      - The encoding used for decoding, if a byte or bytearray will be assigned.
+    * error_handler - The error handler used for decoding, if a byte or bytearray will
+                      be assigned. For valid arror handlers see:
+                      https://docs.python.org/3/library/codecs.html#error-handlers
     """
 
     default_encoding = DEFAULT_ENCODING
@@ -1257,6 +1271,13 @@ class IpNetworkDescriptor(BaseDescriptor):
     Descriptor for a hostname or IP address.
 
     The provided value is either an IPv4Network or an IPv6Network.
+
+    It provides the following attributes additional to them of the BaseDescriptor:
+
+    * encoding      - The encoding used for decoding, if a byte or bytearray will be assigned.
+    * error_handler - The error handler used for decoding, if a byte or bytearray will
+                      be assigned. For valid arror handlers see:
+                      https://docs.python.org/3/library/codecs.html#error-handlers
     """
 
     default_encoding = DEFAULT_ENCODING
