@@ -458,7 +458,7 @@ class PathDescriptor(BaseDescriptor):
     * posix         - flag, that the given Path like object as the value of the descriptor
                       must be a PosixPath or PurePosixPath object, and not a WindowsPath.
                       Caution: this check does not work, if the value is given as a string
-                      object, and not a Path like object. So the value 'C:\User\uhu.txt'
+                      object, and not a Path like object. So the value 'C:\\User\\uhu.txt'
                       given in a Linux environment will be accepted as a valid value.
     * pure_path     - flag to handle the value as a PurePath and not as a concrete path.
                       That means, that all methods like stat(), exists() a.s.o. cannot be
