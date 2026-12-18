@@ -5,11 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [4.0.0] - 2026-12-16
+## [4.0.0] - 2026-12-18
 
 ### Added
 
-* Adding claases `FrozenStringArray` and `StringArray` to module `fb_tools.colcts`
+* Adding classes `FrozenStringArray` and `StringArray` to module `fb_tools.colcts`
   providing a redonly and a red/write list of strings with some predefined
   properties, like `lowcase`, `upcase`, `stripped`, `not_empty` and `raise_on_non_str`.
   Those properties are garantied for all items of those lists.
@@ -19,6 +19,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `PathDescriptor`, `StringArrayDescriptor`, `StringDescriptor` and
   `VersionDescriptor`.
 * Adding attribute `encoding` to class `HandlingObject` in module `fb_tools.handling_obj`.
+* Adding tests for all new classes.
+
+### Changed
+
+* Re-united the the modules below `src/fb_tools/multi_config/` to one singe module
+  `src/fb_tools/multi_config.py` for providing class `BaseMultiConfig`.
+* Splitting module `src/fb_tools/obj.py` in two modules `src/fb_tools/base_obj.py` and
+  `src/fb_tools/obj.py` to hold classes **FbGenericBaseObject** and **FbBaseObject**
+  in separate modules.
+* Refactoring many existing classes to use descriptors to hold their class attributes
+  instead of properties.
+* Importing all collection classes from module `src/fb_tools/colcts.py` and all
+  descriptor classes from module `src/fb_tools/descriptors.py` in `src/fb_tools/__init__.py`.
+* Updated `update-env.sh` for newer Python versions.
+* Updated translations.
+
+### Fixed
+
+* Fixed pytest warnings.
+* Fixing some linter errors.
 
 ## [3.3.1] - 2026-10-22
 
